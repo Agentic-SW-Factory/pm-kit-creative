@@ -3,7 +3,10 @@ area: tools
 priority: 3
 priority_by: agent
 effort: -
-state: open
+state: pulled
+pulled_at: 2026-12-14
+pulled_by: pack/first-branch
+design: 0155ba8a8a700a08b06182259deb9c5957d99205
 blocked_on: -
 scope: tools/run_tests.py
 scope: AGENTS.md
