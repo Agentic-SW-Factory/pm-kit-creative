@@ -9,11 +9,8 @@ pulled_by: pack/first-branch
 design: 0155ba8a8a700a08b06182259deb9c5957d99205
 blocked_on: -
 scope: tools/run_tests.py
-scope: AGENTS.md
-scope: CLAUDE.md
-scope: docs/agent-profile.md
-scope: .kit.json
-scope: tests/repo
+scope: tests/repo/__init__.py
+scope: tests/repo/test_run_tests.py
 scope: knowledge/asset-generation/LIBRARY.md
 summary: Pack repo first branch: run_tests.py over the kit, repo instructions, profile, .kit.json gate
 
