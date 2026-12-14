@@ -14,6 +14,8 @@ scope: CLAUDE.md
 scope: docs/agent-profile.md
 scope: .kit.json
 scope: LIBRARY.md
+scope: tests/repo
+scope: knowledge/asset-generation/LIBRARY.md
 summary: Pack repo first branch: run_tests.py over the kit, repo instructions, profile, .kit.json gate
 
 Design: kit record KIT-CREATIVE-EXPORT, ## Design item 6 (store Z:/GitHub/project-manager). Owner go: Q-2699 ("Go, assets too"); the kit coordinator reviews and lands pack landings (Q-2679).
