@@ -39,18 +39,19 @@ Recorded by `backlog.py add`. Unprioritised on purpose: prioritising it is a sep
 Home: tools/run_tests.py (a pack-repo tool; kit design: KIT-CREATIVE-EXPORT item 6; docs/plugin-source.md "Packs from their own repository").
 
 ### run_tests.py
-- `main(argv)`: `--kit` (a kit checkout), default `default_kit()`; returns the unittest exit code. Exit 2 with a message when no kit is found.
-- `default_kit()`: reads the live pointer plugin-live.json (Windows %LOCALAPPDATA%/pm-kit; Linux ~/.local/share/pm-kit), puts its `path` (an export folder, which holds kitlib) on sys.path, and takes `kitlib.pluginsource.layout.export_checkout(path)` (the marker's `checkout`). Only the pointer's location is restated (about 6 lines): the pointer exists so a reader with no kitlib finds it, and kitlib cannot be imported before its folder is known. Inferred: Linux path from layout.LINUX_EXPORT; untested here.
-- `pack_paths`: reused, not copied: `kitlib.pluginsource.export.pack_paths('creative', oids, data)` fed the kit's two files (the interface, hosts.json) read from the kit checkout's working tree.
-- `build_tree(kit, pack, dest)`: copies the kit's `git ls-files` into dest, deletes what lies on the pack paths (the export's overlay replaces, so a file the pack dropped is gone too), copies the pack's own `git ls-files` on those paths, then `git init` and `git add -A` in dest (tests that ask git need a repo).
-- Runs `python -m unittest` with cwd dest on: tests.blendermcp tests.comfymcp tests.optional.comfy tests.knowledge tests.content.test_packs tests.skills tests.content.test_skill_commands. Temp tree removed after.
-- Error path: a kit checkout without the interface -> exit 2 with the RefreshError text, no tree built.
+- `main(argv)`: `--kit` (a kit checkout), default `default_kit()`; returns the unittest exit code. Exit 2 with a message when no kit or no interface is found.
+- `default_kit()` copies docs/plugin-source.md's sanctioned pointer snippet: plugin-live.json (LOCALAPPDATA, else ~/.local/share, under pm-kit), read with utf-8-sig; `path` is trusted only when `<path>/.pm-kit-export` exists, else fail loudly (exit 2, no guessing). That path goes on sys.path (an export holds kitlib); the kit is `layout.export_checkout(path)` (the marker's `checkout`).
+- `main` computes the paths with the kit's `export.pack_paths('creative', oids, data)`, fed the kit checkout's interface.json and hosts.json read from its working tree.
+- `build_tree(kit, pack, dest, paths)`: `paths` is the tuple. Copies the kit's `git ls-files` into dest, deletes what lies on `paths` (replace, not merge: a file the pack dropped is gone), then copies the pack's files on `paths` from `git ls-files --cached --others --exclude-standard`, skipping any listed but missing. A commented one-line local copy of `export._on` does the path match. Not `export.export` (it drops the top-level tests/). Kit files under hosts/<h>/shell/packs/creative/ stay (pack_paths already excludes them).
+- No git init/add: no test in the 7 modules asks git (checked by grep); add them only if a run shows one needs it.
+- Runs `python -m unittest` with cwd dest on tests.blendermcp tests.comfymcp tests.optional.comfy tests.knowledge tests.content.test_packs tests.skills tests.content.test_skill_commands; dest removed after.
 
 ### Test
-tests/repo/test_run_tests.py (+ __init__.py), run from this repo: `python -m unittest tests.repo.test_run_tests`. A throwaway kit (git repo with hosts.json, the creative interface.json, and a pack path file `optional/comfy/a.py` = "kit") and a throwaway pack worktree (same path = "pack", plus an extra file; the kit's copy of a path the pack lacks must vanish): build_tree gives dest where a.py reads "pack". One behaviour, red first: absent without build_tree.
+tests/repo/test_run_tests.py (+ __init__.py): `python -m unittest tests.repo.test_run_tests`; no kitlib. Throwaway kit and pack repos, a literal paths tuple. Cases: a pack file shadows the kit's copy; the kit's copy of a path the pack dropped vanishes (red by changing replace to merge); hosts/<h>/shell/packs/creative/ keeps the kit's copy; a pack file off the paths (README.md, tests/repo) is not copied; an untracked, unignored pack file is copied.
 
 ### Docs and instructions
 - AGENTS.md: the pack repo's rules, from the kit template (templates/common/AGENTS.md), trimmed to this repo: what it is, run_tests.py as the build/test, the git workflow, owner-locked paths, the pack-only files. CLAUDE.md: `@AGENTS.md`.
+- No .claude/ or .codex/ folder is tracked here, so no host profile stubs.
 - docs/agent-profile.md from agent-profile.TEMPLATE.md, every heading kept; inferences marked "(inferred)" for the owner.
 - knowledge/asset-generation/LIBRARY.md (the pack's file; there is no top-level LIBRARY.md): one line under "Search, reuse, add": a file of about 130 bytes starting `version https://git-lfs` is an unfetched LFS pointer; ask the owner for `git lfs pull`, never use it as an asset.
 
