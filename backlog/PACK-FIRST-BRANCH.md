@@ -6,7 +6,9 @@ effort: -
 state: pulled
 pulled_at: 2026-12-14
 pulled_by: pack/first-branch
-design: 0155ba8a8a700a08b06182259deb9c5957d99205
+design_base: 0155ba8a8a700a08b06182259deb9c5957d99205
+design_by: a470533b2c8306e8f
+design_sha: ba7aef8093e0d0a292449b1244e6edabcfe15e7f422e7533e5f4c58dcdc8ba0b
 blocked_on: -
 scope: tools/run_tests.py
 scope: tests/repo/__init__.py
