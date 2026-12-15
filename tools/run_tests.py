@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PACK_ROOT = os.path.dirname(HERE)
 PACK = 'creative'
 TARGETS = ('blendermcp', 'comfymcp', 'optional/comfy', 'knowledge')  # tests/<each>: the pack's test packages
-KIT_MODULES = ('tests.content.test_packs', 'tests.content.test_skill_commands')
+KIT_MODULES = ('tests.content.test_packs', 'tests.content.test_skill_commands', 'tests.skills.test_skills')
 
 
 class Refused(Exception):
