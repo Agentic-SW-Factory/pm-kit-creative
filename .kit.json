@@ -1,1 +1,30 @@
-{ "backlog": { "store": "ref" } }
+{
+  "backlog": {
+    "store": "ref"
+  },
+  "gate": {
+    "steps": [
+      {
+        "name": "pack-tests",
+        "always": true,
+        "cmd": [
+          "{python}",
+          "tools/run_tests.py"
+        ]
+      },
+      {
+        "name": "repo-tests",
+        "always": true,
+        "cmd": [
+          "{python}",
+          "-m",
+          "unittest",
+          "tests.repo.test_run_tests"
+        ]
+      }
+    ]
+  },
+  "daily_full": {
+    "enabled": true
+  }
+}
