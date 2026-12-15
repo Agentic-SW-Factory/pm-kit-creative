@@ -42,6 +42,8 @@ name, and add what the tool cannot know.
   from the entry (with author, source_url and attribution when present).
 - Add: `cp -n` the asset into `<library>/<category>/`, then write its entry (above) as a new
   `.json` beside it.
+- A file of about 130 bytes that starts `version https://git-lfs` is an unfetched git-lfs pointer, not
+  the asset: ask the owner for `git lfs pull`.
 
 ## Lessons
 
