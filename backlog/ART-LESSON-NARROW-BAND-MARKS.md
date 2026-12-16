@@ -3,9 +3,15 @@ area: content
 priority: -
 priority_by: -
 effort: -
-state: open
+state: pulled
+pulled_at: 2026-12-15
+pulled_by: kit/art-lessons-griffball
 blocked_on: -
 scope: content/packs/creative/skills/specialty-tech-art/SKILL.md
+preempt: same owner request: drafted lessons committed into the pack skills on this branch
+preempt_by: kit/art-lessons-griffball
+preempt_at: 2026-12-15
+displaced: -
 summary: Art lesson: cap wear-mark run across narrow bands; check every skin for letter-like marks
 
 ## Lesson
