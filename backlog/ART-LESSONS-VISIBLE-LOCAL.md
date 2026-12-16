@@ -3,9 +3,15 @@ area: content
 priority: -
 priority_by: -
 effort: -
-state: open
+state: pulled
+pulled_at: 2026-12-15
+pulled_by: kit/art-lessons-griffball
 blocked_on: -
 scope: content/packs/creative/skills/specialty-art-critique/SKILL.md
+preempt: same owner request: drafted lessons committed into the pack skills on this branch
+preempt_by: kit/art-lessons-griffball
+preempt_at: 2026-12-15
+displaced: -
 summary: Art lessons: prove marks visible by pixel count in the most-seen frame; fix local marks locally, not by global levers
 
 Art lessons from a GriffBall hammer texture critique (shared Art rules art.visible-by-pixels, art.local-mark-lever). Fold into the creative pack's art skills (specialty-art-critique, specialty-tech-art, specialty-3d-assets) as general method, not game specifics.
