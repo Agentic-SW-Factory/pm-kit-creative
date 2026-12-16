@@ -3,9 +3,15 @@ area: content
 priority: -
 priority_by: -
 effort: -
-state: open
+state: pulled
+pulled_at: 2026-12-15
+pulled_by: kit/art-lessons-griffball
 blocked_on: -
 scope: content/packs/creative/skills/specialty-art-critique/SKILL.md
+preempt: owner asked (relayed by griffball-coordinator-a3, 2026-12-15) for the kit coordinator to commit the drafted lessons into the pack skills now
+preempt_by: kit/art-lessons-griffball
+preempt_at: 2026-12-15
+displaced: -
 summary: Art lesson: check wear detail at every wear setting that ships, not only the target's
 
 Art lesson from a GriffBall hammer texture critique (proposed shared Art rule art.wear-at-every-level; not recorded as a rule: all.md at cap, Q-2729). Fold into the creative pack's art skills (specialty-art-critique, specialty-tech-art) as general method.
