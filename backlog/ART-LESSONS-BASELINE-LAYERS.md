@@ -3,9 +3,15 @@ area: content
 priority: -
 priority_by: -
 effort: -
-state: open
+state: pulled
+pulled_at: 2026-12-15
+pulled_by: kit/art-lessons-griffball
 blocked_on: -
 scope: content/packs/creative/skills/specialty-art-critique/SKILL.md
+preempt: same owner request: drafted lessons committed into the pack skills on this branch
+preempt_by: kit/art-lessons-griffball
+preempt_at: 2026-12-15
+displaced: -
 summary: Art lessons: critic reruns baseline metrics; removal wear flattens finer finish; name the uncapped axis to reach 4
 
 Art lessons from a GriffBall hammer texture critique (shared Art rules art.critic-reruns-baseline, art.wear-layers-interact, art.name-uncapped-axis). Fold into the creative pack's art skills (specialty-art-critique mainly; specialty-tech-art for 2) as general method.
