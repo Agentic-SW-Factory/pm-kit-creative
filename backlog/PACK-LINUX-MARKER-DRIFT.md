@@ -1,7 +1,7 @@
 id: PACK-LINUX-MARKER-DRIFT
 area: tests
-priority: -
-priority_by: -
+priority: 3
+priority_by: agent
 effort: s
 state: open
 blocked_on: -
