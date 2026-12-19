@@ -7,11 +7,20 @@ state: pulled
 pulled_at: 2026-12-18
 pulled_by: pack/rewrite
 pulled_session: kit-coordinator-a2
-design: b09dcf5951b211611a16b584f626d8c594cf5623
+design_base: b09dcf5951b211611a16b584f626d8c594cf5623
 blocked_on: -
-scope: content/packs/creative/skills
+scope: content/packs/creative/skills/specialty-art-critique/SKILL.md
+scope: content/packs/creative/skills/specialty-tech-art/creative.md
+scope: content/packs/creative/skills/specialty-tech-art/SKILL.md
+scope: content/packs/creative/skills/specialty-3d-assets/SKILL.md
+scope: content/packs/creative/skills/specialty-rigging/SKILL.md
+scope: content/packs/creative/skills/specialty-sound/SKILL.md
 scope: knowledge/asset-generation/README.md
 scope: knowledge/asset-generation/LIBRARY.md
+preempt: kit/art-lessons-griffball (1ae7530) is never landing: GriffBall's coordinator ruled it source-only (number-shaped lessons). PACK-REWRITE supersedes it; its lessons are mapped in the approved design. The branch is removed after this rewrite lands.
+preempt_by: pack/rewrite
+preempt_at: 2026-12-18
+displaced: -
 session: kit-coordinator-a2
 ref: Z:\AgentTemp\GriffBall-coordinator\creative-pack-postmortem.md
 summary: Rewrite the creative pack's art skills per the owner's postmortem: judge on quality and distinct features, not numbers
