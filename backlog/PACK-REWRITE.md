@@ -1,7 +1,7 @@
 id: PACK-REWRITE
 area: content
-priority: -
-priority_by: -
+priority: 3
+priority_by: agent
 effort: m
 state: open
 blocked_on: -
