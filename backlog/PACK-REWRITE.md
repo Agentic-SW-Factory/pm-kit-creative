@@ -8,6 +8,8 @@ pulled_at: 2026-12-18
 pulled_by: pack/rewrite
 pulled_session: kit-coordinator-a2
 design_base: b09dcf5951b211611a16b584f626d8c594cf5623
+design_by: a99089baf3390aa49
+design_sha: 08823b282e7d1586e6c86a4128efbd9f93a451b3f9bcfa48ebd537c4d60cdcf6
 blocked_on: -
 scope: content/packs/creative/skills/specialty-art-critique/SKILL.md
 scope: content/packs/creative/skills/specialty-tech-art/creative.md
