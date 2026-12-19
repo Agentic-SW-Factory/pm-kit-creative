@@ -1,7 +1,7 @@
 id: PACK-ART-LESSONS-RETIRE
 area: none
-priority: -
-priority_by: -
+priority: 4
+priority_by: agent
 effort: -
 state: open
 blocked_on: -
