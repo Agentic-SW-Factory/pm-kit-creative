@@ -7,7 +7,7 @@ description: Use when your brief says to load it - building a game-ready 3D prop
 
 Dispatch: senior-worker at least, never weak-worker; reads the repo profile's **Branches and worktrees**, **Build and test**, **Shared resources** and **Art**.
 
-`creative.md` (`../specialty-tech-art/creative.md` from this folder) first. Props: yours; characters, rigs, skins: skill `specialty-rigging`. Sheet reader names object, user, feel, untold.
+`creative.md` (`../specialty-tech-art/creative.md` from this folder) first. Props: yours; characters, rigs, skins: skill `specialty-rigging`. The steps are advice. Sheet reader names object, user, feel, untold.
 
 1. Inputs: what, art direction, FEEL block, real size in project units, neighbours, asset path, using scene/material. No size: ask. No **Art** direction (default profile has none): stop, say so.
 2. First report names category once: parametric hard-surface (props, housings, panels, blocky weapons, architecture) scripts well; faces, cloth, creatures, hand-painted detail badly. Then best possible.

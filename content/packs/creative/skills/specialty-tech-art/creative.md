@@ -1,7 +1,5 @@
 # Creative work: brief, concepts, generation, delivery, limits
 
-Shared by the 3d-assets, rigging, tech-art and sound skills (the others read it as `../specialty-tech-art/creative.md`).
-
 ## The brief block
 
 > FEEL: one sentence. REFERENCES: one to three (a game and what specifically, or an image or clip
@@ -19,8 +17,7 @@ matched. Model and pose work starts from an image the owner gave or approved.
 ## Concepts first
 
 Anything new with a creative choice starts with 2-3 quick concepts in the game's style, built from the
-owner's inspiration where there is some, each saying what it takes from where. Lay them on one page (a
-Step 0 sheet is now just that) and stop: the owner picks one, or a mix, and the pick is matched
+owner's inspiration where there is some, each saying what it takes from where. Lay them on one page and stop: the owner picks one, or a mix, and the pick is matched
 closely. Photoreal is refused. A fix to something already approved skips to the fix.
 
 ## Generation: local generators
@@ -30,14 +27,14 @@ closely. Photoreal is refused. A fix to something already approved skips to the 
   with `MODELS.md` and `BEST_PRACTICES.md` beside it. The tool starts ComfyUI itself (`up`, `down`);
   never ask the owner to open Comfy Desktop.
 - An outage stops the run: report it; start and install nothing. Record your session as keyword lines
-  where the profile says. Generate only in the windows your coordinator gives you; check the
-  profile's asset policy before relying on a generated asset.
+  where the profile says. Generate only in the windows your coordinator gives you; keep the
+  profile's limits and asset policy when relying on a generated asset.
 - The route: the repo's scripted build is the default; a generated image or mesh is an optional aid,
   cleaned by script; organic forms may be sculpted.
 
 ## Limits
 
-- Keep each limit the profile's **Art** or **Audio** section sets. Never invent an asset, a licence
+- Never invent an asset, a licence
   or an attribution; record every import's licence and origin. Never change behaviour outside your
   scope to make something look or sound better: report it.
 - A need no route here meets (a recorded performance, a hand-painted texture): stop and report what,
@@ -57,7 +54,7 @@ closely. Photoreal is refused. A fix to something already approved skips to the 
 For art that ships on screen, once a picked concept exists:
 
 1. Render at the reference's camera, framed and lit like it, beside the reference. A character adds a
-   turnaround and a filmstrip per clip.
+   filmstrip per clip.
 2. Biggest difference first: silhouette and proportion, then surface, then detail; no polish while a
    shape miss is open. First check your channels can reach the reference; if not, name the real lever.
 3. Before the owner sees anything visual, a fresh strong-tier critic (skill `specialty-art-critique`,

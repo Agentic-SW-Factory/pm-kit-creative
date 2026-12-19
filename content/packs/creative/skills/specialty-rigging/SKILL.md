@@ -24,7 +24,7 @@ Poses: start from a given or approved reference image; first check the rig's bon
 
 ## Character route
 
-Optional, for a generated character (caps: `<kit>/knowledge/asset-generation/BEST_PRACTICES.md`): picked A-pose sheet, TRELLIS.2 mesh, cleanup script (joint loops, texture and normal bake, LODs), Rigify metarig renamed to the bone map, automatic weights. Locomotion: mocap (CMU BVH first, Mixamo only owner-downloaded), retargeted and baked, or keyed with Bezier easing, overlap, damped springs for tails and cloth. Motion loop (`creative.md`): a turnaround and a filmstrip per clip; the critic reads filmstrips; the owner gets playable clips.
+Optional, for a generated character (caps: `<kit>/knowledge/asset-generation/BEST_PRACTICES.md`): picked A-pose sheet, TRELLIS.2 mesh, cleanup script (joint loops, texture and normal bake, LODs), Rigify metarig renamed to the bone map, automatic weights. Locomotion: mocap (CMU BVH first, Mixamo only owner-downloaded), retargeted and baked, or keyed with Bezier easing, overlap, damped springs for tails and cloth. Visual loop (`creative.md`): a turnaround and a filmstrip per clip; the critic reads filmstrips; the owner gets playable clips.
 
 ## Never
 
