@@ -3,7 +3,10 @@ area: tests
 priority: 3
 priority_by: agent
 effort: s
-state: open
+state: pulled
+pulled_at: 2026-12-19
+pulled_by: pack/linux-marker-drift
+pulled_session: kit-coordinator-a2
 blocked_on: -
 scope: tests
 session: kit-coordinator-a2
