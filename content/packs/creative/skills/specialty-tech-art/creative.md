@@ -27,14 +27,14 @@ closely. Photoreal is refused. A fix to something already approved skips to the 
   with `MODELS.md` and `BEST_PRACTICES.md` beside it. The tool starts ComfyUI itself (`up`, `down`);
   never ask the owner to open Comfy Desktop.
 - An outage stops the run: report it; start and install nothing. Record your session as keyword lines
-  where the profile says. Generate only in the windows your coordinator gives you; keep the
-  profile's limits and asset policy when relying on a generated asset.
+  where the profile says. Generate only in the windows your coordinator gives you; check the
+  asset policy before relying on a generated asset.
 - The route: the repo's scripted build is the default; a generated image or mesh is an optional aid,
   cleaned by script; organic forms may be sculpted.
 
 ## Limits
 
-- Never invent an asset, a licence
+- Keep each limit the profile's **Art** or **Audio** section sets. Never invent an asset, a licence
   or an attribution; record every import's licence and origin. Never change behaviour outside your
   scope to make something look or sound better: report it.
 - A need no route here meets (a recorded performance, a hand-painted texture): stop and report what,
