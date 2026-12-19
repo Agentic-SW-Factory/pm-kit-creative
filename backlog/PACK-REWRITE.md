@@ -10,6 +10,8 @@ pulled_session: kit-coordinator-a2
 design: b09dcf5951b211611a16b584f626d8c594cf5623
 blocked_on: -
 scope: content/packs/creative/skills
+scope: knowledge/asset-generation/README.md
+scope: knowledge/asset-generation/LIBRARY.md
 session: kit-coordinator-a2
 ref: Z:\AgentTemp\GriffBall-coordinator\creative-pack-postmortem.md
 summary: Rewrite the creative pack's art skills per the owner's postmortem: judge on quality and distinct features, not numbers
