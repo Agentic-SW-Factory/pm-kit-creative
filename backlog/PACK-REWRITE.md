@@ -3,7 +3,11 @@ area: content
 priority: 3
 priority_by: agent
 effort: m
-state: open
+state: pulled
+pulled_at: 2026-12-18
+pulled_by: pack/rewrite
+pulled_session: kit-coordinator-a2
+design: b09dcf5951b211611a16b584f626d8c594cf5623
 blocked_on: -
 scope: content/packs/creative/skills
 session: kit-coordinator-a2
