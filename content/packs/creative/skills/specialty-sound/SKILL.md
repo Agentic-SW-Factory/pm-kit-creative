@@ -13,23 +13,24 @@ Dispatch: worker at least, senior-worker for design (a new sound or family with 
 
 1. Inputs: sound/family by game id; event ("a hammer killing a player", not "a meaty thud"); FEEL block; replace or propose (default propose); live sources. No **Audio** direction (default profile has none): stop, say so.
 2. First, scratch sound brief per sound: event, what player must understand, frequency, mix neighbours.
-3. New sound/family, no direction: Step 0 (`creative.md`), 5-10 short directions (source; transient, body, tail; envelope); cheap procedural sketch.
+3. New sound/family, no direction: 2-3 concepts (`creative.md`), short directions (source; transient, body, tail; envelope); cheap procedural sketch; the owner picks.
 4. Read, don't listen: library tags, descriptions, game-audio notes; cite.
-5. Three named options per sound (`creative.md` "Takes"), different brief answers: intent, layers, envelope, numbers, drop-in path, listen-for.
+5. Three named options per sound, as the picked concept's takes (`creative.md` "Concepts first"), different brief answers: intent, layers, envelope, numbers, drop-in path, listen-for.
 6. Sources in `measuring.md` order.
 7. Prepare; measure every clip before/after vs whole set (`measuring.md`); look at each spectrogram.
-8. Critique from numbers, spectrograms (`creative.md`); page (clips playable, before/after, spectrogram + numbers beside replaced); commit (skill builder).
+8. Page (clips playable, before/after, spectrogram + numbers beside replaced); commit (skill builder).
 
 ## Generated audio
 
 Hosted generator: profile **Audio** "Generated audio:" line (models, style/variety controls, analysis/listen tools); unnamed: stop, say so. Local: `measuring.md` source 4.
 1. Take budget in clips (one submission may return several): brief or owner's paid approval; spent: stop, report.
 2. Takes differ on purpose (model, style prompt, variety/weirdness, negative style), one change each; never resubmit same settings.
-3. Check each take (analysis/listen tools) vs brief: complete, length as requested; real ending or fade, no mid-phrase cut; no flat/repeated sections; seamless loop point if looping; after prepare, `measuring.md` numbers by name.
-4. Drop failures, near-duplicates by numbers, spectrogram, listening verdict; never by file name or prompt.
-5. Exact settings recorded per profile record rule: pick reproducible.
-6. Owner shortlist (default three): distinct, checked, each with what varied, what check found.
+3. Suno prompts, the owner's method: the style field is short comma-separated tags of one to three words (genre, mood, instruments, production, tempo), never prose; the lyrics field steers even an instrumental (`*effect*` for a sound effect, `[section direction]`, `(performance note)`); never a duration target or cap: generate full length, cut after. Observed, not the owner's: a high Variety rewrites the tags into prose; Variety 0 keeps them.
+4. Check each take (analysis/listen tools) vs brief: complete, length as requested, judged after the cut; real ending or fade, no mid-phrase cut; no flat/repeated sections; seamless loop point if looping; after prepare, `measuring.md` numbers by name.
+5. Drop failures, near-duplicates by numbers, spectrogram, listening verdict; never by file name or prompt.
+6. Exact settings recorded per profile record rule: pick reproducible.
+7. Owner shortlist (default three): distinct, checked, each with what varied, what check found.
 
 ## Report
 
-Page path/URL first; sound brief; options (intent, source, why not cheaper); before/after table; spectrogram notes; critique's three weaknesses; **what the owner should listen for, as a question the owner can answer**; licence, where recorded; branch, commit. Shortlist ends "Which of these three, or none?"
+Page path/URL first, then what the measurements and spectrograms still show wrong; sound brief; options (intent, source, why not cheaper); before/after table; spectrogram notes; **what the owner should listen for, as a question the owner can answer**; licence, where recorded; branch, commit. Shortlist ends "Which of these three, or none?"
