@@ -53,18 +53,32 @@ closely. Photoreal is refused. A fix to something already approved skips to the 
 
 For art that ships on screen, once a picked concept exists:
 
-1. Render at the reference's camera, framed and lit like it, beside the reference. A character adds a
-   filmstrip per clip.
-2. Biggest difference first: silhouette and proportion, then surface, then detail; no polish while a
+1. Render at the reference's camera, framed and lit like it, beside the reference. An animation
+   (a character clip, a swing, any motion) is rendered whole (owner rule): every frame, shown to the
+   critic as stills in order on labelled contact sheets (a critic reads only the first frame of a
+   gif; above 20 images per request each is at most 3000 px a side), never a few picked stills.
+   The critic judges motion across frames as well as each pose. `render_glb.py --filmstrip` draws
+   `--frames N` (default 8) per clip, one row per clip: raise N to cover the whole clip and, for a
+   long one, split the frames into sheets of 12-16. The animation itself, as a gif (made by the
+   repo's render route, or ffmpeg or Pillow where the machine has them; an animated PNG is the
+   fallback), is attached to any hub question, to-do or approval about it (`--attach`; the hub
+   takes a file of up to 8 MiB).
+2. A first-person or game-camera render plays the clip the game plays under that pose (e.g. Idle),
+   never the rest pose (seen: a rest-pose first-person render showed the carry 0.1-0.2 of the frame
+   off).
+3. Biggest difference first: silhouette and proportion, then surface, then detail; no polish while a
    shape miss is open. First check your channels can reach the reference; if not, name the real lever.
-3. Before the owner sees anything visual, a fresh strong-tier critic (skill `specialty-art-critique`,
+   A preview that applies a pose step twice can draw a rig offset from the game (seen: 30 mm low):
+   when a numeric probe and a render disagree, overlay the probe's points on the render before
+   tuning anything.
+4. Before the owner sees anything visual, a fresh strong-tier critic (skill `specialty-art-critique`,
    never the builder) gets only the images. Fix what it lists, worst first.
-4. Each round ends with before, after and the reference side by side. A round the critic cannot call
+5. Each round ends with before, after and the reference side by side. A round the critic cannot call
    visibly closer stops the loop and goes to the coordinator with the blocker named; two flat rounds
    in a row is the hard stop. Never edit the reference to pass.
-5. After the critic passes, the director's final look check reads the same images: `Look: ACCEPT` or
+6. After the critic passes, the director's final look check reads the same images: `Look: ACCEPT` or
    what is wrong.
-6. Live Blender (the kit's bridge) is allowed; write every live change back into the script and re-run
+7. Live Blender (the kit's bridge) is allowed; write every live change back into the script and re-run
    it headless before review. A live-edited `.blend` is never committed.
 
 ## Optional aids
