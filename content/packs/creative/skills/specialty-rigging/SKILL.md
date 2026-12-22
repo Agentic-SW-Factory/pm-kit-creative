@@ -13,7 +13,7 @@ Dispatch: senior-worker at least, never weak-worker; reads the repo profile's **
 2. Bone map = contract. Armature by script: metarig renamed to map, or bone list at landmarks measured on mesh. Before weighting: one root, contract's parent chain, rest pose, consistent roll, exact names, joints inside mesh.
 3. One continuous mesh, joint edge loops. A capped tube per limb segment cannot bend: rebuild, never weight around. A rigid plate within one bone segment: 100% to it; spanning a joint: split.
 4. Weights by script by default; paint or edit where an organic form needs it. Check: normalised, influences per vertex within contract (silent: 4), none unweighted, every deforming bone used.
-5. Before animation: a pose sweep and a bend test per joint (arm raised, elbow, knee, shoulder, hip, squat, reach across, head); look for skin gaps and parts passing through each other. Contact sheet: fixed camera, light, labelled frames; read every image back.
+5. Before animation: a pose sweep and a bend test per joint (arm raised, elbow, knee, shoulder, hip, squat, reach across, head); look for skin gaps and parts passing through each other. Contact sheet: fixed camera, light, labelled frames (a clip: every frame, `creative.md` "Visual loop"); read every image back.
 6. Skins share one skeleton, bone map and rest pose (clips, hitboxes and carry stay shared); repeat 4-5 per skin. A per-skin proportion lever is an owner-approved exception, asked before round 1 when the concept is out of reach of the shared rig.
 7. Blender, renders: machine lock render kind (skill machine-lock-run). No random seeds, timestamps.
 8. Validate export re-imported from disk vs contract; sheet; commit (skill builder).
@@ -22,9 +22,14 @@ Advice: rigid plates gap at elbows, shoulders, hands; test raised arm, head, nec
 
 Poses: start from a given or approved reference image; first check the rig's bones and limits can reach it, else name the real lever. Judge a hand accessory edge-on and in the hold frame; with arm length fixed by the rig, thickness is the lever.
 
+First-person poses:
+- Check the weapon head stays in frame at every key pose before refining the hands; arm armour close to the camera eats the frame.
+- When arms move away from the camera, check every changed frame for a forearm missing at the frame edge (a floating glove).
+- A hand facing the wrong way is not fixed by shortening its fingers: for a grip to read as wrapping, the back of the hand faces the viewer's side the knuckles are on.
+
 ## Character route
 
-Optional, for a generated character (caps: `<kit>/knowledge/asset-generation/BEST_PRACTICES.md`): picked A-pose sheet, TRELLIS.2 mesh, cleanup script (joint loops, texture and normal bake, LODs), Rigify metarig renamed to the bone map, automatic weights. Locomotion: mocap (CMU BVH first, Mixamo only owner-downloaded), retargeted and baked, or keyed with Bezier easing, overlap, damped springs for tails and cloth. Visual loop (`creative.md`): a filmstrip per clip; the critic reads filmstrips; the owner gets playable clips.
+Optional, for a generated character (caps: `<kit>/knowledge/asset-generation/BEST_PRACTICES.md`): picked A-pose sheet, TRELLIS.2 mesh, cleanup script (joint loops, texture and normal bake, LODs), Rigify metarig renamed to the bone map, automatic weights. Locomotion: mocap (CMU BVH first, Mixamo only owner-downloaded), retargeted and baked, or keyed with Bezier easing, overlap, damped springs for tails and cloth. Visual loop (`creative.md`): every frame of each clip as contact sheets; the critic reads them; the owner gets the playable clip (gif).
 
 ## Never
 

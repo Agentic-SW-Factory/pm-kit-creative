@@ -53,10 +53,22 @@ closely. Photoreal is refused. A fix to something already approved skips to the 
 
 For art that ships on screen, once a picked concept exists:
 
-1. Render at the reference's camera, framed and lit like it, beside the reference. A character adds a
-   filmstrip per clip.
+1. Render at the reference's camera, framed and lit like it, beside the reference. An animation
+   (a character clip, a swing, any motion) is rendered whole (owner rule): every frame, shown to the
+   critic as stills in order on labelled contact sheets of about 12-16 frames (a critic reads only
+   the first frame of a gif; above 20 images per request each is at most 3000 px a side), never a
+   few picked stills. The critic judges motion across frames as well as each pose. Raise a
+   renderer's default frame count (`render_glb.py` renders 8 per clip) to cover the whole clip. The
+   animation itself, as a gif (made by the repo's render route, or ffmpeg or Pillow where the machine
+   has them; an animated PNG is the fallback the hub accepts too), is attached to any owner question
+   or render check about it (`--attach`). A render plays the clip the game plays under that pose
+   (e.g. Idle), never the rest pose (seen: a rest-pose first-person render showed the carry 0.1-0.2
+   of the frame off).
 2. Biggest difference first: silhouette and proportion, then surface, then detail; no polish while a
    shape miss is open. First check your channels can reach the reference; if not, name the real lever.
+   A preview that applies a pose step twice can draw a rig offset from the game (seen: 30 mm low):
+   when a numeric probe and a render disagree, overlay the probe's points on the render before
+   tuning anything.
 3. Before the owner sees anything visual, a fresh strong-tier critic (skill `specialty-art-critique`,
    never the builder) gets only the images. Fix what it lists, worst first.
 4. Each round ends with before, after and the reference side by side. A round the critic cannot call

@@ -14,7 +14,7 @@ Dispatch: senior-worker at least, never weak-worker; reads the repo profile's **
 3. Design question (new look, skin, silent direction; no direction: pick none): 2-3 concepts first (`creative.md`), as images or shader/palette variants, same scene, camera. Fix: step 4.
 4. Existing shaders, materials, themes first: one product look. Art data in resources where project does, editable without rebuild.
 5. Shaders are code: meaning-named uniforms; no per-pixel work on full-screen draws; odd terms commented; state cost against the direction's budgets. Headless and server paths work: window-only code guarded.
-6. Visual loop (`creative.md`): render per project, locked, after orphan sweep. `<kit>/optional/comfy/render_glb.py`: kit lock wrapper, run directly (skill machine-lock-run). Read image back vs the reference. No render: say so, every visual claim unverified.
+6. Visual loop (`creative.md`): render per project, locked, after orphan sweep. `<kit>/optional/comfy/render_glb.py`: kit lock wrapper, run directly (skill machine-lock-run). Read image back vs the reference; an animation is read whole (`creative.md` "Visual loop"). No render: say so, every visual claim unverified.
 7. Page (concepts side by side, or before/after, with cost); commit (skill builder).
 
 ## Texture and wear
