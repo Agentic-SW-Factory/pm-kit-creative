@@ -16,6 +16,7 @@ Applies to: any art.
   colour and shine hide an outline miss and make surface work look like progress.
 - Each change names the render where it will show; one no render shows waits until the look has passed.
 - Never lock a partial likeness into a test: a look check stays a probe that only reports until the
-  critic passes the look.
+  critic passes the look; a passing probe never stands in for the critic's eye.
+- In any image, check every third of the frame for empty space.
 - Check every caption and page description against the image beside it: a caption can claim what the
   image no longer shows.
