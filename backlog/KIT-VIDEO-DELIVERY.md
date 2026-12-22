@@ -1,7 +1,7 @@
 id: KIT-VIDEO-DELIVERY
 area: content
-priority: -
-priority_by: -
+priority: 3
+priority_by: agent
 effort: -
 state: blocked
 blocked_on: item:KIT-VIDEO-CHECK
