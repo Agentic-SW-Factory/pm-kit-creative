@@ -1,7 +1,7 @@
 id: KIT-CHARACTER-CONSISTENCY
 area: content
-priority: -
-priority_by: -
+priority: 4
+priority_by: agent
 effort: -
 state: open
 blocked_on: -
