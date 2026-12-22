@@ -17,22 +17,11 @@ Dispatch: senior-worker at least, never weak-worker; reads the repo profile's **
 6. Visual loop (`creative.md`): render per project, locked, after orphan sweep. `<kit>/optional/comfy/render_glb.py`: kit lock wrapper, run directly (skill machine-lock-run). Read image back vs the reference; an animation is read whole (`creative.md` "Visual loop"). No render: say so, every visual claim unverified.
 7. Page (concepts side by side, or before/after, with cost); commit (skill builder).
 
-## Texture and wear
-
-A clean or flat texture is not finished: real wear and machining detail (chips, grooves, worn metal and straps).
-
-- Place wear with a cause, edge and cavity from the geometry; noise reads as dirt on a flat surface.
-- Size detail to what shows at play distance; judge relief in grey under raking light first.
-- Metal wear is a roughness or relief change, not colour only; judge metal in the game's lighting.
-- Check wear on the lightest and darkest skin by eye; fix a weak mark at the mark, not material-wide.
-
-UI: on an aspect change anchor the asset's crop edge to the edge that hides it; card rows end on the same edges (check the render).
-
 ## Direction mode
 
 Art director: after the owner's concept pick, write a style sheet beside it as an aid; builders never edit it. Palette hex are a deliverable, not a judgement:
 
-- Palette (hex, each with role); camera (FOV, height, pitch, framing; each named view checked on a render of it: a label that shows another view is wrong); lighting rig; materials (roughness, rim, toon bands or PBR notes).
+- Palette (hex, each with role); camera (FOV, height, pitch, framing); lighting rig; materials (roughness, rim, toon bands or PBR notes).
 - Asset sheet: elements alone, centred, plain mid-grey, shippable generator (`<kit>/knowledge/asset-generation/MODELS.md`); only a composed reference concept from a reference-only model.
 
 ## Never

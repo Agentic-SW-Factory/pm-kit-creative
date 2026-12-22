@@ -37,7 +37,8 @@ name, and add what the tool cannot know.
 ## Search, reuse, add
 
 - Search: Grep your words in `<library>/<category>/*.json`; read `<library>/lessons/<category>/`
-  first.
+  first: dated session records of what a tool or model did on one run. The rules for making a kind
+  of art are the tree in `lessons/INDEX.md` beside this file, never the library.
 - Reuse: `cp -n` the asset into the repo's own asset folder and write the repo's ATTRIBUTIONS row
   from the entry (with author, source_url and attribution when present).
 - Add: `cp -n` the asset into `<library>/<category>/`, then write its entry (above) as a new
@@ -47,7 +48,7 @@ name, and add what the tool cannot know.
 
 ## Lessons
 
-One file per lesson. Body: README rule 5's keyword line; promotion per README rule 5.
+One file per session record. Body: README rule 5's keyword line; promotion per README rule 5.
 
 Fall-back: a repo without the data root writes the same line to its `docs/ops/assets.md` and
 copies those lines across when it gets the root. Work in a folder that is not a kit repo ("Lights
