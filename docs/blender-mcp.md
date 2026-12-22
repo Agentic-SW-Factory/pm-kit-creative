@@ -10,7 +10,7 @@
 The names the manifests read (`SERVER_NAME`, `TOOL_NAMES`, the ports, the lock kind) are in `kitlib/blendermcp/__init__.py`, which imports nothing. The stdio JSON-RPC loop, the argument check and the MCP methods are `kitlib/mcpwire`, shared by every kit MCP server.
 
 - **Transport:** JSON-RPC 2.0, one message per line on stdin and stdout. It answers `initialize` (protocol 2025-06-18, 2025-03-26 or 2024-11-05), `ping`, `tools/list` and `tools/call`.
-- **Plugin:** it is in the creative pack (docs/content.md "Packs"), so the pack's own plugin `pm-kit-creative` names it `blender` in `hosts/claude/shell/packs/creative/.claude-plugin/plugin.json`, rendered from `hosts/claude/adapter/content.py` `MCP_SERVERS` and `PACK_SERVER_PLUGIN`. A Claude session shows its tools as `mcp__plugin_pm-kit-creative_blender__<tool>`, and only where that plugin is on: a repository whose `.kit.json` turns the pack off starts its launched sessions without it (docs/launcher.md "Session settings"). Codex's plugin carries it as server `blender` (`hosts/codex/shell/mcp/blender_server.py`), but Codex refuses its calls ("Known limits").
+- **Plugin:** it is in the creative pack (docs/content.md "Packs"), so the pack's own plugin `pm-kit-creative` names it `blender` in `hosts/claude/shell/packs/creative/.claude-plugin/plugin.json`, rendered from `hosts/claude/adapter/content.py` `MCP_SERVERS` and `PACK_SERVER_PLUGIN`. A Claude session shows its tools as `mcp__plugin_pm-kit-creative_blender__<tool>`, and only where that plugin is on: a repository whose `.kit.json` turns the pack off starts its launched sessions without it (docs/launcher.md "Session settings"). Codex's plugin carries it as server `blender` (`hosts/codex/shell/mcp/blender_server.py`), and Codex's guard opens its calls to a topic session only ("Known limits").
 - **What it is for:** looking at and checking a scene while you work on it: inspect it, try a change, render it and read the PNG. A deliverable 3D asset is still built by a headless Blender Python script that the repository keeps and reruns (skill specialty-3d-assets). Work done only through `blender_exec` is lost when the Blender ends, and nobody can review or rebuild it.
 
 ## Setup
@@ -135,10 +135,10 @@ set PM_KIT_BLENDER_LIVE=1 && python -m unittest tests.blendermcp.test_live
 
 ## Known limits
 
-- **Codex refuses the tools.**
-  - `hosts/codex/adapter/policy.py` lets a marked Codex session call only the machine lock's read tools, so every `blender_*` call is refused there.
-  - A Codex session can list the tools but not use them.
-  - Opening them to Codex would loosen an existing guard, and that needs the owner's go.
+- **Codex: a topic session only.**
+  - A Codex topic session, started with `launch.py topic --host codex`, may call `blender_*` and `comfy_*`. Every other Codex mark is still refused them, an unmarked chat is not judged, and a repository whose `.kit.json` turns the creative pack off is refused (the kit's hosts/codex/README.md "The art route"; docs/launcher.md "Topic").
+  - `--mcp` is refused with `--host codex` (Codex has no session settings file, so there is nothing to lift), and `--model` takes a Codex model or a tier name.
+  - Not yet tried live: no Codex art session has been run.
 - **Linux is checked on Windows only.**
   - The code runs on Linux, but no Linux run was made.
   - If the server dies there, the Blender is ended by the lock job's watchdog (`kitlib/platform/linux/contain.py`), not by a kill-on-close job object; that path is untested with Blender.
