@@ -10,3 +10,5 @@ Crop: the hands and the grip.
   trimming the fingers does not make it wrap.
 - Judge a hand accessory edge-on and in the hold frame; with arm length fixed by the rig, its
   thickness is the lever.
+- A hand can look seated by its joint points while its surface passes through the handle: judge
+  clipping in close crops of the surface at every hold frame.

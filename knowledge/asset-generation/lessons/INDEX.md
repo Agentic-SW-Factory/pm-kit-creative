@@ -13,7 +13,9 @@ builder shows the critic in close crops.
 ## Files
 
 - `review.md` | any art
+- `rounds.md` | any art
 - `concept-images.md` | concept and mood images made with an image generator
+- `maps/layout.md` | game maps and arenas
 - `ui/layout.md` | UI and HUD
 - `3d/form.md` | any 3D asset
 - `3d/wear.md` | any textured 3D asset
@@ -27,7 +29,7 @@ builder shows the critic in close crops.
 - `3d/jointed/humanoid/body.md` | humanoid bodies
 - `3d/jointed/humanoid/first-person.md` | humanoid arms and held items seen from a first-person camera
 
-Later folders (`3d/props/`, `maps/`, `2d/`) are made with their first lesson.
+Later folders (`3d/props/`, `2d/`) are made with their first lesson.
 
 ## Adding a lesson
 
