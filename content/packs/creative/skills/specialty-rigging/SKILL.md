@@ -13,19 +13,12 @@ Dispatch: senior-worker at least, never weak-worker; reads the repo profile's **
 2. Bone map = contract. Armature by script: metarig renamed to map, or bone list at landmarks measured on mesh. Before weighting: one root, contract's parent chain, rest pose, consistent roll, exact names, joints inside mesh.
 3. One continuous mesh, joint edge loops. A capped tube per limb segment cannot bend: rebuild, never weight around. A rigid plate within one bone segment: 100% to it; spanning a joint: split.
 4. Weights by script by default; paint or edit where an organic form needs it. Check: normalised, influences per vertex within contract (silent: 4), none unweighted, every deforming bone used.
-5. Before animation: a pose sweep and a bend test per joint (arm raised, elbow, knee, shoulder, hip, squat, reach across, head); look for skin gaps and parts passing through each other. Contact sheet: fixed camera, light, labelled frames (a clip: every frame, `creative.md` "Visual loop"); read every image back.
-6. Skins share one skeleton, bone map and rest pose (clips, hitboxes and carry stay shared); repeat 4-5 per skin. A per-skin proportion lever is an owner-approved exception, asked before round 1 when the concept is out of reach of the shared rig.
+5. Before animation: a pose sweep and a bend test per joint at its full range; look for skin gaps and parts passing through each other. Contact sheet: fixed camera, light, labelled frames (a clip: every frame, `creative.md` "Visual loop"); read every image back.
+6. Skins share one skeleton, bone map and rest pose (clips, hitboxes and carry stay shared); repeat 4-5 per skin. A per-skin proportion lever is an owner-approved exception: before round 1, compare the concept's joint heights and proportions with the rig's and ask about any gap the mesh alone can't close.
 7. Blender, renders: machine lock render kind (skill machine-lock-run). No random seeds, timestamps.
 8. Validate export re-imported from disk vs contract; sheet; commit (skill builder).
 
-Advice: rigid plates gap at elbows, shoulders, hands; test raised arm, head, neck first. Metarig script API may fail in installed Blender: try early, fall back to bone list. Motion keyed, retargeted or mocap per repo.
-
-Poses: start from a given or approved reference image; first check the rig's bones and limits can reach it, else name the real lever. Judge a hand accessory edge-on and in the hold frame; with arm length fixed by the rig, thickness is the lever.
-
-First-person poses:
-- Check the weapon head stays in frame at every key pose before refining the hands; arm armour close to the camera eats the frame.
-- When arms move away from the camera, check every changed frame for a forearm missing at the frame edge (a floating glove).
-- A hand facing the wrong way: turn the hand so its back faces the way the knuckles sit on the grip; trimming the fingers doesn't make it wrap.
+Advice: Metarig script API may fail in installed Blender: try early, fall back to bone list. Motion keyed, retargeted or mocap per repo.
 
 ## Character route
 

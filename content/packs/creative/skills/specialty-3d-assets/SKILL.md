@@ -18,7 +18,7 @@ Dispatch: senior-worker at least, never weak-worker; reads the repo profile's **
 7. Engine export conventions (up/forward axis, scale, origin): no scene correction. Deterministic: no seeds, timestamps, interactive state.
 8. Render after first run: several angles, one proving relied-on feature (profile, bevel, cutout); read every image back, say what you see. `<kit>/optional/comfy/render_glb.py`: kit lock wrapper, run directly (skill machine-lock-run); engine-side render (profile's lock) ships.
 9. Validate re-imported export, never source scene: names, triangle budget, dimensions vs size, one material per object, UVs. Wrong shape passes at right size: never report unseen.
-10. Sheet (renders, measurements vs budgets, shape constants, rebuild command); commit (skill builder). Textures and wear: skill `specialty-tech-art`, "Texture and wear".
+10. Sheet (renders, measurements vs budgets, shape constants, rebuild command); commit (skill builder). Textures and wear: skill `specialty-tech-art`.
 
 ## Never
 

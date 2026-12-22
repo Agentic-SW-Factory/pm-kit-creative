@@ -63,22 +63,17 @@ For art that ships on screen, once a picked concept exists:
    repo's render route, or ffmpeg or Pillow where the machine has them; an animated PNG is the
    fallback), is attached to any hub question, to-do or approval about it (`--attach`; the hub
    takes a file of up to 8 MiB).
-2. A first-person or game-camera render plays the clip the game plays under that pose (e.g. Idle),
-   never the rest pose (seen: a rest-pose first-person render showed the carry 0.1-0.2 of the frame
-   off).
-3. Biggest difference first: silhouette and proportion, then surface, then detail; no polish while a
+2. Biggest difference first: silhouette and proportion, then surface, then detail; no polish while a
    shape miss is open. First check your channels can reach the reference; if not, name the real lever.
-   A preview that applies a pose step twice can draw a rig offset from the game (seen: 30 mm low):
-   when a numeric probe and a render disagree, overlay the probe's points on the render before
-   tuning anything.
-4. Before the owner sees anything visual, a fresh strong-tier critic (skill `specialty-art-critique`,
-   never the builder) gets only the images. Fix what it lists, worst first.
-5. Each round ends with before, after and the reference side by side. A round the critic cannot call
+3. Before the owner sees anything visual, a fresh strong-tier critic (skill `specialty-art-critique`,
+   never the builder) gets only the images, with close crops of each `Crop:` part on your path in
+   the lessons tree. Fix what it lists, worst first.
+4. Each round ends with before, after and the reference side by side. A round the critic cannot call
    visibly closer stops the loop and goes to the coordinator with the blocker named; two flat rounds
    in a row is the hard stop. Never edit the reference to pass.
-6. After the critic passes, the director's final look check reads the same images: `Look: ACCEPT` or
+5. After the critic passes, the director's final look check reads the same images: `Look: ACCEPT` or
    what is wrong.
-7. Live Blender (the kit's bridge) is allowed; write every live change back into the script and re-run
+6. Live Blender (the kit's bridge) is allowed; write every live change back into the script and re-run
    it headless before review. A live-edited `.blend` is never committed.
 
 ## Optional aids
@@ -86,8 +81,7 @@ For art that ships on screen, once a picked concept exists:
 Never required, never the critic's score: `art_score.py`, `motion_check.py`, width rows, turnarounds,
 Step 0 sheets, the generated route (with its bake and LOD steps), the Blender bridge.
 
-## Lessons into the skills
+## Lessons
 
-When a round, a critic's Lessons line or the owner's art guidance teaches a general lesson, write it as
-one plain line into the skill it governs, on your branch beside the work (else in your report). No
-record, no to-do, no project or person names.
+Art lessons live by subject kind under `<kit>/knowledge/asset-generation/lessons/INDEX.md`: before
+the first round, read the files it names on your path; add a lesson as it says.
