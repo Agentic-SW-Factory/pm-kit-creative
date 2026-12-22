@@ -13,12 +13,12 @@ Dispatch: senior-worker at least, never weak-worker; reads the repo profile's **
 2. Bone map = contract. Armature by script: metarig renamed to map, or bone list at landmarks measured on mesh. Before weighting: one root, contract's parent chain, rest pose, consistent roll, exact names, joints inside mesh.
 3. One continuous mesh, joint edge loops. A capped tube per limb segment cannot bend: rebuild, never weight around. A rigid plate within one bone segment: 100% to it; spanning a joint: split.
 4. Weights by script by default; paint or edit where an organic form needs it. Check: normalised, influences per vertex within contract (silent: 4), none unweighted, every deforming bone used.
-5. Before animation: a pose sweep and a bend test per joint at its full range; look for skin gaps and parts passing through each other. Contact sheet: fixed camera, light, labelled frames (a clip: every frame, `creative.md` "Visual loop"); read every image back.
-6. Skins share one skeleton, bone map and rest pose (clips, hitboxes and carry stay shared); repeat 4-5 per skin. A per-skin proportion lever is an owner-approved exception: before round 1, compare the concept's joint heights and proportions with the rig's and ask about any gap the mesh alone can't close.
+5. Before animation: a pose sweep and a bend test per joint at its full range; look for skin gaps and parts passing through each other. Contact sheet: fixed camera, light, labelled frames (a clip: every frame, `creative.md` "Visual loop"); read every image back. Before a round's plan is fixed, try each planned change in a scratch build with every budget and fit check; the plan keeps what passed.
+6. Skins share one skeleton, bone map and rest pose (clips, hitboxes and carry stay shared); repeat 4-5 per skin. A per-skin proportion lever is an owner-approved exception: ask for it at the Visual loop's step 0.
 7. Blender, renders: machine lock render kind (skill machine-lock-run). No random seeds, timestamps.
 8. Validate export re-imported from disk vs contract; sheet; commit (skill builder).
 
-Advice: Metarig script API may fail in installed Blender: try early, fall back to bone list. Motion keyed, retargeted or mocap per repo.
+Advice: Metarig script API may fail in installed Blender: try early, fall back to bone list.
 
 ## Character route
 
