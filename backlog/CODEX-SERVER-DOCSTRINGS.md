@@ -20,8 +20,26 @@ summary: blender_server.py and comfy_server.py docstrings still say Codex refuse
 
 ## Found
 
-Found on pack/codex-art-docs; not folded: docs-only branch with no pulled record: the design-first guard refuses source writes there; comment text only
+Found on pack/codex-art-docs, and fixed there: the kit's Codex art route (kit commit 89247df8) opens the blender and comfy servers to a Codex topic session, but the module docstrings of both Codex server entries still say the guard refuses every call for now.
+
+## Design
+
+Comment text only; no code, name or behaviour changes.
+
+- `blender_server.py` docstring: replace "Codex's guard ... refuses every call of the blender_* tools for now ..., so a Codex session can list them but not use them" with "Codex's guard (hosts/codex/adapter/policy.py) opens the blender_* tools to a topic session only and refuses them to every other marked session (docs/blender-mcp.md "Known limits")."
+- `comfy_server.py` docstring: the same sentence for comfy_*, pointing to the same section, which holds the rule for both servers.
+- Home: the two entries' own docstrings; the rule itself stays in docs/blender-mcp.md. Risk: low. Net lines: about 0. Tests: none added or changed; tests/blendermcp/test_server.py and tests/comfymcp/test_server.py run the entries as processes and stay green.
+
+## Files
+
+- hosts/codex/shell/mcp/blender_server.py
+- hosts/codex/shell/mcp/comfy_server.py
+
+## Done when
+
+- Neither docstring says Codex refuses every call (grep "for now" in both files finds nothing).
+- Both name the topic session and point to docs/blender-mcp.md "Known limits".
 
 ## Why this is here
 
-Recorded by `backlog.py add`. Unprioritised on purpose: prioritising it is a separate act by somebody not mid-discovery.
+A reader of either entry is told art tools cannot be used on Codex, which is false.
