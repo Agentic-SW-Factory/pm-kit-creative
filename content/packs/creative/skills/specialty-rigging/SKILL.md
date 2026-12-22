@@ -25,11 +25,11 @@ Poses: start from a given or approved reference image; first check the rig's bon
 First-person poses:
 - Check the weapon head stays in frame at every key pose before refining the hands; arm armour close to the camera eats the frame.
 - When arms move away from the camera, check every changed frame for a forearm missing at the frame edge (a floating glove).
-- A hand facing the wrong way is not fixed by shortening its fingers: for a grip to read as wrapping, the back of the hand faces the viewer's side the knuckles are on.
+- A hand facing the wrong way: turn the hand so its back faces the way the knuckles sit on the grip; trimming the fingers doesn't make it wrap.
 
 ## Character route
 
-Optional, for a generated character (caps: `<kit>/knowledge/asset-generation/BEST_PRACTICES.md`): picked A-pose sheet, TRELLIS.2 mesh, cleanup script (joint loops, texture and normal bake, LODs), Rigify metarig renamed to the bone map, automatic weights. Locomotion: mocap (CMU BVH first, Mixamo only owner-downloaded), retargeted and baked, or keyed with Bezier easing, overlap, damped springs for tails and cloth. Visual loop (`creative.md`): every frame of each clip as contact sheets; the critic reads them; the owner gets the playable clip (gif).
+Optional, for a generated character (caps: `<kit>/knowledge/asset-generation/BEST_PRACTICES.md`): picked A-pose sheet, TRELLIS.2 mesh, cleanup script (joint loops, texture and normal bake, LODs), Rigify metarig renamed to the bone map, automatic weights. Locomotion: mocap (CMU BVH first, Mixamo only owner-downloaded), retargeted and baked, or keyed with Bezier easing, overlap, damped springs for tails and cloth. Visual loop (`creative.md`): every frame of each clip as contact sheets; the critic reads them; the owner gets the playable clip.
 
 ## Never
 
