@@ -70,7 +70,7 @@ For art that ships on screen, once a picked concept exists:
 4. Each round ends with before, after and the reference side by side. A part still wrong gets 2-3
    variants by different levers, side by side next round; the critic picks. A round the critic cannot
    call visibly closer goes to the coordinator, blocker named; two flat rounds in a row is the hard
-   stop. Never edit the reference to pass.
+   stop (a variants round does not count toward it). Never edit the reference to pass.
 5. After the critic passes the finish, the director's final look check reads the same images:
    `Look: ACCEPT` or what is wrong.
 6. Live Blender (the kit's bridge) is allowed; write every live change back into the script and re-run
@@ -79,7 +79,7 @@ For art that ships on screen, once a picked concept exists:
 ## Optional aids
 
 Never required, never the critic's score: `art_score.py`, `motion_check.py`, width rows, turnarounds,
-Step 0 sheets, the generated route (with its bake and LOD steps), the Blender bridge.
+the optional 5-10 concept sheet, the generated route (with its bake and LOD steps), the Blender bridge.
 
 ## Lessons
 
