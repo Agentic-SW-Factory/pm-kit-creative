@@ -35,3 +35,12 @@ Found on no branch (or on a branch since landed); not folded: pack content; move
 ## Why this is here
 
 Recorded by `backlog.py add`. Unprioritised on purpose: prioritising it is a separate act by somebody not mid-discovery.
+
+## Style goal (from kit KIT-CRITIC-STYLE-GOAL, kit/critic-style-goal)
+
+The owner disagreed twice with the critic ranking styles it cannot weigh (Q-2683, Q-2695). The kit side (coordinator-dispatch/creative.md) makes every creative brief carry a STYLE GOAL. Use STYLE GOAL everywhere here, never TARGET: "target" already means the matched reference.
+
+- specialty-tech-art/creative.md, "The brief block": after FEEL, add "STYLE GOAL: the style or use the work is judged against, in the owner's words." Line 11 ("A missing FEEL does not stop the work: propose one...") stays FEEL-only. A missing STYLE GOAL is asked, never proposed or defaulted.
+- specialty-art-critique/SKILL.md line 10 (inputs): add "the brief's STYLE GOAL".
+- A new step after step 4: "Score against the STYLE GOAL only. Rounds that differ in style, not in quality, are not ranked: say so, name no single best, and give each round's fit to the STYLE GOAL. No STYLE GOAL: rank no styles, say so, and list only faults that hold in any style."
+- Step 5: for rounds that differ in style, an `Owner picks:` line naming both rounds, before `Lessons:`. The last line stays exactly `Verdict: PASS` or `Verdict: ITERATE`. No tool parses the critic's tail (checked in both repos).
