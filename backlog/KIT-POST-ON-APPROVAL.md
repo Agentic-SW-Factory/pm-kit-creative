@@ -3,8 +3,8 @@ area: content
 priority: -
 priority_by: -
 effort: -
-state: open
-blocked_on: -
+state: blocked
+blocked_on: item:KIT-VIDEO-DELIVERY
 scope: content/packs/creative
 summary: Post a prepared video to a platform only on the owner's hub approval click; agents never hold the credentials
 
