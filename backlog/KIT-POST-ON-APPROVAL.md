@@ -1,7 +1,7 @@
 id: KIT-POST-ON-APPROVAL
 area: content
-priority: -
-priority_by: -
+priority: 3
+priority_by: agent
 effort: -
 state: blocked
 blocked_on: item:KIT-VIDEO-DELIVERY
