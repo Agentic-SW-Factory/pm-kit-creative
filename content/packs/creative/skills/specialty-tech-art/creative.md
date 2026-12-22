@@ -53,33 +53,33 @@ closely. Photoreal is refused. A fix to something already approved skips to the 
 
 For art that ships on screen, once a picked concept exists:
 
-1. Render at the reference's camera, framed and lit like it, beside the reference. An animation
-   (a character clip, a swing, any motion) is rendered whole (owner rule): every frame, shown to the
-   critic as stills in order on labelled contact sheets (a critic reads only the first frame of a
-   gif; above 20 images per request each is at most 3000 px a side), never a few picked stills.
-   The critic judges motion across frames as well as each pose. `render_glb.py --filmstrip` draws
-   `--frames N` (default 8) per clip, one row per clip: raise N to cover the whole clip and, for a
-   long one, split the frames into sheets of 12-16. The animation itself, as a gif (made by the
-   repo's render route, or ffmpeg or Pillow where the machine has them; an animated PNG is the
-   fallback), is attached to any hub question, to-do or approval about it (`--attach`; the hub
-   takes a file of up to 8 MiB).
-2. Biggest difference first: silhouette and proportion, then surface, then detail; no polish while a
-   shape miss is open. First check your channels can reach the reference; if not, name the real lever.
+0. Before round 1, one picture beside the reference: the fixed parts plain (shared rig, held item at
+   real size) through the game camera at the reference's; a gap they or your channels can't reach
+   goes to the owner, real lever named. Lay a game capture over the preview: judge what it draws.
+1. Render at the reference's camera, framed and lit like it, beside it. An animation is rendered
+   whole (owner rule): every frame as stills in order on labelled contact sheets, judged for motion and
+   pose (a critic reads only a gif's first frame; above 20 images per request each is at most 3000 px
+   a side). `render_glb.py --filmstrip --frames N` (default 8) draws a row per clip: N covers the clip,
+   in sheets of 12-16 when long. The gif (ffmpeg or Pillow; else an animated PNG) goes with any hub
+   post about it (`--attach`, 8 MiB).
+2. Biggest difference first: silhouette and proportion, on grey renders until the critic passes the
+   shape; then surface, then detail. Each planned change names the render where it shows.
 3. Before the owner sees anything visual, a fresh strong-tier critic (skill `specialty-art-critique`,
-   never the builder) gets only the images, with close crops of each `Crop:` part on your path in
-   the lessons tree. Fix what it lists, worst first.
-4. Each round ends with before, after and the reference side by side. A round the critic cannot call
-   visibly closer stops the loop and goes to the coordinator with the blocker named; two flat rounds
-   in a row is the hard stop. Never edit the reference to pass.
-5. After the critic passes, the director's final look check reads the same images: `Look: ACCEPT` or
-   what is wrong.
+   never the builder) gets only the images, with close crops of each `Crop:` part your lessons name.
+   Fix what it lists, worst first.
+4. Each round ends with before, after and the reference side by side. A part still wrong gets 2-3
+   variants by different levers, side by side next round; the critic picks. A round the critic cannot
+   call visibly closer goes to the coordinator, blocker named; two flat rounds in a row is the hard
+   stop (a part's first variants round does not count toward it). Never edit the reference to pass.
+5. After the critic passes the finish, the director's final look check reads the same images:
+   `Look: ACCEPT` or what is wrong.
 6. Live Blender (the kit's bridge) is allowed; write every live change back into the script and re-run
    it headless before review. A live-edited `.blend` is never committed.
 
 ## Optional aids
 
 Never required, never the critic's score: `art_score.py`, `motion_check.py`, width rows, turnarounds,
-Step 0 sheets, the generated route (with its bake and LOD steps), the Blender bridge.
+the optional concept sheet, the generated route (with its bake and LOD steps), the Blender bridge.
 
 ## Lessons
 
