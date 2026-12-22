@@ -8,6 +8,10 @@ Applies to: concept and mood images made with an image generator, of any subject
   generator sends the beam into the sky.
 - Draw a moving or hazardous mechanic explicitly (its seams, its motion, the hazard's source, what
   casts the safe zone), or the picture sells only the mood.
-- When text prompts keep missing a spatial idea, draw a rough layout image by script and restyle it
-  with an image edit; then one polish pass only, since each later edit drifts off the idea.
+- When text prompts keep missing a spatial idea, draw a rough layout by script and edit with it as one
+  input image and a finished image as a second, for style: that keeps both the idea and the finish.
+- After that, only narrow edits that each do one thing ("remove only the extra lamp"): an edit asking
+  for several changes, or for bigger objects, moves or multiplies them.
+- A shape drawn flat on the floor (a wedge, a lane) reads when it points toward the camera; seen
+  side-on it collapses to a thin line.
 - Concepts made to compare directions get the same finish, or the viewer picks on finish, not idea.
