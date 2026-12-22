@@ -1,7 +1,7 @@
 id: CREATIVE-COMFY-KREA2-MTP
 area: optional
-priority: -
-priority_by: -
+priority: 3
+priority_by: agent
 effort: -
 state: open
 blocked_on: -
