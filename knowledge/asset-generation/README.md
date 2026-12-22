@@ -12,12 +12,13 @@ repository and win over this folder.
 | File | What it holds | Who writes |
 |---|---|---|
 | `MODELS.md` | The approved models, licences, measured speed, strengths and weaknesses | A pack branch, when a model is added or a measurement changes. Agents report it |
-| `BEST_PRACTICES.md` | Generator and tool recipes (models, settings, prompt mechanics that hold whatever the subject) | Owner only. Agents propose a recipe once it has held up at least twice in the library's session records or a repo's `docs/ops/assets.md` |
+| `BEST_PRACTICES.md` | Generator and tool recipes: models, parameters, workflow settings | Owner only. Agents propose a recipe once it has held up at least twice in the library's session records or a repo's `docs/ops/assets.md` |
 | `LIBRARY.md` | The shared creative library: layout, entry keys, search, reuse, add, session records | A pack branch. Agents add assets and session records to the library itself |
 | `lessons/` | Art lessons by subject kind, judged by eye (`lessons/INDEX.md`) | A pack branch, by the session that learned it |
 
-How a generator or tool behaves whatever it depicts is a `BEST_PRACTICES.md` recipe; how a kind of
-art looks or fails to the eye is a `lessons/` rule.
+A generator or tool setting (which model, which parameters, which workflow settings) is a
+`BEST_PRACTICES.md` recipe. How a kind of art looks or fails to the eye, how to brief or compose an
+image, and the tool steps for getting a layout right are `lessons/` rules.
 
 ## The tool
 

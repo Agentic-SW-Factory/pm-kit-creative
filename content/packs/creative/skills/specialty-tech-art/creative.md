@@ -84,4 +84,4 @@ Step 0 sheets, the generated route (with its bake and LOD steps), the Blender br
 ## Lessons
 
 Art lessons live by subject kind under `<kit>/knowledge/asset-generation/lessons/INDEX.md`: before
-the first round, read the files it names on your path; add a lesson as it says.
+making concepts or the first round, read the files it names on your path; add a lesson as it says.

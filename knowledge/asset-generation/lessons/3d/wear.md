@@ -16,4 +16,5 @@ Applies to: any textured 3D asset.
   tuned on a light skin can read as white hairlines on a dark one.
 - A tinted skin tints its wear colours too, and a mark can stand out by colour while matching its
   surround in brightness: judge each tinted skin by eye.
+- A mark tuned only to its own value can sink into its surround: judge it against what is around it.
 - Fix a weak mark at the mark, never with a material-wide lever that moves approved marks too.

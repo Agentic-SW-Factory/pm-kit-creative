@@ -43,5 +43,6 @@ When a round, a critic's `Lessons:` line or the owner's art guidance teaches som
    above; no folder for the subject kind, make it.
 4. A file past about 12 lessons splits by topic.
 5. Write it on a branch of the creative pack's repository as you work; your report lists each
-   lesson and its file. A generator or tool recipe that holds whatever the subject is no lesson
-   here: it goes to `BEST_PRACTICES.md` (README rule 5).
+   lesson and its file. A generator or tool setting (model, parameters, workflow settings) is no
+   lesson here: it goes to `BEST_PRACTICES.md` (README rule 5). How to brief or compose an image,
+   and the tool steps for getting a layout right, are lessons.
