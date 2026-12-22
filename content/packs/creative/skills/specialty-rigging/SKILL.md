@@ -29,7 +29,7 @@ First-person poses:
 
 ## Character route
 
-Optional, for a generated character (caps: `<kit>/knowledge/asset-generation/BEST_PRACTICES.md`): picked A-pose sheet, TRELLIS.2 mesh, cleanup script (joint loops, texture and normal bake, LODs), Rigify metarig renamed to the bone map, automatic weights. Locomotion: mocap (CMU BVH first, Mixamo only owner-downloaded), retargeted and baked, or keyed with Bezier easing, overlap, damped springs for tails and cloth. Visual loop (`creative.md`): every frame of each clip as contact sheets; the critic reads them; the owner gets the playable clip.
+Optional, for a generated character (caps: `<kit>/knowledge/asset-generation/BEST_PRACTICES.md`): picked A-pose sheet, TRELLIS.2 mesh, cleanup script (joint loops, texture and normal bake, LODs), Rigify metarig renamed to the bone map, automatic weights. Locomotion: mocap (CMU BVH first, Mixamo only owner-downloaded), retargeted and baked, or keyed with Bezier easing, overlap, damped springs for tails and cloth. Clips: `creative.md` "Visual loop".
 
 ## Never
 
