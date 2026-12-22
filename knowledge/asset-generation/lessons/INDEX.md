@@ -13,7 +13,7 @@ builder shows the critic in close crops.
 ## Files
 
 - `review.md` | any art
-- `rounds.md` | planning and running art rounds
+- `rounds.md` | any art
 - `concept-images.md` | concept and mood images made with an image generator
 - `maps/layout.md` | game maps and arenas
 - `ui/layout.md` | UI and HUD

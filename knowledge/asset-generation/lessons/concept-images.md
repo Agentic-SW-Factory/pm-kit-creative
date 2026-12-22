@@ -14,8 +14,6 @@ Applies to: concept and mood images made with an image generator, of any subject
   for several changes, or for bigger objects, moves or multiplies them.
 - Edit from the last good image, never from the latest edit: chained edits drift, so drop an edit
   that made it worse.
-- On a symmetric layout counts multiply (one extra object appears on each side): back the count
-  with a layout drawing.
 - A shape drawn flat on the floor (a wedge, a lane) reads when it points toward the camera; seen
   side-on it collapses to a thin line.
 - Concepts made to compare directions get the same finish, or the viewer picks on finish, not idea.
