@@ -61,7 +61,7 @@ For art that ships on screen, once a picked concept exists:
    the whole clip and, for a long one, split the frames into sheets of 12-16. The animation itself,
    as a gif (made by the repo's render route, or ffmpeg or Pillow where the machine has them; an
    animated PNG is the fallback), is attached to any owner question or render check about it
-   (`--attach`; limits: skill `hub-ops`).
+   (`--attach`; the hub takes a file of up to 8 MiB).
 2. A render plays the clip the game plays under that pose (e.g. Idle), never the rest pose (seen: a
    rest-pose first-person render showed the carry 0.1-0.2 of the frame off).
 3. Biggest difference first: silhouette and proportion, then surface, then detail; no polish while a
