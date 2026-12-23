@@ -33,6 +33,11 @@ TEXT_GENERATE = {"TextGenerate": {"input": {
         "mtp": ["COMBO", {"default": "auto"}],
     },
 }}}
+# an option with a required socket, a seed (its control value is saved after it) and a string
+PAID_ON = {"required": {"images": widget("COMFY_AUTOGROW_V3"), "seed": widget("INT")},
+           "optional": {"negative_prompt": widget("STRING")}}
+GENERATE = {"Generate": {"input": {"required": {
+    "model": ["COMFY_DYNAMICCOMBO_V3", {"options": [{"key": "m", "inputs": PAID_ON}]}]}}}}
 
 
 class DynamicComboOptionalWidgets(unittest.TestCase):
@@ -43,9 +48,9 @@ class DynamicComboOptionalWidgets(unittest.TestCase):
                 "sampling_mode.top_p": 0.95, "sampling_mode.seed": 1234,
                 "sampling_mode.presence_penalty": 1.5, "thinking": True, "use_default_template": False}
 
-    def convert(self, values):
-        node = {"id": 1, "type": "TextGenerate", "widgets_values": values}
-        with mock.patch.object(C, "_object_info", TEXT_GENERATE):
+    def convert(self, values, info=TEXT_GENERATE):
+        node = {"id": 1, "type": next(iter(info)), "widgets_values": values}
+        with mock.patch.object(C, "_object_info", info):
             return C.to_api({"nodes": [node], "links": []})["1"]["inputs"]
 
     def test_a_save_without_mtp_sends_none(self):
@@ -53,6 +58,10 @@ class DynamicComboOptionalWidgets(unittest.TestCase):
 
     def test_a_saved_mtp_lands_in_mtp(self):
         self.assertEqual(self.convert(self.SAVED + ["off"]), dict(self.EXPECTED, mtp="off"))
+
+    def test_an_options_sockets_and_control_values_are_read_as_a_nodes_own(self):
+        self.assertEqual(self.convert(["m", 42, "randomize", "blurry"], GENERATE),
+                         {"model": "m", "model.seed": 42, "model.negative_prompt": "blurry"})
 
 
 if __name__ == "__main__":
