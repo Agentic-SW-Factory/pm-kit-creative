@@ -94,7 +94,7 @@ def _widgets(inputs):
             opts = spec[1] if isinstance(spec, (list, tuple)) and len(spec) > 1 and isinstance(spec[1], dict) else {}
             is_widget = isinstance(typ, list) or typ in (
                 "INT", "FLOAT", "STRING", "BOOLEAN", "COMBO", "COLOR", "LOAD_3D", "COMFY_DYNAMICCOMBO_V3") or (
-                "default" in opts and not str(typ).isupper())
+                "default" in opts or "widgetType" in opts)
             if is_widget and not opts.get("forceInput"):
                 control = bool(opts.get("control_after_generate")) or (
                     typ == "INT" and name in ("seed", "noise_seed"))
@@ -124,7 +124,9 @@ def _widget_values(node):
         for name, typ, control, opts in widgets:
             if i >= len(wv):
                 return
-            value = values[prefix + name] = wv[i]
+            value = wv[i]
+            # a bare list would be read as a link; ComfyUI unwraps this
+            values[prefix + name] = {"__value__": value} if isinstance(value, list) else value
             i += 1
             if control and i < len(wv) and wv[i] in ("fixed", "increment", "decrement", "randomize"):
                 i += 1
