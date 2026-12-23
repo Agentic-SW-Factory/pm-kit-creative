@@ -6,10 +6,13 @@ effort: -
 state: pulled
 pulled_at: 2026-12-23
 pulled_by: pack/character-consistency
-design: c33ff24a47a3665f0c4e80537eb211d05c034b28
+design_base: c33ff24a47a3665f0c4e80537eb211d05c034b28
+design_by: a4d211cdd13af29c9
+design_sha: fae248ab189a47755f6f7426c5c3711b1277995bb0ea416c676a9bc43358b9db
 blocked_on: -
+scope: knowledge/asset-generation/lessons/concept-images.md
+scope: knowledge/asset-generation/lessons/INDEX.md
 scope: content/packs/creative/skills/specialty-rigging/SKILL.md
-scope: knowledge/asset-generation/lessons
 summary: Research one character kept consistent across ComfyUI stills and Blender shots; add on-2s/beat lines to rigging
 
 Owner request 2026-12-14, relayed by project-fuse's coordinator (items 1 and 3: animation, character).
