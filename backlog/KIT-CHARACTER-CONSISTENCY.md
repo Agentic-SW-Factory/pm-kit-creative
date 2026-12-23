@@ -3,12 +3,8 @@ area: content
 priority: 4
 priority_by: agent
 effort: -
-state: pulled
-pulled_at: 2026-12-23
-pulled_by: pack/character-consistency
+state: open
 design_base: c33ff24a47a3665f0c4e80537eb211d05c034b28
-design_by: a81b8d0b05c238131
-design_sha: f51acee660e1af3a720888c19f9fcaff9e386cd97db5b218a449b3995d2ee154
 blocked_on: -
 scope: knowledge/asset-generation/lessons/concept-images.md
 scope: knowledge/asset-generation/lessons/INDEX.md
