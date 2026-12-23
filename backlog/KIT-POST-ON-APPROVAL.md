@@ -3,8 +3,9 @@ area: content
 priority: 3
 priority_by: agent
 effort: -
-state: open
-blocked_on: -
+state: blocked
+blocked_on: condition
+until: condition record:project-manager:KIT-POST-ON-APPROVAL closed
 scope: content/packs/creative
 summary: Post a prepared video to a platform only on the owner's hub approval click; agents never hold the credentials
 
@@ -39,3 +40,5 @@ Found on no branch (or on a branch since landed); not folded: moved from the kit
 ## Why this is here
 
 Recorded by `backlog.py add`. Unprioritised on purpose: prioritising it is a separate act by somebody not mid-discovery.
+
+Blocked on condition (2026-12-23): the pack half of the same owner request; hub question Q-2833, bound to the kit record, decides whether anything is built
