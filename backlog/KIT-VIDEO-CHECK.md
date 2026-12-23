@@ -3,7 +3,10 @@ area: content
 priority: 3
 priority_by: agent
 effort: -
-state: open
+state: pulled
+pulled_at: 2026-12-23
+pulled_by: pack/video-check
+design: a6fd1eb758570ac57a9a74ce7c9e51b4a6e41804
 blocked_on: -
 scope: content/packs/creative
 summary: Video check tool: ffprobe spec check plus timed frame strip and sheet, for the creative pack
