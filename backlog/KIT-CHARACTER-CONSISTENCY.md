@@ -9,7 +9,6 @@ pulled_by: pack/character-consistency
 design: c33ff24a47a3665f0c4e80537eb211d05c034b28
 blocked_on: -
 scope: content/packs/creative/skills/specialty-rigging/SKILL.md
-scope: knowledge/asset-generation/BEST_PRACTICES.md
 scope: knowledge/asset-generation/lessons
 summary: Research one character kept consistent across ComfyUI stills and Blender shots; add on-2s/beat lines to rigging
 
