@@ -16,10 +16,12 @@ Found by the code review of pack/krea2-mtp (CREATIVE-COMFY-KREA2-MTP), by readin
 
 `_widget` in optional/comfy/comfy_api.py lists the input types that have a saved value. `COLORS` is not among them, so BuildJsonPromptIdeogram's required `color_palette` is dropped from the converted graph in 4 installed templates, for example image_ming_image_01_design_image_edit. The server is expected to reject a graph missing a required input.
 
+Also observed: 17 installed local LTX templates (for example video_ltx2_3_i2v) convert with LTXVEmptyLatentAudio `batch_size` 25 where the saved value is 1, because the `FLOAT,INT` input `frame_rate` is not treated as a widget.
+
 ## Done when
 
 - Converting image_ming_image_01_design_image_edit sends `color_palette` with its saved value, and the values after it do not shift (unit test in tests/optional/comfy/test_comfy_api.py).
-- A comparison over all installed templates shows no other change.
+- A comparison over all installed templates shows no template's value changes outside these inputs: the `COLORS`, `CURVE`, `BOUNDING_BOX`, `BOUNDING_BOXES` and `widgetType` inputs, the list values now wrapped, and the values after them that had shifted.
 
 ## Found
 
