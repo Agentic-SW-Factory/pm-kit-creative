@@ -6,7 +6,9 @@ effort: -
 state: pulled
 pulled_at: 2026-12-23
 pulled_by: pack/video-check
-design: a6fd1eb758570ac57a9a74ce7c9e51b4a6e41804
+design_base: a6fd1eb758570ac57a9a74ce7c9e51b4a6e41804
+design_by: a463e91fa52ea891b
+design_sha: 615c7ca1e28ab10f610857df6374bedf99696c1301461ab05f041325866b0134
 blocked_on: -
 scope: optional/comfy/video_check.py
 scope: tests/optional/comfy/test_video_check.py
