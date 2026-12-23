@@ -9,6 +9,9 @@ pulled_by: pack/video-delivery
 design: 8d43de2527cacb1c3b2569754f3900d45cf365fe
 blocked_on: -
 scope: content/packs/creative
+scope: optional/comfy/video_check.py
+scope: optional/comfy/video_platforms.json
+scope: tests/optional/comfy/test_video_check.py
 summary: Delivery skill: owner-posts rule, per-platform spec table (YouTube, TikTok, Reels, X), captions, AI label
 
 
