@@ -2,13 +2,15 @@
 
 ## The brief block
 
-> FEEL: one sentence. REFERENCES: one to three (a game and what specifically, or an image or clip
-> path, including any inspiration the owner sent). KEEP: what must carry over from an owner image;
-> the rest is free. QUALITY REFERENCE: what the finish is judged against (a game the owner likes,
-> or the best asset in the repo). AVOID: one line. SCOPE OF CHOICE: the agent may propose X, may not
-> change Y.
+> FEEL: one sentence. STYLE GOAL: the style or use the work is judged against, in the owner's words.
+> REFERENCES: one to three (a game and what specifically, or an image or clip path, including any
+> inspiration the owner sent). KEEP: what must carry over from an owner image; the rest is free.
+> QUALITY REFERENCE: what the finish is judged against (a game the owner likes, or the best asset in
+> the repo). AVOID: one line. SCOPE OF CHOICE: the agent may propose X, may not change Y.
 
-A missing FEEL does not stop the work: propose one, mark it a default, say so in your report.
+A missing FEEL does not stop the work: propose one, mark it a default, say so in your report. A
+missing STYLE GOAL does not stop work that has a reference or is at the concepts step: ask for it in
+your report, never propose or default one (the owner's pick of a concept sets it).
 
 Inspiration is not the target. "The reference" is the picked concept, matched closely, or an image
 the owner names as the standard for that work. The quality reference judges finish only and is never
@@ -65,12 +67,13 @@ For art that ships on screen, once a picked concept exists:
 2. Biggest difference first: silhouette and proportion, on grey renders until the critic passes the
    shape; then surface, then detail. Each planned change names the render where it shows.
 3. Before the owner sees anything visual, a fresh strong-tier critic (skill `specialty-art-critique`,
-   never the builder) gets only the images, with close crops of each `Crop:` part your lessons name.
-   Fix what it lists, worst first.
+   never the builder) gets only the images, the STYLE GOAL and the KEEP list, with close crops of
+   each `Crop:` part your lessons name. Fix what it lists, worst first.
 4. Each round ends with before, after and the reference side by side. A part still wrong gets 2-3
-   variants by different levers, side by side next round; the critic picks. A round the critic cannot
-   call visibly closer goes to the coordinator, blocker named; two flat rounds in a row is the hard
-   stop (a part's first variants round does not count toward it). Never edit the reference to pass.
+   variants by different levers, side by side next round; the critic picks on quality; variants that
+   differ in style go to the owner by its "Owner picks:" line. A round the critic cannot call visibly
+   closer goes to the coordinator, blocker named; two flat rounds in a row is the hard stop (a part's
+   first variants round does not count toward it). Never edit the reference to pass.
 5. After the critic passes the finish, the director's final look check reads the same images:
    `Look: ACCEPT` or what is wrong.
 6. Live Blender (the kit's bridge) is allowed; write every live change back into the script and re-run
