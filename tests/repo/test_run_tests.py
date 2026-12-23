@@ -114,6 +114,18 @@ class RunTest(unittest.TestCase):
         self.assertNotEqual(self.exit_of('self.fail()'), 0)
 
 
+class TestListTest(unittest.TestCase):
+    def test_text_is_knowledge_and_the_kit_modules(self):
+        self.assertEqual(run_tests.test_list(lambda t: [t], text=True), ['knowledge'] + list(run_tests.KIT_MODULES))
+
+    def test_default_is_every_target_and_the_kit_modules(self):
+        self.assertEqual(run_tests.test_list(lambda t: [t]), list(run_tests.TARGETS + run_tests.KIT_MODULES))
+
+    def test_target_with_no_modules_is_refused(self):
+        with self.assertRaises(run_tests.Refused):
+            run_tests.test_list(lambda t: [])
+
+
 class CoverageTest(unittest.TestCase):
     def test_every_test_package_is_a_target(self):
         tests = os.path.join(ROOT, 'tests')
