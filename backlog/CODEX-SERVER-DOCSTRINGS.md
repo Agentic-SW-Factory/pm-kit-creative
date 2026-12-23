@@ -6,7 +6,9 @@ effort: -
 state: pulled
 pulled_at: 2026-12-22
 pulled_by: pack/codex-art-docs
-design: a379b2e393cd5a0652fa4f01e15df354e77d9c40
+design_base: a379b2e393cd5a0652fa4f01e15df354e77d9c40
+design_by: a04447dce73cfbdda
+design_sha: f7776ed426cfeaff81b000691e6b669bb1aa586520144aa810169f7f1105ef5a
 blocked_on: -
 scope: hosts/codex/shell/mcp/blender_server.py
 scope: hosts/codex/shell/mcp/comfy_server.py
