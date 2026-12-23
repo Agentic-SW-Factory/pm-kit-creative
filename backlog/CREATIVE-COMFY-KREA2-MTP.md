@@ -10,6 +10,7 @@ design: a6fd1eb758570ac57a9a74ce7c9e51b4a6e41804
 blocked_on: -
 scope: optional/comfy/comfy_gen.py
 scope: optional/comfy/comfy_api.py
+scope: tests/optional/comfy/test_comfy_gen.py
 summary: comfy_gen.py image --model krea2 rejected: TextGenerate node 30:16 gets mtp True, not an allowed value
 
 ## Found
