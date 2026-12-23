@@ -40,3 +40,27 @@ Found on no branch (or on a branch since landed); not folded: owner direction re
 ## Why this is here
 
 Recorded by `backlog.py add`. Unprioritised on purpose: prioritising it is a separate act by somebody not mid-discovery.
+
+## Design
+
+Covers PACK-TEXT-ONLY-GATE, PACK-TEMPLATES-COVER and PACK-GITIGNORE-PYCACHE on one branch.
+
+Home: the gate's own step selection (kit docs/gate-run.md "Steps", "Selection"): `globs`, `exclude`, `skip_if_selected`. No selector in run_tests.py. Not `docs_only`: it never covers a strict path, and the kit's strict list holds `content/packs/**`, so a skill-text branch would still run the full gate.
+
+### Parts
+- `.kit.json` (owner path, by hub approval): `pack-tests` and `repo-tests` change from `always` to `globs ["*"]`, `exclude ["*.md"]`: any changed path that is not `.md` selects both. New step `text-tests`: `always`, `skip_if_selected ["pack-tests"]`, runs `tools/run_tests.py --text`. A full or daily run is the same two steps as today.
+- `tools/run_tests.py`: `KIT_MODULES` gains `tests.templates.test_templates` (both modes). `--text` runs the target `knowledge` and `KIT_MODULES` only. The module-list loop moves out of `main` into one function, `test_list(find, text)`: in, a finder (target to its modules) and the mode; out, the module names; `Refused` (exit 2) for a target with no modules, as now. No flag: the full list.
+- `.gitignore`: `__pycache__/` and `*.pyc`. It also keeps an untracked cache file from selecting the full gate on a text branch.
+
+### Tests
+tests/repo/test_run_tests.py, one new class on `test_list` with a stub finder: text mode is knowledge plus every kit module, the default is every target plus every kit module, an empty target is refused. Done check for selection: `gate.py --plan` or the gate log on a `.md`-only change and on a `.py` change.
+
+### Deletes
+Nothing.
+
+## Files
+
+- .gitignore
+- .kit.json
+- tests/repo/test_run_tests.py
+- tools/run_tests.py
