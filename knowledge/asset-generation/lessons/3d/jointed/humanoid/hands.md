@@ -12,3 +12,5 @@ Crop: the hands and the grip.
   thickness is the lever.
 - A hand can look seated by its joint points while its surface passes through the handle: judge
   clipping in close crops of the surface at every hold frame.
+- A skin's fix never moves the hands along a held item or changes how it is held: that is an
+  animation change, and needs its own decision.
