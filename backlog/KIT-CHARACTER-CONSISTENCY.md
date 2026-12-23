@@ -3,7 +3,10 @@ area: content
 priority: 4
 priority_by: agent
 effort: -
-state: open
+state: pulled
+pulled_at: 2026-12-23
+pulled_by: pack/character-consistency
+design: c33ff24a47a3665f0c4e80537eb211d05c034b28
 blocked_on: -
 scope: content/packs/creative/skills/specialty-rigging/SKILL.md
 scope: knowledge/asset-generation/BEST_PRACTICES.md
