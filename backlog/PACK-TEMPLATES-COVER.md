@@ -19,7 +19,8 @@ Found on no branch (or on a branch since landed); not folded: pack-repo change f
 
 ## Done when
 
-- tools/run_tests.py `KIT_MODULES` includes `tests.templates.test_templates`, and the pack gate runs it over the overlaid tree with the Art and Audio check not skipped (seen in the run's output).
+- tools/run_tests.py `KIT_MODULES` includes `tests.templates.test_templates`, and the pack gate runs it over the overlaid tree.
+- The Art and Audio check is not skipped there, shown red and green (the skip is a silent `continue`, so output cannot show it): `tools/run_tests.py --text` passes; with every "Audio" mention removed from the pack's skills for the run, `test_agent_sections_are_named_by_the_agents` fails on `Audio`; then the skills are restored.
 
 ## Why this is here
 
