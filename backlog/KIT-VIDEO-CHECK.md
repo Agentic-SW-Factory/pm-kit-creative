@@ -8,7 +8,9 @@ pulled_at: 2026-12-23
 pulled_by: pack/video-check
 design: a6fd1eb758570ac57a9a74ce7c9e51b4a6e41804
 blocked_on: -
-scope: content/packs/creative
+scope: optional/comfy/video_check.py
+scope: tests/optional/comfy/test_video_check.py
+scope: knowledge/asset-generation/README.md
 summary: Video check tool: ffprobe spec check plus timed frame strip and sheet, for the creative pack
 
 Owner request 2026-12-14, relayed by project-fuse's coordinator: extend the creative pack to "create a collection of assets and make animated videos for youtube" (item 2, edit/assembly).
