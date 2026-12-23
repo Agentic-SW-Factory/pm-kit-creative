@@ -25,7 +25,7 @@
   "tiktok": {
     "check": {"width": 1080, "height": 1920, "video_codec": "h264", "max_seconds": 600,
               "max_bytes": 4000000000},
-    "note": "width and height are the pack's choice (published range 360 to 4096 px), and so is h264 (H.265, VP8 and VP9 are also taken). Published frame rate: 23 to 60 fps. max_seconds and max_bytes are publishing-API values; every account gets 3 min, only some 5 or 10. Byte limit read as decimal.",
+    "note": "width and height are the pack's choice (published range 360 to 4096 px), and so is h264 (H.265, VP8 and VP9 are also taken). Publishing-API ranges: 23 to 60 fps, 360 to 4096 px. max_seconds and max_bytes are publishing-API values; every account gets 3 min, only some 5 or 10. Byte limit read as decimal.",
     "aspect": "9:16 is the pack's choice.",
     "caption": "2200 UTF-16 units. Subtitle file: not on the pages read.",
     "ai_label": "Creators must label AI-generated or significantly edited content that shows realistic-looking scenes or people. Label: \"Creator labeled as AI-generated\" (API field is_aigc).",
@@ -57,7 +57,7 @@
   "x": {
     "check": {"width": 720, "height": 1280, "video_codec": "h264", "min_seconds": 0.5,
               "max_seconds": 1200, "max_bytes": 512000000},
-    "note": "width and height are the pack's target, the vertical cut scaled. The best-practices page recommends 720x1280 but also states dimensions between 32x32 and 1280x1024 (Premium may upload 1080p). Published: 60 fps at most, mono or stereo. max_seconds and max_bytes are X's API values for a non-Premium account (Premium: 6 h, 16 GB); the limit for posting by hand was not read (help.x.com refuses fetches). Byte limit read as decimal.",
+    "note": "width and height are the pack's target, the vertical cut scaled. The best-practices page recommends 720x1280 but also states dimensions between 32x32 and 1280x1024 (Premium may upload 1080p). Published: mono or stereo. min_seconds (0.5) and 60 fps at most are X's API values. max_seconds and max_bytes are X's API values for a non-Premium account (Premium: 6 h, 16 GB); the limit for posting by hand was not read (help.x.com refuses fetches). Byte limit read as decimal.",
     "aspect": "Recommended 16:9 or 1:1; 1280x720, 720x1280 or 720x720.",
     "caption": "280 weighted characters (more with Premium): emoji and CJK count 2, a URL 23. Subtitles: SRT up to 1 MB.",
     "ai_label": "API field made_with_ai. Rule and viewer wording: not on the pages read.",
