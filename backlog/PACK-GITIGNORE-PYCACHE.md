@@ -3,7 +3,10 @@ area: .gitignore
 priority: 4
 priority_by: agent
 effort: -
-state: open
+state: pulled
+pulled_at: 2026-12-23
+pulled_by: pack/gate-tidy
+design: a6fd1eb758570ac57a9a74ce7c9e51b4a6e41804
 blocked_on: -
 scope: .gitignore
 summary: Pack repo has no .gitignore: test runs leave __pycache__ and .pyc untracked in pack worktrees
