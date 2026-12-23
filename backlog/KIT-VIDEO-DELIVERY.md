@@ -3,7 +3,10 @@ area: content
 priority: 3
 priority_by: agent
 effort: -
-state: open
+state: pulled
+pulled_at: 2026-12-23
+pulled_by: pack/video-delivery
+design: 8d43de2527cacb1c3b2569754f3900d45cf365fe
 blocked_on: -
 scope: content/packs/creative
 summary: Delivery skill: owner-posts rule, per-platform spec table (YouTube, TikTok, Reels, X), captions, AI label
