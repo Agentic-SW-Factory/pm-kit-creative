@@ -6,11 +6,13 @@ effort: -
 state: pulled
 pulled_at: 2026-12-23
 pulled_by: pack/video-delivery
-design: 8d43de2527cacb1c3b2569754f3900d45cf365fe
+design_base: 8d43de2527cacb1c3b2569754f3900d45cf365fe
+design_by: aec7901aa094f9a72
+design_sha: ba6f68b76055cda2ab5a73320b719fecdc3909509153628501ffcc785d7476b5
 blocked_on: -
-scope: content/packs/creative
 scope: optional/comfy/video_check.py
 scope: optional/comfy/video_platforms.json
+scope: content/packs/creative/skills/specialty-video-delivery/SKILL.md
 scope: tests/optional/comfy/test_video_check.py
 summary: Delivery skill: owner-posts rule, per-platform spec table (YouTube, TikTok, Reels, X), captions, AI label
 
