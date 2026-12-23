@@ -16,5 +16,5 @@ Crop: the face, the shoulders and the hips.
   around it: no outline fix helps while that part runs wrong.
 - Thicker limbs or gloves on a fixed skeleton merge when folded: test the tightest pose first, and
   taper them so the cuff, wrist and hand still show.
-- A shared animation puts a hand inside the torso: keep the trunk's shape, let the hand sink in and
-  report the animation as the cause; a torso bent round the hand reads as the body folding in.
+- When a shared animation puts a hand inside the torso, keep the trunk's shape, let the hand sink in
+  and report the animation as the cause: a torso bent round the hand reads as the body folding in.
