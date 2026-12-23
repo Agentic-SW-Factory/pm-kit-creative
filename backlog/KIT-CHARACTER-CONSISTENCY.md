@@ -7,8 +7,8 @@ state: pulled
 pulled_at: 2026-12-23
 pulled_by: pack/character-consistency
 design_base: c33ff24a47a3665f0c4e80537eb211d05c034b28
-design_by: a4d211cdd13af29c9
-design_sha: fae248ab189a47755f6f7426c5c3711b1277995bb0ea416c676a9bc43358b9db
+design_by: a81b8d0b05c238131
+design_sha: f51acee660e1af3a720888c19f9fcaff9e386cd97db5b218a449b3995d2ee154
 blocked_on: -
 scope: knowledge/asset-generation/lessons/concept-images.md
 scope: knowledge/asset-generation/lessons/INDEX.md
