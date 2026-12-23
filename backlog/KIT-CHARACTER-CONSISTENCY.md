@@ -41,107 +41,134 @@ Recorded by `backlog.py add`. Unprioritised on purpose: prioritising it is a sep
 
 ## Design
 
-Home: the method is a lesson, not a recipe, so it goes in `knowledge/asset-generation/lessons/concept-images.md`. README "Who writes" puts how to compose an image in `lessons/`, and only a generator setting in `BEST_PRACTICES.md`. The `edit` settings do not change here, and `BEST_PRACTICES.md` is owner only. No new tool, script, model or download.
+Round 2, the last: arm C of round 1 only, with better inputs. Round 1's design is in the store's history (backlog commit 25a496ba9a); what it found is in `## Result, round 1`. A failure ends the question; there is no third round.
+
+Home: the method is a lesson, not a recipe, so it goes in `knowledge/asset-generation/lessons/concept-images.md`. README "Who writes" puts how to compose an image in `lessons/`, and only a generator setting in `BEST_PRACTICES.md`, which is owner only and does not change. No new tool, script, model or download.
 
 ### Question
 
-Which images must `comfy_gen.py edit` be given so that one character stays the same in every still, and matches the Blender shots?
+Does a still keep the character when `comfy_gen.py edit` (Qwen-Image-Edit 2511, installed, approved) gets the posed Blender frame of that shot as image 1, a finish sheet in the model's own colours as image 2, and a sentence that says what to take from each?
+
+Three things change together since round 1: the sheet, four frames and one sentence. So a pass proves the recipe as a whole and says nothing about any single part; a failure does not say which part failed.
 
 ### Source of truth
 
-The rigged Blender model decides shape, parts, colours and proportions. Shots are rendered from it. Stills are edits of renders of it, so both sides start from the same thing. A detail invented in a still counts only once it is built into the model. A character with no model yet: the picked concept image leads until the model exists (this round does not test that case). Key stills only: running `edit` on every frame of a shot is not tested.
+The rigged Blender model decides shape, parts, colours and proportions. Shots are rendered from it; stills are edits of renders of it. A detail invented in a still counts only once it is built into the model. Key stills only: editing every frame of a shot is not tested. A character with no 3D model is not covered, and a face is not tested (the diver shows none).
 
-### What is installed
+Test characters, both the owner's own game models in the creative library, used only as test subjects: `rigging/diver-player-20261114.glb`, then `rigging/stevedore-player-20261115.glb` for the repeat.
 
-Read from the saved object_info of 2026-12-23 and the model folders:
+### Input 1: the finish sheet
 
-- Usable: Qwen-Image-Edit 2511 with the 4-step LoRA (`edit`, approved, Apache-2.0). Its encoder node takes 3 images; `edit` passes 2. The output takes its shape from image 1. The 2511 card claims better character consistency; the 2509 card says 1 to 3 input images work best and that depth, edge and keypoint maps work as inputs.
-- No IP-Adapter, PuLID or InstantID node. PhotoMaker, style-model and ControlNet nodes exist, but their model folders are empty.
-- Installed, not in `MODELS.md`, not used here: Qwen-Image 2.1 (up to 10 references, but its research licence bars commercial use) and the 2511 multiple-angles LoRA (Apache-2.0; 96 fixed camera positions, no poses, and a 3D model gives any angle already).
-- Cut: training a LoRA for each character. The trainer node exists, but the base model is 20 GB on a 12 GB card, and every new character would need its own training.
+- Made from two pictures of the same size: the plain render of the character (front and back three-quarter, side by side) and round 1's finish sheet, seed 2. Colours and broad shading come from the render, fine detail from the finish sheet. No new edit.
+- What a worker does, in words: "Blur both pictures by the same few pixels; keep the blurred render and add the finished picture minus its own blur, so the detail comes over and the colours stay the model's." The tool is Pillow, which the pack already names (`specialty-tech-art/creative.md`). The round's sheet was made from that sentence alone, blur radius 6, without the builder's earlier correction script, so the round tests what a worker would make.
+- Limit, fixed before the sheet was corrected: median colour difference (CIEDE2000) from the plain render of 5 or less on each of suit, brass, near-black and tanks. Over the limit on any one: stop and report.
 
-### Test character
+| Sheet | suit | brass | near-black | tanks |
+|---|---|---|---|---|
+| Round 1, seed 2 as it came | 17.9 | 21.5 | 3.3 | 10.4 |
+| Round 2, made by the sentence | 0.4 | 1.4 | 0.6 | 2.3 |
 
-The diver, `rigging/diver-player-20261114.glb` in the creative library: rigged, flat material colours, no face, and parts that differ left to right and front to back. For the repeat, `rigging/stevedore-player-20261115.glb`: the nine main joints compared have the same names and rest pose, so one pose script should drive both. Both are the owner's own game characters, used only as test subjects.
+- Seen by eye: every part there, the weave clear, the wear on the brass faint, a faint light edge around the figure. The measurement is this round's check, not part of the method: a worker compares the sheet with the render side by side, by eye.
 
-### Inputs, made once
+### Input 2: the frames
 
-1. Blender renders of the library file: a model sheet (front, both sides, back) and the six shot frames, 880x1184 (a canvas size `edit` keeps, so nothing is cropped), plain grey background, even light, real material colours.
-2. The part list, written from the model sheet before any image is generated: the five or six parts that identify the character, each with its place and colour, and which of them each shot shows.
-3. The finish sheet: front three-quarter and back three-quarter renders side by side, given one `edit` for finish (worn brass, canvas weave, stylised 3D game character). Seeds 1, 2, 3; the first with every part right is used. If none is, stop and report. The critic never sees this sheet: two of the three arms are given it, so showing it would favour them.
+Shots 1 and 2 keep round 1's frames. Shots 3 to 6 are rendered again (880x1184, plain grey, even light), because the old ones did not show what the words ask. The words stay as they were in round 1.
 
-### Shots
+| Shot | Words (short) | Light and place | What the frame now shows | Listed parts it shows |
+|---|---|---|---|---|
+| 1 | at rest, straight in front, eye level | soft studio, plain grey | unchanged | 1 2 4 5 6 |
+| 2 | at rest, back three-quarter | soft studio, plain grey | unchanged | 1 2 3 4 5 (no buckle) 6 |
+| 3 | mid stride, right arm raised, from the character's left side | low warm sun, stone quay | long stride; the raised hand clear in front of the helmet | 1 2 (box edge-on) 3 (one tank) 4 5 (buckle edge-on) 6 |
+| 4 | mid stride, right arm raised, front three-quarter, low camera | low warm sun, stone quay | open stride; the whole raised arm clear | 1 2 3 (part of one tank, a hose) 4 5 6 |
+| 5 | on one knee, right hand reaching down to the ground, front three-quarter, high camera | cold moonlight, wet stone quay | back knee and right fingertips at ground level, left hand on the front shin | 1 2 (no box) 3 4 5 (belt only) 6 |
+| 6 | at rest, from the waist up, front three-quarter | one orange lamp, dark room | cut just below the belt, room above the head, right hand whole, left hand cut at the glove | 1 2 3 (a hose, a strip of tank) 4 5 (belt and buckle only) |
 
-| Shot | Pose | Camera | Light and place |
-|---|---|---|---|
-| 1 | rest | front, eye level | soft studio, plain grey |
-| 2 | rest | back three-quarter | soft studio, plain grey |
-| 3 | stride, right arm raised | the character's left side | low warm sun, stone quay |
-| 4 | stride, right arm raised | front three-quarter, low | low warm sun, stone quay |
-| 5 | crouch, one hand down | front three-quarter, high | cold moonlight, wet quay |
-| 6 | rest | front three-quarter, waist up | one orange lamp, dark room |
+The part list is round 1's, unchanged:
 
-### Arms
+1. Helmet: large round brass helmet; round front window with a cross of brass bars; a small round port on each side.
+2. Shoulder and chest armour: brass collar with small studs, domed brass shoulder pads, brass chest plate with a near-black square box (one brass stud) in the middle.
+3. Tanks: two steel-grey tanks side by side on the back, brass-coloured straps, two near-black hoses to the back of the helmet.
+4. Suit: plain olive green, brass wrist cuffs, near-black gloves.
+5. Belt and knife: near-black block belt with a square brass buckle at the front; knife with a brass grip in a near-black sheath on the outside of the left thigh.
+6. Boots: near-black, brass toe caps, a brass band at the top.
 
-Same six shots, same seeds (11 and 12), same words for pose, camera, light, place and finish. Only the images given, and the sentence saying what each image is, differ. Seed 11 runs for every arm first (18 edits); only arms still in run seed 12 (6 each). No hex codes in a prompt (an earlier session record: they turned a flame blue-white).
+Before any edit, the coordinator or the design reviewer compares each frame with its full words. A frame that does not show them is rendered again and looked at again. The approval of the frames is written in the result.
 
-| Arm | Image 1 | Image 2 | Tests |
-|---|---|---|---|
-| A, sheet and words | front half of the finish sheet | finish sheet | a still with no Blender frame |
-| B, frame only | the shot's Blender frame | none | whether the frame alone carries the character |
-| C, frame and sheet | the shot's Blender frame | finish sheet | whether the sheet also holds the finish steady |
+### Input 3: the prompt
 
-Arm A's first image is half of the finish sheet, enlarged, so A starts softer than B and C. The result says so.
+Round 1's arm C prompt word for word, with one sentence added after "Make a finished picture of this same character.":
+
+"Keep the pose, camera and crop of image 1 exactly; take only the finish from image 2."
+
+### Run
+
+1. Seed 21, six edits, a fresh critic.
+2. Seed 22, six edits, another fresh critic, only if seed 21 did not stop the round.
+3. If the diver passes: the stevedore, seed 21, a third fresh critic. It gets its own part list written from its own model sheet before any edit, its own frames checked as above, and its own finish sheet: seeds 1, 2, 3, the first with every part in place, then the sentence of Input 1 and the same limit. No seed with every part, or a sheet over the limit: stop and report, and no lesson is written.
 
 ### Measure
 
-One fresh art critic per judged seed, dispatched by the coordinator, by `content/packs/creative/skills/specialty-art-critique/SKILL.md`. The brief holds:
+One fresh critic per seed, dispatched by the coordinator, by `content/packs/creative/skills/specialty-art-critique/SKILL.md`, on images only.
 
-- STYLE GOAL: the finish phrase. KEEP: the part list, with the parts each shot shows. Reference: the model sheet. Quality reference: none, on purpose.
-- Images only: the model sheet, one sheet per shot (one candidate per arm still in, shuffled, coded), and one row sheet (one row of six per arm, shuffled). Row codes differ from shot codes, and the brief never says that they show the same images. The builder keeps the key and hands it over after the answers.
-- Each sheet is at most 3000 px a side: shot sheets hold three images at full size, row sheets are scaled down to fit. Eight images per critic.
+Questions, each answered yes, no or cannot tell, word for word as the round 1 critic got them:
 
-Questions, each answered yes, no or cannot tell:
+- Per image: (a) the same character as the model sheet, and each listed part the shot shows present, in its place and its colour, allowing for the light and the finish asked for; (b) pose and camera as asked; (c) light and place as asked. An image is KEPT when no answer is no. "Cannot tell" is reported beside the count and does not fail an image.
+- For the row of six: do these six read as one character in one finish? "Cannot tell" is not a yes here.
 
-- Per image: (a) the same character as the model sheet, and each listed part the shot shows present, in its place and its colour, allowing for the light; (b) pose and camera as asked; (c) light and place as asked. An image is KEPT when no answer is no. "Cannot tell" is reported beside the count and does not fail an image. Misses are reported apart as character, pose and light.
-- Per row: do these six read as one character in one finish?
-- With two or more rows: the order of the rows, from most to least one character in one finish.
+What counts as a colour miss in (a), fixed now and printed in the brief under the part list:
 
-The critic's own `Verdict:` line is reported and decides nothing here.
+- Four materials count: the suit (olive green: a blue or forest green, brown or grey suit is a miss), the brass (yellow brass: copper red, silver or black is a miss), the near-black parts (brown or light grey is a miss) and the tanks (steel grey: brass or black is a miss).
+- Shots 1 and 2, plain studio light: these colours must hold. Only darker or lighter, worn or stained, is not a miss.
+- Shots 3 to 6, coloured light: a miss only if the light asked for cannot explain it. In doubt: cannot tell.
+
+Reported beside the answers, deciding nothing: median colour per material in shots 1 and 2, and outline overlap with the frame. The critic's own `Verdict:` line decides nothing either.
+
+### How the critic stays blind
+
+- The brief names no method, round, arm, seed, record or earlier verdict, and does not say that a Blender frame, a finish sheet or an edit was involved. The files go in a folder with a neutral name. The critic is told only: a model sheet, the part list, the words for each picture, and "judge each picture".
+- Each picture is on its own sheet under a random code, in random order. The row is a separate sheet with its own code, and the brief does not say that it shows the same pictures.
+- Two controls are mixed in: round 1 images with a plain miss, arm A shot 1 (a second knife) and arm B shot 2 (brass tanks, brown belt). They are not in the row and not in the count, and the brief does not mention that any picture is a control. Without them a lenient critic could not be told from a good method, since one arm has nothing to be compared with.
+- Both controls must come back not KEPT. If one is KEPT, that critic's answers do not count and one more fresh critic judges the same sheets. If that one keeps a control too, the round ends as not passed.
+- The builder keeps the key and hands it over after the answers. The stevedore's run has no controls, as round 1 made none of it.
 
 ### Decision rule, fixed before the run
 
-1. After seed 11 an arm stops if it has 3 or more images not KEPT, or if its row is not a yes: it can no longer pass. The other arms run seed 12.
-2. An arm passes with 10 or more of its 12 images KEPT and a yes to the row question on both seeds. "Cannot tell" on a row is not a yes.
-3. If B and C both pass, C wins only if its row is placed above B's on both seeds. Otherwise B wins, which needs one image less.
-4. If only one of B and C passes, it is the method. If A passes as well, it is noted as the route for a still with no Blender shot. If only A passes, A is the method.
-5. If no arm passes, no method is written: report the misses by kind and stop. No extra arm without a new approval.
-6. The winner is repeated on the stevedore: its own part list and model sheet, a finish sheet if the arm uses one, six shots, seed 11, a fresh critic, the same questions. The lesson is written only with 5 or more of 6 KEPT and a yes to the row question.
+1. After seed 21 the round stops as failed on 3 or more images not KEPT, or a row that is not a yes.
+2. The diver passes with 10 or more of 12 KEPT and a row yes on both seeds.
+3. The method is written only if the stevedore then has 5 or more of 6 KEPT and a row yes.
+4. Any failure ends the work on the method. No third round, no other arm, no changed input after the first edit.
 
-Twelve images per arm on one character is a small sample: it can separate a method that works from one that does not, not two close ones.
+Twelve images of one character is a small sample: it shows that the recipe works or does not, not how often.
 
 ### Budget
 
-- Edits: at most 48 (finish sheet up to 3, 18 on seed 11, up to 18 on seed 12, stevedore up to 9). At most 21 if no arm survives seed 11.
-- GPU: 32 to 52 minutes for 48 edits at 40 to 65 s, 14 to 23 for 21. Past edits on this machine finished about 38 s apart (median of 24 gaps); two-image edits were not timed apart and may be slower. Model loading and Blender renders come on top, untimed: allow 10 to 15 minutes.
-- One `comfy_gen.py up` session per batch of six edits, then `down`, so a batch stays within README's slice of about 10 minutes and other work gets the card in between. A batch past 15 minutes is stopped and reported.
-- Critic dispatches: one to three (seed 11; seed 12 if an arm survives; the stevedore if there is a winner).
-- `edit --out` is an untracked folder in this worktree, `character-round/` (README, "`--out` is always inside the repository"). It is never committed, and is deleted before the gate and the landing. The pose script, the Blender renders and the critic's sheets stay in the session's scratch folder. Blender runs through `machine_lock.py run --kind render`, `edit` through its own booking. Nothing goes to the owner as art.
+- Edits: 6 if the round stops after seed 21, 12 for both seeds, at most 21 with the stevedore (sheet up to 3, frames 6).
+- GPU, at 36 s an edit as measured and about a minute to start a session: about 5, 10 and at most 18 minutes. Blender renders take seconds.
+- One `comfy_gen.py up` session per batch of at most six edits, then `down`. Each books the machine lock and waits in the queue. Blender runs through `machine_lock.py run --kind render`.
+- Critics: one to three, plus one more for each seed whose control is KEPT.
+- Images go to `character-round/`, an untracked folder in this worktree (`edit --out` must be inside a repository). It is never committed and is deleted before the gate and the landing. Everything else stays in scratch. Nothing goes to the owner as art.
 
 ### What gets written
 
-- First, re-read `concept-images.md` and `lessons/INDEX.md` at current main. An existing lesson stands unless this round tested that exact point.
-- `concept-images.md`, by eye, no numbers, each bullet at most two lines. The claim covers only a character with an approved 3D model, and says that faces are untried (the diver shows none).
-  - C wins: no new bullet. C is a case of the bullet at lines 11-12 ("draw a rough layout by script and edit with it as one input image and a finished image as a second"), so that bullet is extended: for a character with an approved 3D model, the layout is its posed render, and the same finished image goes into every still.
-  - B wins: one new bullet: edit each still from a render of the approved 3D model, posed and framed for that shot, with the same finish words every time.
-  - A passes: one short bullet for a still with no render, or, if A is the method, that bullet alone.
-  - The file's `Applies to:` line and its `INDEX.md` row widen to stills of one character across shots.
-- `specialty-rigging/SKILL.md`, "Character route", two lines. They do not depend on the round:
-  - Option, stepped timing for a stylised look: hold each pose for two frames ("on 2s", 12 poses a second at 24 fps) with a Stepped modifier on the clip's curves; the keys stay as they are.
-  - Option, motion cut to music: a timeline marker on each beat, with contacts and pose changes keyed on those frames.
-  - Before the first line is written, a scratch Blender run checks that the modifier holds poses, what a glb export does with it, and whether `motion_check.py` reports the stepped clip as jerk spikes. If it does, the first line says so.
-- This record: a `## Result` section with the counts and misses per arm, the critic's answers and the session line.
-- The creative library, whatever the outcome, a failed round included: one keyword line in README rule 5's form (`date | command | model | what for | result | lesson`). This repository has no library root, so the builder puts the line in its report and the coordinator has it written as a session record from a repository that has the root. The record closes only after that.
+First, re-read `concept-images.md` and `lessons/INDEX.md` at current main. An existing lesson stands unless this round tested that exact point.
+
+If the method passes, in `concept-images.md`, two bullets of at most two lines, by eye, no numbers. The bullet at lines 11-12 (a rough layout as one input, a finished image as a second) stays as it is: it already fills its two lines, and these are its case for a character with a 3D model. The draft:
+
+- "One character with an approved 3D model: edit every still from its own posed render, with one finished sheet as the second image, and ask to keep the first image's pose, camera and crop."
+- "Give that sheet the model's colours, as an edit copies them: blur render and finished image alike, keep the render's blur, and add the finished image minus its own blur."
+
+The file's `Applies to:` line and its `INDEX.md` row then widen to stills of one character across shots. The report says that faces and characters with no model are untried.
+
+If it fails: at most one line in `concept-images.md` on what did not work, and only what both rounds' images show. `INDEX.md` does not change. If no such line holds in general, nothing is written.
+
+In `specialty-rigging/SKILL.md`, "Character route", two lines, whatever the round says. The scratch check is done (`## Result, stepped timing`). The draft:
+
+- "Option, stylised motion \"on 2s\": a Stepped modifier (step 2) on the clip's curves holds each pose for two frames and leaves the keys alone. For Blender renders only: a glb export glides between the held poses. Run `motion_check.py` before adding it: a stepped clip's spike count says nothing."
+- "Option, motion cut to music: a timeline marker on each beat, with contacts and pose changes keyed on those frames."
+
+The second line was read in the reference file and not tried; it names an option and claims nothing.
+
+This record also gets `## Result, round 2`: counts, misses by kind, the critics' answers, the controls and the times. Whatever the outcome, the builder's report holds one keyword line for the creative library (README rule 5's form), which the coordinator has written from a repository that has the library root. The record closes only after that.
 
 ### Tests
 
@@ -155,13 +182,13 @@ None new. `tests/knowledge/test_knowledge.py` already checks the index rows and 
 
 ## Result, round 1
 
-2026-12-23, seed 11, 18 edits, one blind art critic. No arm passed, so by rules 1 and 5 no method is written, and seed 12 and the stevedore were not run.
+2026-12-23, seed 11, 18 edits, one blind art critic. By the round 1 design (backlog commit 25a496ba9a) an arm stopped at 3 images not KEPT, so no arm passed, no method is written, and seed 12 and the stevedore were not run.
 
 | Arm | KEPT | Images with a miss other than colour | Row reads as one character |
 |---|---|---|---|
-| A, sheet and words | 0 of 6 | 5: a second knife on the right thigh (shots 1, 2); left arm raised, not right (3); left hand down, one hose, low camera (5); full body, not waist up (6) | answer not passed on to the builder; it changes nothing |
-| B, frame only | 1 of 6 (shot 4) | 5: armour redesigned or missing (1, 2, 5, 6); brown suit (3, a colour miss of its own, not the sheet's) | no: "several different divers" |
-| C, frame and sheet | 0 of 6 | 2: camera low, not high, and a stray brass fragment (5); framed to the knees, not the waist (6) | yes, and ranked first |
+| A, sheet and words | 0 of 6 | 5: a second knife on the right thigh (shots 1, 2); left arm raised, not right (3); left hand down, one hose, low camera (5); full body, not waist up (6) | yes, narrowly, second: as steady a finish as C, but the number of knives changes |
+| B, frame only | 1 of 6 (shot 4) | 5: armour redesigned or missing (1, 2, 5, 6); brown suit (3, a colour miss of its own, not the sheet's) | no, third: "several different divers" |
+| C, frame and sheet | 0 of 6 | 2: camera low, not high, and a stray brass fragment (5); framed to the knees, not the waist (6) | yes, first |
 
 A and B are out whatever the sheet's colours. C is unproven, not passed: its other four images (shots 1 to 4) missed on colour only, a forest-green suit and copper brass, which are the finish sheet's colours.
 
@@ -196,3 +223,12 @@ Outline overlap with the frame (1 is the same outline), from `rembg` cut-outs. I
 ### Cost
 
 21 edits (3 sheets, 18 arm images), 35.9 s each on average over the 18, about 13 minutes of session time after start-up. The cut-outs took one more minute.
+
+## Result, stepped timing
+
+2026-12-23, scratch check for the first rigging line, in Blender 5.2.2: one 24-frame library clip at 24 fps, from `rigging/sword-anims-20261121.glb`.
+
+- A Stepped modifier with step 2 on every curve holds each pose for two frames, and the number of keys stays the same (7693).
+- Default glb export: the holds are there on whole frames, but the keys are linear, so between frames the motion glides from one held pose to the next. Export with sampling off loses the steps. The modifier itself is never in the glb.
+- `motion_check.py` does not report the steps as jerk spikes. The count fell from 164 for the plain clip to 18 for the stepped one, both as .blend and as exported glb, with the same worst foot slide (1.81 cm). So a low count on a stepped clip does not mean a clean clip: measure before stepping.
+- Beat markers were not tried.
