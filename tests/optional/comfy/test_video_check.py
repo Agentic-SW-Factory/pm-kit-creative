@@ -155,7 +155,7 @@ class Clip(unittest.TestCase):
 
     def test_a_vertical_cut_against_each_shipped_row(self):
         path = os.path.join(self.tmp, 'cut.mp4')
-        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=1080x1920:rate=10',
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=1080x1920:rate=30',
                         '-f', 'lavfi', '-i', 'sine=sample_rate=48000', '-t', '4', '-ac', '2',
                         '-c:a', 'aac', '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p',
                         path], check=True)

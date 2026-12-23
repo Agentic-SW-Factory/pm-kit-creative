@@ -20,8 +20,11 @@ each frame once in a shorter clip. A time is frame / fps, so it is off on a vari
 file.
 
 Encode a deliverable MP4 with:
-  ffmpeg -i IN -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 192k -ar 48000 -ac 2
+  ffmpeg -i IN -vf fps=source_fps:start_time=0 -af aresample=async=1:first_pts=0
+         -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 192k -ar 48000 -ac 2
          -movflags +faststart+negative_cts_offsets -use_editlist 0 OUT.mp4
+With no edit list a late stream's start offset is dropped, which loses sync: the two filters pad
+both streams to start at 0, so keep them (put any scale in the same -vf, before fps).
 
 Known limits: a clip with a rotation tag reports its stored width and height, not the turned ones.
 
