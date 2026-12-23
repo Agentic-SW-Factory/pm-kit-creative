@@ -6,11 +6,13 @@ effort: -
 state: pulled
 pulled_at: 2026-12-23
 pulled_by: pack/skin-gaps
-design: a6fd1eb758570ac57a9a74ce7c9e51b4a6e41804
+design_base: a6fd1eb758570ac57a9a74ce7c9e51b4a6e41804
+design_by: a3b751d74f9841fb6
+design_sha: 9382688d977aad0a3affc36b445e06ee7603bdc2eea14549442abf52e24ba44c
 blocked_on: -
-scope: content/packs/creative/skills/specialty-3d-assets/SKILL.md
 scope: optional/comfy/glb_check.py
 scope: tests/optional/comfy/test_glb_check.py
+scope: content/packs/creative/skills/specialty-3d-assets/SKILL.md
 scope: content/packs/creative/skills/specialty-rigging/SKILL.md
 scope: knowledge/asset-generation/README.md
 summary: Catch collapsed UV islands and images embedded in a glb before a 3D asset is delivered
