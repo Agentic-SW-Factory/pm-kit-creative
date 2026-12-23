@@ -16,7 +16,7 @@ Dispatch: senior-worker at least, never weak-worker; reads the repo profile's **
 5. Before animation: a pose sweep and a bend test per joint at its full range; look for skin gaps and parts passing through each other. Contact sheet: fixed camera, light, labelled frames (a clip: every frame, `creative.md` "Visual loop"); read every image back. Before a round's plan is fixed, try each planned change in a scratch build with every budget and fit check; the plan keeps what passed.
 6. Skins share one skeleton, bone map and rest pose (clips, hitboxes and carry stay shared); repeat 4-5 per skin. A per-skin proportion lever is an owner-approved exception: ask for it at the Visual loop's step 0.
 7. Blender, renders: machine lock render kind (skill machine-lock-run). No random seeds, timestamps.
-8. Validate export re-imported from disk vs contract; sheet; commit (skill builder).
+8. Validate export re-imported from disk vs contract; run `glb_check.py` on it (specialty-3d-assets step 9); sheet; commit (skill builder).
 
 Advice: Metarig script API may fail in installed Blender: try early, fall back to bone list.
 
