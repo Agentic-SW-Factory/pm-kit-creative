@@ -85,8 +85,8 @@ Nothing.
 
 ## Files
 
-- `optional/comfy/glb_check.py` (new)
-- `tests/optional/comfy/test_glb_check.py` (new)
+- `optional/comfy/glb_check.py`
+- `tests/optional/comfy/test_glb_check.py`
 - `content/packs/creative/skills/specialty-3d-assets/SKILL.md`
 - `content/packs/creative/skills/specialty-rigging/SKILL.md`
 - `knowledge/asset-generation/README.md`
