@@ -3,7 +3,10 @@ area: optional
 priority: 4
 priority_by: agent
 effort: -
-state: open
+state: pulled
+pulled_at: 2026-12-23
+pulled_by: pack/colors-input
+design: f54b16a3a172816935b2ea54360d0e3912b334f2
 blocked_on: -
 scope: optional/comfy/comfy_api.py
 scope: tests/optional/comfy/test_comfy_api.py
