@@ -12,6 +12,7 @@ scope: .gitignore
 scope: .kit.json
 scope: tests/repo/test_run_tests.py
 scope: tools/run_tests.py
+scope: docs/agent-profile.md
 summary: Pack gate: a branch changing only skill or instruction text runs the light text checks, not the full pack suite
 
 ## Owner direction (2026-12-18, typed to griffball-coordinator-a2, relayed to kit)
