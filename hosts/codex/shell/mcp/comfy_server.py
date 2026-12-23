@@ -2,8 +2,9 @@
 docs/comfy-mcp.md). Takes no arguments. Each tool is one run of the kit's
 optional/comfy/comfy_gen.py, four folders above. It boots the kit before importing kitlib
 (boot/kitboot.py of the export or checkout it sits in, or PM_KIT_ROOT, verified) and exits on a
-kit that fails that check. Codex's guard (hosts/codex/adapter/policy.py) refuses every call of the
-comfy_* tools for now, as it does blender's, so a Codex session can list them but not use them.
+kit that fails that check. Codex's guard (hosts/codex/adapter/policy.py) opens the comfy_*
+tools to a topic session only and refuses them to every other marked session
+(docs/blender-mcp.md "Known limits").
 """
 import os
 import sys
