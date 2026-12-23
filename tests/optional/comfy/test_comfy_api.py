@@ -42,6 +42,11 @@ GENERATE = {"Generate": {"input": {"required": {
 FORMAT = ["COMFY_DYNAMICCOMBO_V3", {"options": [{"key": "glb", "inputs": {"required": {"fps": widget("INT")}}}]}]
 EXPORT = {"Export": {"input": {"required": {"model": ["COMFY_DYNAMICCOMBO_V3", {"options": [
     {"key": "m", "inputs": {"required": {"format": FORMAT}}}]}], "after": widget("STRING")}}}}
+# a widget type the converter does not name, known by its options, then a list value and one more
+CUSTOM = {"Custom": {"input": {"required": {
+    "frame_rate": ["FLOAT,INT", {"default": 25.0, "widgetType": "FLOAT"}],
+    "color_palette": ["COLORS", {"default": []}],
+    "after": widget("INT")}}}}
 
 
 class DynamicComboOptionalWidgets(unittest.TestCase):
@@ -70,6 +75,15 @@ class DynamicComboOptionalWidgets(unittest.TestCase):
     def test_a_combo_inside_an_option_is_opened_too(self):
         self.assertEqual(self.convert(["m", "glb", 24, "x"], EXPORT),
                          {"model": "m", "model.format": "glb", "model.format.fps": 24, "after": "x"})
+
+
+class CustomWidgetTypes(unittest.TestCase):
+    def test_their_saved_values_are_sent_and_a_list_is_not_read_as_a_link(self):
+        node = {"id": 1, "type": "Custom", "widgets_values": [24.0, ["#000000", "#ffffff"], 1]}
+        with mock.patch.object(C, "_object_info", CUSTOM):
+            sent = C.to_api({"nodes": [node], "links": []})["1"]["inputs"]
+        self.assertEqual(sent, {"frame_rate": 24.0, "color_palette": {"__value__": ["#000000", "#ffffff"]},
+                                "after": 1})
 
 
 if __name__ == "__main__":
