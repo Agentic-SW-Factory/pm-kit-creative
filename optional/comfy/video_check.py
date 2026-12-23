@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Check a video clip against a spec row and write the frames a reviewer looks at.
 
-  python video_check.py CLIP.mp4 SPEC.json OUTDIR
+  python video_check.py CLIP.mp4 SPEC.json OUTDIR [--row NAME]
 
 SPEC.json is one object; a key left out is reported and not checked, an unknown key is refused:
 min_seconds, max_seconds, width, height, fps (within 0.01), audio_rate, audio_channels,
 video_codec (ffprobe's name, e.g. h264), max_bytes. A clip with no audio track reads `none` and
-fails only a row that names an audio key.
+fails only a row that names an audio key. With --row, SPEC.json is a table of named rows and the
+object checked is its NAME row's `check` (video_platforms.json beside this file).
 
 OUTDIR is by convention a git-ignored folder inside a git checkout; the clip may sit anywhere.
 It gets strip.png (the sample tiles in one row, each with its time drawn on it), tile_NN.png
@@ -20,7 +21,7 @@ file.
 
 Encode a deliverable MP4 with:
   ffmpeg -i IN -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 192k -ar 48000 -ac 2
-         -movflags +faststart OUT.mp4
+         -movflags +faststart+negative_cts_offsets -use_editlist 0 OUT.mp4
 
 Known limits: a clip with a rotation tag reports its stored width and height, not the turned ones.
 
@@ -60,12 +61,19 @@ class CheckError(Exception):
     """Why the clip cannot be checked."""
 
 
-def load_spec(path):
+def load_spec(path, row=None):
     try:
         with open(path, encoding='utf-8-sig') as f:
             spec = json.load(f)
     except (OSError, ValueError) as e:
         raise CheckError('cannot read the spec %s: %s' % (path, e))
+    if row is not None:
+        table = spec if isinstance(spec, dict) else {}
+        entry = table.get(row)
+        if not (isinstance(entry, dict) and isinstance(entry.get('check'), dict)):
+            raise CheckError('no row %s with a check object in %s (rows: %s)'
+                             % (row, path, ', '.join(table) or 'none'))
+        spec = entry['check']
     if not isinstance(spec, dict):
         raise CheckError('the spec %s is not a JSON object' % path)
     unknown = sorted(set(spec) - set(KEYS))
@@ -211,7 +219,7 @@ def write_frames(ffmpeg, clip, got, outdir):
     return labels
 
 
-def check(clip, spec_path, outdir):
+def check(clip, spec_path, outdir, row=None):
     """Print the report, write the frames; 0 when every checked value passes, else 1."""
     ffmpeg, ffprobe = shutil.which('ffmpeg'), shutil.which('ffprobe')
     if not (ffmpeg and ffprobe):
@@ -228,7 +236,7 @@ def check(clip, spec_path, outdir):
     for name in OUTPUTS:
         if os.path.lexists(os.path.join(outdir, name)):
             os.remove(os.path.join(outdir, name))
-    spec = load_spec(spec_path)
+    spec = load_spec(spec_path, row)
     probe = json.loads(run([ffprobe, '-v', 'error', '-count_packets', '-show_streams',
                             '-show_format', '-of', 'json', clip]))
     got = facts(probe, os.path.getsize(clip))
@@ -248,14 +256,15 @@ def check(clip, spec_path, outdir):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='video_check.py', description=__doc__.split('\n\n')[0])
     ap.add_argument('clip', help='the video to check')
-    ap.add_argument('spec', help='the spec row, a .json file')
+    ap.add_argument('spec', help='the spec row, or with --row a table of rows, a .json file')
     ap.add_argument('outdir', help='where the frames go, a git-ignored folder')
+    ap.add_argument('--row', help="check against this row of the table SPEC.json")
     try:
         args = ap.parse_args(argv)
     except SystemExit as e:
         return 2 if e.code else 0
     try:
-        return check(args.clip, args.spec, args.outdir)
+        return check(args.clip, args.spec, args.outdir, args.row)
     except (CheckError, art_score.ScoreError, compare_sheet.SheetError, OSError) as e:
         print('REFUSED: %s' % e, file=sys.stderr)
         return 2

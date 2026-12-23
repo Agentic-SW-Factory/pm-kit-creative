@@ -4,6 +4,7 @@ generated clips (skipped where ffmpeg or ffprobe is not on PATH).
 usage: python -m unittest tests.optional.comfy.test_video_check -v
 """
 import contextlib
+import datetime
 import io
 import json
 import os
@@ -18,6 +19,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'optional', 'comfy'))
 import art_score  # noqa: E402
 import video_check as V  # noqa: E402
+
+TABLE = os.path.join(HERE, '..', '..', '..', 'optional', 'comfy', 'video_platforms.json')
 
 PROBE = {'format': {'duration': '2.000000'}, 'streams': [
     {'index': 0, 'codec_type': 'video', 'codec_name': 'h264', 'width': 320, 'height': 240,
@@ -58,6 +61,29 @@ class Spec(unittest.TestCase):
                     json.dump(spec, f)
                 with self.assertRaises(V.CheckError):
                     V.load_spec(path)
+
+    def test_a_row_names_its_check_and_is_refused_when_it_cannot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, 'table.json')
+            with open(path, 'w') as f:
+                json.dump({'a': {'check': {'width': 320}, 'note': 'n'}, 'b': {'check': {'widht': 1}},
+                           'c': {}}, f)
+            self.assertEqual(V.load_spec(path, 'a'), {'width': 320})
+            for row in ('b', 'c', 'z', None):
+                with self.subTest(row), self.assertRaises(V.CheckError):
+                    V.load_spec(path, row)
+
+    def test_every_shipped_row_loads_with_its_note_date_and_sources(self):
+        with open(TABLE, encoding='utf-8') as f:
+            table = json.load(f)
+        self.assertEqual(sorted(table), ['reels', 'tiktok', 'x', 'youtube'])
+        for name, row in table.items():
+            with self.subTest(name):
+                self.assertTrue(V.load_spec(TABLE, name))
+                self.assertTrue(row['note'])
+                datetime.date.fromisoformat(row['checked'])
+                self.assertTrue(row['source_urls'])
+                self.assertTrue(all(u.startswith('https://') for u in row['source_urls']))
 
     def test_missing_ffmpeg_exits_2(self):
         err = io.StringIO()
@@ -126,6 +152,21 @@ class Clip(unittest.TestCase):
         self.assertEqual(self.run_main(path, {}), 0)
         self.assertEqual(set(self.pixels('middle.png')), {100})
         self.assertEqual(set(self.pixels('tile_08.png')), {0, 190, 255})   # the label's box and ink
+
+    def test_a_vertical_cut_against_each_shipped_row(self):
+        path = os.path.join(self.tmp, 'cut.mp4')
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=1080x1920:rate=10',
+                        '-f', 'lavfi', '-i', 'sine=sample_rate=48000', '-t', '4', '-ac', '2',
+                        '-c:a', 'aac', '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p',
+                        path], check=True)
+        for row, code, failed in (('youtube', 0, []), ('tiktok', 0, []), ('reels', 0, []),
+                                  ('x', 1, ['width', 'height'])):
+            with self.subTest(row):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    self.assertEqual(V.main([path, TABLE, self.out, '--row', row]), code)
+                self.assertEqual([ln.split()[1] for ln in out.getvalue().splitlines()
+                                  if ln.startswith('FAIL ')], failed)
 
     def test_pass_then_a_shorter_silent_clip_leaves_no_old_tiles(self):
         self.assertEqual(self.run_main(self.clip('a.mp4', 20, True),
