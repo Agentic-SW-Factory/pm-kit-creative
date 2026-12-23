@@ -100,9 +100,32 @@ class Clip(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             return V.main([clip, path, self.out])
 
-    def size(self, name):
+    def decode(self, name):
         with open(os.path.join(self.out, name), 'rb') as f:
-            return art_score.decode_png(f.read())[:2]
+            return art_score.decode_png(f.read())
+
+    def size(self, name):
+        return self.decode(name)[:2]
+
+    def pixels(self, name):
+        return self.decode(name)[2][0::4]       # the red channel: these clips are grey
+
+    def test_an_outdir_holding_the_clip_is_refused_and_keeps_its_files(self):
+        keyframe = os.path.join(self.tmp, 'first.png')
+        with open(keyframe, 'wb') as f:
+            f.write(b'keyframe')
+        self.out = self.tmp
+        self.assertEqual(self.run_main(os.path.join(self.tmp, 'a.mp4'), {}), 2)
+        self.assertTrue(os.path.isfile(keyframe))
+
+    def test_the_middle_frame_and_the_drawn_time(self):
+        path = os.path.join(self.tmp, 'grey.mp4')     # lossless: frame N is grey level 10 * N
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i',
+                        "nullsrc=size=64x48:rate=10,format=rgb24,geq=r='10*N':g='10*N':b='10*N'",
+                        '-frames:v', '20', '-c:v', 'png', path], check=True)
+        self.assertEqual(self.run_main(path, {}), 0)
+        self.assertEqual(set(self.pixels('middle.png')), {100})
+        self.assertEqual(set(self.pixels('tile_08.png')), {0, 190, 255})   # the label's box and ink
 
     def test_pass_then_a_shorter_silent_clip_leaves_no_old_tiles(self):
         self.assertEqual(self.run_main(self.clip('a.mp4', 20, True),

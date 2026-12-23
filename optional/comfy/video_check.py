@@ -11,7 +11,8 @@ fails only a row that names an audio key.
 OUTDIR is by convention a git-ignored folder inside a git checkout; the clip may sit anywhere.
 It gets strip.png (the sample tiles in one row, each with its time drawn on it), tile_NN.png
 (360 px high), sheet.html (the tiles, by compare_sheet.py) and first.png, middle.png and last.png
-at full size (middle is frame total // 2, counting from 0). A run first removes those names.
+at full size (middle is frame total // 2, counting from 0). A run first removes those names, so
+OUTDIR may not be the folder that holds the clip.
 
 The sample times are fixed relative points: 8 frames at even fractions from the first to the last,
 each frame once in a shorter clip. A time is frame / fps, so it is off on a variable-frame-rate
@@ -21,7 +22,9 @@ Encode a deliverable MP4 with:
   ffmpeg -i IN -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 192k -ar 48000 -ac 2
          -movflags +faststart OUT.mp4
 
-Needs ffmpeg and ffprobe on PATH. Exit codes: 0 all pass, 1 any FAIL, 2 refused.
+Known limits: a clip with a rotation tag reports its stored width and height, not the turned ones.
+
+Needs ffmpeg 5.1 or newer (-fps_mode) and ffprobe on PATH. Exit codes: 0 all pass, 1 any FAIL, 2 refused.
 """
 import argparse
 import json
@@ -40,6 +43,7 @@ import render_glb  # noqa: E402
 
 SAMPLES = 8
 TILE_HIGH = 360
+TIMEOUT = 600   # seconds for one ffprobe or ffmpeg run
 FULL = ('first', 'middle', 'last')
 OUTPUTS = (['%s.png' % n for n in FULL] + ['strip.png', 'sheet.html']
            + ['tile_%02d.png' % n for n in range(1, SAMPLES + 1)])
@@ -145,8 +149,12 @@ def draw_label(rgb, w, h, text):
 
 def run(cmd, cwd=None):
     """stdout of `cmd`; CheckError with its last error line when it fails."""
-    done = subprocess.run(cmd, cwd=cwd, capture_output=True, encoding='utf-8', errors='replace',
-                          creationflags=blender_run.NO_WINDOW)
+    try:
+        done = subprocess.run(cmd, cwd=cwd, capture_output=True, encoding='utf-8', errors='replace',
+                              creationflags=blender_run.NO_WINDOW, stdin=subprocess.DEVNULL,
+                              timeout=TIMEOUT)
+    except subprocess.TimeoutExpired:
+        raise CheckError('%s did not finish in %d s' % (os.path.basename(cmd[0]), TIMEOUT))
     if done.returncode:
         lines = done.stderr.strip().splitlines()
         raise CheckError('%s failed: %s' % (os.path.basename(cmd[0]),
@@ -165,9 +173,6 @@ def write_frames(ffmpeg, clip, got, outdir):
     samples = render_glb.frame_samples(0, total - 1, SAMPLES)
     picks = {'first': 0, 'middle': total // 2, 'last': total - 1}
     wanted = sorted(set(samples) | set(picks.values()))
-    for name in OUTPUTS:
-        if os.path.lexists(os.path.join(outdir, name)):
-            os.remove(os.path.join(outdir, name))
     graph = ('[0:%d]select=%s,split[full][small];[small]scale=-2:%d[tiles]'
              % (got['index'], '+'.join('eq(n\\,%d)' % n for n in wanted), TILE_HIGH))
     with tempfile.TemporaryDirectory(dir=outdir) as tmp:
@@ -211,12 +216,19 @@ def check(clip, spec_path, outdir):
     ffmpeg, ffprobe = shutil.which('ffmpeg'), shutil.which('ffprobe')
     if not (ffmpeg and ffprobe):
         raise CheckError('ffmpeg and ffprobe must both be on PATH')
-    spec = load_spec(spec_path)
     clip, outdir = os.path.abspath(clip), os.path.abspath(outdir)
     why = (blender_run.out_refusal(outdir)
            or compare_sheet.out_refusal(os.path.join(outdir, 'sheet.html'), []))
     if why:
         raise CheckError(why)
+    if os.path.isdir(outdir) and os.path.isdir(os.path.dirname(clip)) \
+            and os.path.samefile(outdir, os.path.dirname(clip)):
+        raise CheckError('OUTDIR %s holds the clip; its first.png and last.png would be replaced. '
+                         'Name another folder' % outdir)
+    for name in OUTPUTS:
+        if os.path.lexists(os.path.join(outdir, name)):
+            os.remove(os.path.join(outdir, name))
+    spec = load_spec(spec_path)
     probe = json.loads(run([ffprobe, '-v', 'error', '-count_packets', '-show_streams',
                             '-show_format', '-of', 'json', clip]))
     got = facts(probe, os.path.getsize(clip))
