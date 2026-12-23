@@ -14,6 +14,7 @@ scope: optional/comfy/video_check.py
 scope: optional/comfy/video_platforms.json
 scope: content/packs/creative/skills/specialty-video-delivery/SKILL.md
 scope: tests/optional/comfy/test_video_check.py
+scope: knowledge/asset-generation/README.md
 summary: Delivery skill: owner-posts rule, per-platform spec table (YouTube, TikTok, Reels, X), captions, AI label
 
 
