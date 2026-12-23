@@ -6,6 +6,8 @@ Crop: the face, the shoulders and the hips.
 - Bend-test arm raised, elbow, knee, shoulder, hip, squat, reach across and head.
 - Before round 1, pose the shared rig's grey body beside the concept at its camera: a squat or wide
   look the joints cannot reach shows there; ask about it, never chase it with the mesh.
+- When the waist or knees fold in, compare torso depth and limb thickness with the reference before
+  touching weights: a body too thin for its outfit can fold whatever the weights are.
 - Rigid plates gap first at the elbows, shoulders and hands: test the raised arm, the head and the
   neck first.
 - A skin drifts from its concept at thin parts (straps, belts, hoses), crotch height and shoulder

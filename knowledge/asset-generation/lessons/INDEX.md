@@ -16,6 +16,7 @@ builder shows the critic in close crops.
 - `rounds.md` | any art
 - `concept-images.md` | concept and mood images made with an image generator
 - `maps/layout.md` | game maps and arenas
+- `maps/signals.md` | goals, signs and markers in game maps and arenas
 - `ui/layout.md` | UI and HUD
 - `3d/form.md` | any 3D asset
 - `3d/wear.md` | any textured 3D asset
