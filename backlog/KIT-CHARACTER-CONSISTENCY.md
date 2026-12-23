@@ -60,15 +60,15 @@ Test characters, both the owner's own game models in the creative library, used 
 ### Input 1: the finish sheet
 
 - Made from two pictures of the same size: the plain render of the character (front and back three-quarter, side by side) and round 1's finish sheet, seed 2. Colours and broad shading come from the render, fine detail from the finish sheet. No new edit.
-- What a worker does, in words: "Blur both pictures by the same few pixels; keep the blurred render and add the finished picture minus its own blur, so the detail comes over and the colours stay the model's." The tool is Pillow, which the pack already names (`specialty-tech-art/creative.md`). The round's sheet was made from that sentence alone, blur radius 6, without the builder's earlier correction script, so the round tests what a worker would make.
+- What a worker does, in words: "Blur both pictures by the same few pixels; keep the blurred render, add the finished picture minus its own blur, then put back the render's own background and outline." The tool is Pillow, which the pack already names (`specialty-tech-art/creative.md`). The round's sheet was made by those steps only: blur radius 3, and the render put back wherever it shows background and for 3 pixels inside the outline. So the round tests what a worker would make.
 - Limit, fixed before the sheet was corrected: median colour difference (CIEDE2000) from the plain render of 5 or less on each of suit, brass, near-black and tanks. Over the limit on any one: stop and report.
 
 | Sheet | suit | brass | near-black | tanks |
 |---|---|---|---|---|
 | Round 1, seed 2 as it came | 17.9 | 21.5 | 3.3 | 10.4 |
-| Round 2, made by the sentence | 0.4 | 1.4 | 0.6 | 2.3 |
+| Round 2, made by the sentence | 0.0 | 0.3 | 0.0 | 0.8 |
 
-- Seen by eye: every part there, the weave clear, the wear on the brass faint, a faint light edge around the figure. The measurement is this round's check, not part of the method: a worker compares the sheet with the render side by side, by eye.
+- Seen by eye: every part there, the weave clear, the wear on the brass faint, no halo. An earlier version without the last step had a light halo around both figures, which an edit might copy. The measurement is this round's check, not part of the method: a worker compares the sheet with the render side by side, by eye.
 
 ### Input 2: the frames
 
@@ -77,22 +77,24 @@ Shots 1 and 2 keep round 1's frames. Shots 3 to 6 are rendered again (880x1184, 
 | Shot | Words (short) | Light and place | What the frame now shows | Listed parts it shows |
 |---|---|---|---|---|
 | 1 | at rest, straight in front, eye level | soft studio, plain grey | unchanged | 1 2 4 5 6 |
-| 2 | at rest, back three-quarter | soft studio, plain grey | unchanged | 1 2 3 4 5 (no buckle) 6 |
+| 2 | at rest, back three-quarter | soft studio, plain grey | unchanged | 1 (no front window) 2 (no chest box) 3 4 5 (no buckle) 6 |
 | 3 | mid stride, right arm raised, from the character's left side | low warm sun, stone quay | long stride; the raised hand clear in front of the helmet | 1 2 (box edge-on) 3 (one tank) 4 5 (buckle edge-on) 6 |
 | 4 | mid stride, right arm raised, front three-quarter, low camera | low warm sun, stone quay | open stride; the whole raised arm clear | 1 2 3 (part of one tank, a hose) 4 5 6 |
-| 5 | on one knee, right hand reaching down to the ground, front three-quarter, high camera | cold moonlight, wet stone quay | back knee and right fingertips at ground level, left hand on the front shin | 1 2 (no box) 3 4 5 (belt only) 6 |
+| 5 | on one knee, right hand reaching down to the ground, front three-quarter, high camera | cold moonlight, wet stone quay | left knee, on the camera's side, resting on the ground with the shin behind it; right foot forward; right hand on the ground; left hand on the thigh | 1 2 (box edge-on) 3 (one tank) 4 5 (no buckle) 6 |
 | 6 | at rest, from the waist up, front three-quarter | one orange lamp, dark room | cut just below the belt, room above the head, right hand whole, left hand cut at the glove | 1 2 3 (a hose, a strip of tank) 4 5 (belt and buckle only) |
 
-The part list is round 1's, unchanged:
+Shot 5 alone has a plain grey floor, so that contact shadows show the knee and the hand on the ground.
+
+The part list, word for word as the round 1 critic got it, under the heading "KEEP (left and right are the character's own)":
 
 1. Helmet: large round brass helmet; round front window with a cross of brass bars; a small round port on each side.
 2. Shoulder and chest armour: brass collar with small studs, domed brass shoulder pads, brass chest plate with a near-black square box (one brass stud) in the middle.
 3. Tanks: two steel-grey tanks side by side on the back, brass-coloured straps, two near-black hoses to the back of the helmet.
 4. Suit: plain olive green, brass wrist cuffs, near-black gloves.
-5. Belt and knife: near-black block belt with a square brass buckle at the front; knife with a brass grip in a near-black sheath on the outside of the left thigh.
+5. Belt and knife: near-black block belt with a square brass buckle at the front; one knife, brass grip, near-black sheath, on the outside of the LEFT thigh.
 6. Boots: near-black, brass toe caps, a brass band at the top.
 
-Before any edit, the coordinator or the design reviewer compares each frame with its full words. A frame that does not show them is rendered again and looked at again. The approval of the frames is written in the result.
+Before any edit, the coordinator or the design reviewer compares each frame with its full words. A frame that does not show them, or needs them to be understood, is rendered again and looked at again. Approved: shots 3, 4 and 6 (coordinator, 2026-12-23). Shot 5: a first version was refused, because the resting knee was hidden; the new one waits for approval.
 
 ### Input 3: the prompt
 
@@ -110,16 +112,20 @@ Round 1's arm C prompt word for word, with one sentence added after "Make a fini
 
 One fresh critic per seed, dispatched by the coordinator, by `content/packs/creative/skills/specialty-art-critique/SKILL.md`, on images only.
 
-Questions, each answered yes, no or cannot tell, word for word as the round 1 critic got them:
+Questions, word for word as the round 1 critic got them; (e), the order of the rows, goes, as there is one row:
 
-- Per image: (a) the same character as the model sheet, and each listed part the shot shows present, in its place and its colour, allowing for the light and the finish asked for; (b) pose and camera as asked; (c) light and place as asked. An image is KEPT when no answer is no. "Cannot tell" is reported beside the count and does not fail an image.
-- For the row of six: do these six read as one character in one finish? "Cannot tell" is not a yes here.
+"Answer each yes, no or cannot tell; with every no, say what is wrong in a few words."
+
+- Per image: "(a) Is it the same character as the model sheet, with each listed part the shot shows present, in its place and its colour, allowing for the light and the finish asked for? Name each part that misses. (b) Are the pose and the camera as asked? (c) Are the light and the place as asked?"
+- Per row: "(d) Do these six read as one character in one finish?"
+
+An image is KEPT only when (a), (b) and (c) are all yes. "Cannot tell" is not a yes, for an image or for the row. (Round 1's design let "cannot tell" pass for an image; this is stricter.)
 
 What counts as a colour miss in (a), fixed now and printed in the brief under the part list:
 
 - Four materials count: the suit (olive green: a blue or forest green, brown or grey suit is a miss), the brass (yellow brass: copper red, silver or black is a miss), the near-black parts (brown or light grey is a miss) and the tanks (steel grey: brass or black is a miss).
 - Shots 1 and 2, plain studio light: these colours must hold. Only darker or lighter, worn or stained, is not a miss.
-- Shots 3 to 6, coloured light: a miss only if the light asked for cannot explain it. In doubt: cannot tell.
+- Shots 3 to 6, coloured light: yes when the light asked for can explain the colour, no when it cannot.
 
 Reported beside the answers, deciding nothing: median colour per material in shots 1 and 2, and outline overlap with the frame. The critic's own `Verdict:` line decides nothing either.
 
@@ -155,7 +161,7 @@ First, re-read `concept-images.md` and `lessons/INDEX.md` at current main. An ex
 If the method passes, in `concept-images.md`, two bullets of at most two lines, by eye, no numbers. The bullet at lines 11-12 (a rough layout as one input, a finished image as a second) stays as it is: it already fills its two lines, and these are its case for a character with a 3D model. The draft:
 
 - "One character with an approved 3D model: edit every still from its own posed render, with one finished sheet as the second image, and ask to keep the first image's pose, camera and crop."
-- "Give that sheet the model's colours, as an edit copies them: blur render and finished image alike, keep the render's blur, and add the finished image minus its own blur."
+- "Give that sheet the model's colours, as an edit copies them: blur both, keep the render's blur, add the finished image minus its own blur, then put back the render's background and outline."
 
 The file's `Applies to:` line and its `INDEX.md` row then widen to stills of one character across shots. The report says that faces and characters with no model are untried.
 
