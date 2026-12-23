@@ -5,8 +5,9 @@ priority_by: agent
 effort: -
 state: open
 blocked_on: -
-scope: content/packs/creative
-scope: knowledge/asset-generation
+scope: content/packs/creative/skills/specialty-rigging/SKILL.md
+scope: knowledge/asset-generation/BEST_PRACTICES.md
+scope: knowledge/asset-generation/lessons
 summary: Research one character kept consistent across ComfyUI stills and Blender shots; add on-2s/beat lines to rigging
 
 Owner request 2026-12-14, relayed by project-fuse's coordinator (items 1 and 3: animation, character).
