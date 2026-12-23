@@ -152,3 +152,47 @@ None new. `tests/knowledge/test_knowledge.py` already checks the index rows and 
 - `knowledge/asset-generation/lessons/concept-images.md`
 - `knowledge/asset-generation/lessons/INDEX.md`
 - `content/packs/creative/skills/specialty-rigging/SKILL.md`
+
+## Result, round 1
+
+2026-12-23, seed 11, 18 edits, one blind art critic. No arm passed, so by rules 1 and 5 no method is written, and seed 12 and the stevedore were not run.
+
+| Arm | KEPT | Images with a miss other than colour | Row reads as one character |
+|---|---|---|---|
+| A, sheet and words | 0 of 6 | 5: a second knife on the right thigh (shots 1, 2); left arm raised, not right (3); left hand down, one hose, low camera (5); full body, not waist up (6) | answer not passed on to the builder; it changes nothing |
+| B, frame only | 1 of 6 (shot 4) | 5: armour redesigned or missing (1, 2, 5, 6); brown suit (3, a colour miss of its own, not the sheet's) | no: "several different divers" |
+| C, frame and sheet | 0 of 6 | 2: camera low, not high, and a stray brass fragment (5); framed to the knees, not the waist (6) | yes, and ranked first |
+
+A and B are out whatever the sheet's colours. C is unproven, not passed: its other four images (shots 1 to 4) missed on colour only, a forest-green suit and copper brass, which are the finish sheet's colours.
+
+### The finish sheet was the wrong one
+
+The design asks for the first of three seeds with every part right, and a stop if there is none. Seed 1 had brown boots; seed 3 lost the window bars and had a brown belt and chest box; seed 2 had every part in place but the wrong suit and brass colours. The builder used seed 2 and ran the arms before asking; the coordinator accepted it before the verdict. Both calls were wrong: the round should have stopped there.
+
+Measured afterwards, as median colours on the pixels where the plain render shows each material: hue of the suit 123 in the model, 132 in the sheet, 133 in C and 116 to 117 in B (shots 1 and 2, plain light); hue of the brass 82, 70, 69 to 72 and 84 to 89. C took the sheet's colours; B, which never got the sheet, stayed near the model's. Both came out darker than the model.
+
+### Did the edits keep the Blender frame?
+
+Outline overlap with the frame (1 is the same outline), from `rembg` cut-outs. It was in a draft of the design and not in the approved one; it decides nothing.
+
+| Shot | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| B | 0.83 | 0.99 | 0.92 | 0.99 | 0.99 | 0.73 |
+| C | 0.99 | 0.91 | 0.85 | 0.70 | 0.61 | 0.63 |
+
+- Shot 5: the frame has the high camera asked for; C left it. B, with the same frame and words, kept it. The frame's hand stops above the ground while the words say it reaches the ground, and C moved the pose to fit the words.
+- Shot 6: the frame is cut below the belt as asked, but tight, with one hand cut off. Both arms drew the figure smaller (best fit 0.86 for B, 0.82 for C), so the sheet alone is not the cause.
+- Shot 3: the frame hides the raised arm behind the helmet; both arms moved it forward. Shot 4: the frame hardly shows the stride; C opened the legs, B did not.
+- So the frames of shots 3 to 6 did not show clearly what the words asked, which is a fault in the inputs, and C, given two images, followed its frame less closely than B in shots 4 and 5.
+
+### Departures from the design
+
+- The part list was written after finish sheet seed 1, but before seeds 2 and 3 and every arm image.
+- Finish sheet seeds 2 and 3 ran in one session.
+- The model's own rest pose is a T, so the arms were lowered for the model sheet, the finish sheet and shots 1, 2 and 6.
+- Arm A's first image was the enlarged front half of the finish sheet, padded at the sides, so A started softer.
+- The host stopped the batch for low memory before arm C's first edit; that session was closed, and all six C images come from one later session.
+
+### Cost
+
+21 edits (3 sheets, 18 arm images), 35.9 s each on average over the 18, about 13 minutes of session time after start-up. The cut-outs took one more minute.
