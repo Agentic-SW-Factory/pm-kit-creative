@@ -6,7 +6,9 @@ effort: -
 state: pulled
 pulled_at: 2026-12-23
 pulled_by: pack/colors-input
-design: f54b16a3a172816935b2ea54360d0e3912b334f2
+design_base: f54b16a3a172816935b2ea54360d0e3912b334f2
+design_by: a2ed9e39a25dc6546
+design_sha: f76f7b708557dd1eebe7212d792d0d8906b84e91db4ad6d6c95b0f439e1a64c8
 blocked_on: -
 scope: optional/comfy/comfy_api.py
 scope: tests/optional/comfy/test_comfy_api.py
