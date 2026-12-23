@@ -8,7 +8,8 @@ Applies to: any art.
   side by side for the critic to pick: one guess per round converges slowly.
 - Each round fixes every problem the critic named, shape first (a distorted body or bad shape is the
   top priority); items that move each other go in order within the round, the carrier first, none deferred.
-- Recheck last round's requested fixes first: they often cause the next round's faults.
+- Recheck last round's requested fixes first, then every frame of every sheet, not only the named
+  ones: a fix often breaks a part that had been fine.
 - When a budget or clearance band stops the top fix, question the budget (its source, whether it can
   move), never shrink the fix to fit: a clearance band kept a waist pinch for rounds.
 - Fix the render set as one script (the reference's cameras, close crops, every clip frame, the
