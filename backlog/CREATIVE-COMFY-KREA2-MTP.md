@@ -6,7 +6,9 @@ effort: -
 state: pulled
 pulled_at: 2026-12-23
 pulled_by: pack/krea2-mtp
-design: a6fd1eb758570ac57a9a74ce7c9e51b4a6e41804
+design_base: a6fd1eb758570ac57a9a74ce7c9e51b4a6e41804
+design_by: a8e8ac80e486edc1a
+design_sha: 6823e9b150ed5ceca807dfef99bae8268605aa75903c5305753de99c9db574e5
 blocked_on: -
 scope: optional/comfy/comfy_api.py
 scope: tests/optional/comfy/test_comfy_api.py
