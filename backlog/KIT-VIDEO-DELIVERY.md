@@ -37,10 +37,10 @@ Depends on: KIT-VIDEO-CHECK.
 - Table `optional/comfy/video_platforms.json`, beside its reader (as `rubric.json` sits beside `art_score.py`): `{name: {"check": {video_check keys}, "note", "aspect", "caption", "ai_label", "cover", "safe_zone", "source_urls": [], "checked": "YYYY-MM-DD"}}`; names `youtube`, `tiktok`, `reels`, `x`. `note` says which `check` keys are the pack's targets, which limits are API-only and which depend on the account.
 - `video_check.py CLIP SPEC.json OUTDIR [--row NAME]`: with `--row`, the spec is `SPEC.json[NAME]["check"]`, then the same unknown-key and type refusal as today. Unknown name, or no `check` object: exit 2, listing the names. Without `--row` nothing changes. Rejected: a file per platform (source and date keys would need the refusal loosened).
 - The docstring's encode line gains `-movflags +faststart+negative_cts_offsets -use_editlist 0` (in place of `-movflags +faststart`): YouTube and Reels ask for no edit lists.
-- One skill `specialty-video-delivery/SKILL.md` (about 45 lines). `Dispatch:` worker at least, never weak-worker. It covers: the owner posts (agents never sign in, upload or publish); re-fetch a row from its `source_urls` when `checked` is over 90 days old and report the difference (the table changes only on a pack branch); encode, then `--row` per platform; captions and post text; AI label; cover and safe zones; YouTube long form is 16:9, a Short (up to 3 min) is the vertical cut; what the check leaves unchecked (aspect, frame-rate and channel ranges, account-tier limits, text). No fetcher, date code or upload code.
+- One skill `specialty-video-delivery/SKILL.md` (about 45 lines). `Dispatch:` worker at least, never weak-worker. It covers: the owner posts (agents never sign in, upload or publish); re-fetch a row from its `source_urls` when `checked` is over 90 days old and report the difference (the table changes only on a pack branch); encode, then `--row` per platform; captions and post text; AI label; cover and safe zones; YouTube long form is 16:9, a Short (up to 3 min) is the vertical cut; a landscape X clip fails the `x` row, which is for the vertical cut; what the check leaves unchecked (aspect, frame-rate and channel ranges, account-tier limits, text). No fetcher, date code or upload code.
 
 ### Prepared folder (contract for KIT-POST-ON-APPROVAL; skill text only)
-`<folder>` is the one the brief names, outside any worktree, kept until the owner posts; none named: ask. The check's OUTDIR is another folder (git-ignored, inside a checkout, as the tool requires). `<folder>/<row name>/`:
+`<folder>` is in a data root the brief names (a session can write only to its worktrees, agent temp and data roots, and temp may be cleared before the owner posts), kept until the owner posts; none named: ask. The check's OUTDIR is another folder (git-ignored, inside a checkout, as the tool requires). `<folder>/<row name>/`:
 - `video.mp4`: passed `--row`.
 - `post.json`: `title` and `tags` (youtube only), `text` (caption or description), `ai_generated` (always present: true = needs disclosure under this platform's rule; where the rule was not on the pages read, apply TikTok's), `cover_seconds` (tiktok only, which takes a frame time).
 - `cover.jpg`: youtube (under 2 MiB suits every category) and reels (JPEG, under 8 MB).
@@ -81,17 +81,17 @@ Not on the pages read: youtube safe zone, tiktok safe-zone numbers, x cover and 
 The third is chosen; its cost is the AAC priming (21 ms) left at the start of the audio.
 
 ### Tests
-`tests/optional/comfy/test_video_check.py`: `--row` picks a row's check; unknown name and unknown key in a row's check refused; every shipped row loads with note, date and sources; one generated sample (1080x1920, 3 s, h264, stereo 48 kHz) passes youtube, tiktok and reels and fails `x`, and its FAIL lines are exactly `width` and `height`.
+`tests/optional/comfy/test_video_check.py`: `--row` picks a row's check; unknown name and unknown key in a row's check refused; every shipped row loads with note, date and sources; one generated sample (1080x1920, 4 s, h264, stereo 48 kHz) passes youtube, tiktok and reels and fails `x`, and its FAIL lines are exactly `width` and `height`.
 
 ### Dependency and size
 Depends on the kit's skill-set test accepting a new pack skill (the coordinator changes it first, on its own). Kit docs that list the pack's skills are a kit follow-up. About +160 net lines (tool 17, table 60, skill 45, tests 40). `knowledge/asset-generation/README.md` is left out (pack/skin-gaps holds it); no overlap with pack/critique-forms or pack/skin-gaps.
 
 ## Files
 
-`optional/comfy/video_check.py`
-`optional/comfy/video_platforms.json`
-`content/packs/creative/skills/specialty-video-delivery/SKILL.md`
-`tests/optional/comfy/test_video_check.py`
+- `optional/comfy/video_check.py`
+- `optional/comfy/video_platforms.json`
+- `content/packs/creative/skills/specialty-video-delivery/SKILL.md`
+- `tests/optional/comfy/test_video_check.py`
 
 ## Found
 
