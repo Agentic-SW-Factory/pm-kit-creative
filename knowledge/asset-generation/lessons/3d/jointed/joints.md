@@ -3,6 +3,7 @@
 Applies to: jointed or articulated bodies.
 Crop: the joints.
 
-- Rigid plates gap where the joints bend furthest: bend-test those joints first.
+- Before any texture, test the plain grey body in its worst poses (deepest bend, a limb across the
+  trunk), furthest-bending joints first: rigid plates gap there, and folds found late cost most.
 - Look at each joint for distortion at the bend: a fold-in is rest shape, volume lost in the bend,
   or too few loops or too narrow a weight spread; render grey at rest and worst bend to tell which.
