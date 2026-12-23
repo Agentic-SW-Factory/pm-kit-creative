@@ -3,8 +3,8 @@ area: content
 priority: 4
 priority_by: agent
 effort: -
-state: blocked
-blocked_on: item:KIT-CREATIVE-CRITIQUE-FORMS
+state: open
+blocked_on: -
 scope: content/packs/creative/skills/specialty-art-critique/SKILL.md
 summary: Creative library umbrella: inventory, shared library and lessons log per category, iterate each to owner-satisfied
 
