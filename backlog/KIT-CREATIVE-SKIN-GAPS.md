@@ -12,6 +12,7 @@ scope: content/packs/creative/skills/specialty-3d-assets/SKILL.md
 scope: optional/comfy/glb_check.py
 scope: tests/optional/comfy/test_glb_check.py
 scope: content/packs/creative/skills/specialty-rigging/SKILL.md
+scope: knowledge/asset-generation/README.md
 summary: Catch collapsed UV islands and images embedded in a glb before a 3D asset is delivered
 
 ## Observed
@@ -46,36 +47,41 @@ Relayed by griffball-coordinator-a3 from the GriffBall Diver skin build, 2026-12
 ## Design
 
 ### Home
-A new standard-library tool, `optional/comfy/glb_check.py`, run on the exported `.glb` (the delivered file), so it needs no Blender and no machine lock. Not lines in a Blender script step: those would see the source scene or a re-import, would not see what the exporter embedded, and could not be tested. No glb reader exists to reuse: `optional/` and `kitlib/` (here and in the kit) only load glb through Blender's importer (searched 2026-12-23), so this is the first and only one.
+A new standard-library tool, `optional/comfy/glb_check.py`, run on the exported `.glb` (the delivered file), so it needs no Blender and no machine lock. Not lines in a Blender script step: a re-import does show embedded images, but Blender's `import_pack_images` packs external ones too, so the two look alike; and such lines could not be tested. No glb reader exists to reuse: `optional/` and `kitlib/` (here and in the kit) only load glb through Blender's importer (searched 2026-12-23), so this is the first and only one.
 
 ### Contract
-`python <kit>/optional/comfy/glb_check.py [--flat MATERIAL]... [--images] A.glb [B.glb ...]`
+`python <kit>/optional/comfy/glb_check.py [--flat MATERIAL]... [--images] MODEL.glb ...`
 
-- Collapsed UVs: a triangle with UV area <= `UV_ZERO` (1e-9 UV units squared, about 1/60 of a texel on a 4096 map) whose 3D area is > `REAL_AREA` (1e-8 times the square of the primitive's largest extent, so unit and size free). Per triangle, so it covers both a collapsed island and a collapsed face, and UVs collapsed to a line. `TEXCOORD_0` only. One line per mesh and material: `file: mesh/material: N of M triangles collapsed`.
-- Intended collapse (flat-colour palette texturing): `--flat MATERIAL`, repeatable, skips that material. No automatic exemption for a wholly collapsed material: a bad unwrap can collapse all of it.
+- Collapsed UVs: a triangle whose `TEXCOORD_0` area is <= `UV_ZERO` (1e-8 UV units squared, about 1/6 of a texel on a 4096 map). It covers points and lines. Counted per primitive, in local space.
+- One rule: FAIL when the collapsed triangles hold more than 1e-5 of that primitive's 3D surface; below that, print the count only. One line per such mesh and material: `file: mesh/material: N of M triangles collapsed, S of the surface`.
+- Intended collapse (flat-colour palette texturing): `--flat MATERIAL`, repeatable, skips that material. No automatic exemption for a wholly collapsed material (a bad pack collapses all of it) and none for untextured materials: the docstring says the exported glbs carry no textures because the engine assigns them, so such a skip would miss the observed failure.
 - A primitive with no UVs is printed (`no UVs`) and does not fail.
+- Triangles are read through `indices`; non-indexed triangles are read in order. Lines and points are skipped.
 - Embedded images (an image in a bufferView or a `data:` URI): each printed with its name and byte count. A failure by default; `--images` says the asset is meant to carry them (a `to3d` result does), and they are then information only.
-- The asset says it is intended by these flags on the check command, which goes into the sheet beside the rebuild command (step 10). No sidecar file.
-- Cannot read (exit 2, `REFUSED: file: reason` on stderr, as the sibling tools): not a binary glTF, truncated or bad JSON, `KHR_draco_mesh_compression` or `EXT_meshopt_compression` in `extensionsUsed` (re-export uncompressed), non-float positions or UVs, sparse or bufferView-less accessors, a triangle strip or fan. Lines and points are skipped.
+- Cannot read: one refusal branch for every unreadable file or encoding (`REFUSED: file: reason` on stderr, as the sibling tools): not a binary glTF, truncated or bad JSON, `KHR_draco_mesh_compression` or `EXT_meshopt_compression` in `extensionsUsed` (re-export uncompressed), non-float positions or UVs, a triangle strip or fan, and a sparse or bufferView-less accessor only where the check reads it (`POSITION`, `TEXCOORD_0`, indices; sparse morph targets are fine).
 - Exit codes: 0 passed, 1 a check failed (`FAIL` lines), 2 refused. 1 is new beside the siblings' 0 and 2, because this tool is a pass or fail check. With several files all are checked and the worst code wins.
 
-### Skill
-Step 9 of specialty-3d-assets names both checks and the command; step 10's sheet keeps the flags used. Step 8 of specialty-rigging gets a short pointer to step 9's check: the observed failure was a skin build, which runs under that skill.
+### Wording
+- specialty-3d-assets step 9, after "UVs.": "Then the file itself: `python <kit>/optional/comfy/glb_check.py OUT.glb` fails UVs collapsed to a point or line (`pack_islands` margin too large, failed unwrap: repack, rebake) and images embedded in the glb (re-export with `export_image_format='NONE'`). Intended: `--flat MATERIAL` (flat colour from one texel), `--images` (the glb carries its textures)."
+- specialty-3d-assets step 10: "rebuild command, `glb_check.py` command with its flags".
+- specialty-rigging step 8: "Validate export re-imported from disk vs contract; run `glb_check.py` on it (specialty-3d-assets step 9); sheet; commit (skill builder)."
+- knowledge/asset-generation/README.md, "The tool": `python <kit>/optional/comfy/glb_check.py [--flat MATERIAL]... [--images] MODEL.glb ...`. pack/video-check holds this file and lands first.
 
 ### Deletes
 Nothing.
 
 ### Tests
 `tests/optional/comfy/test_glb_check.py`: a small builder in the test packs a glb with `struct` (no committed binary, no Blender).
-1. A triangle with its three UVs on one point fails; the same file with `--flat` on its material passes; a good triangle passes; a zero-area 3D triangle is not counted.
+1. A triangle with its UVs on one point fails, and so does a tiny non-zero island (area about 1e-13); `--flat` on its material passes; a good triangle passes; a collapsed sliver under 1e-5 of the surface prints its count and passes.
 2. An embedded image fails and its bytes are printed; with `--images` it passes and they are still printed.
 3. A draco file is refused with exit 2.
 
-### Evidence (read-only scan of the 18 glbs tracked in GriffBall, 2026-12-23)
-- The pack tracks no asset and no text of it mentions palette texturing. GriffBall does use it: `floor-detail.glb` and `ball.glb` (material `colormap`) have every triangle collapsed; `sword_anims.glb` has both materials on a single point; the two energy sword blades have 376 of 892 (11 distinct points). The skin and prop glbs have none.
-- Every collapsed triangle there has UV area exactly 0, and no other triangle is at or below 1e-7.
-- No file uses draco or meshopt, and none embeds an image.
-- Not measured: a `to3d` mesh, which may carry a few degenerate UV triangles and would then fail.
+### Evidence (2026-12-23)
+- Reproduction in Blender 5.2.2: smart project, then `pack_islands(margin=24/1024)`, exported to glb. With `margin_method='FRACTION'` every island collapses (the Diver's 1180 and 600 cube islands, surface share 1.0); the largest collapsed triangle has UV area 2.1e-13 (Diver: 9.9e-14), mostly not exactly zero. `SCALED` and `ADD` collapse nothing (one stray zero triangle on the Diver, share 1.2e-16). So 1e-8 is well above the failure.
+- The 18 glbs tracked in GriffBall (read-only): the smallest healthy triangle is 1.1e-7. Real collapses hold 0.20 to 1.0 of a primitive's surface; strays at most 3.4e-10.
+- The pack tracks no asset and no text of it mentions palette texturing. GriffBall does use it: material `colormap` in `floor-detail.glb` and `ball.glb` is wholly collapsed; both materials of `sword_anims.glb` sit on one point; the two energy sword blades have 376 of 892 triangles collapsed (11 distinct points). Skin and prop glbs have no failing collapse.
+- No file there uses draco or meshopt, and none embeds an image.
+- Not measured: a `to3d` mesh.
 
 ## Files
 
@@ -83,3 +89,4 @@ Nothing.
 - `tests/optional/comfy/test_glb_check.py` (new)
 - `content/packs/creative/skills/specialty-3d-assets/SKILL.md`
 - `content/packs/creative/skills/specialty-rigging/SKILL.md`
+- `knowledge/asset-generation/README.md`
