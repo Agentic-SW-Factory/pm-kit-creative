@@ -20,7 +20,7 @@ import sys
 
 UV_ZERO = 1e-8
 SURFACE_SHARE = 1e-5
-COMPRESSED = {'KHR_draco_mesh_compression', 'EXT_meshopt_compression'}
+COMPRESSED = {'KHR_draco_mesh_compression', 'EXT_meshopt_compression', 'KHR_meshopt_compression'}
 INDICES, FLOAT = {5121: 'B', 5123: 'H', 5125: 'I'}, {5126: 'f'}
 
 
@@ -48,7 +48,8 @@ def read(gltf, blob, index, width, types):
     """The accessor's values, one tuple each."""
     acc = gltf['accessors'][index]
     view = gltf['bufferViews'][acc['bufferView']] if 'bufferView' in acc else None
-    if not view or 'sparse' in acc or acc['componentType'] not in types or 'uri' in gltf['buffers'][view['buffer']]:
+    if (not view or 'sparse' in acc or acc['componentType'] not in types
+            or view['buffer'] or 'uri' in gltf['buffers'][0]):   # only the glb's own BIN chunk
         raise Unreadable('accessor %d is sparse, outside the file or of an unread type' % index)
     fmt = '<%d%s' % (width, types[acc['componentType']])
     stride = view.get('byteStride', struct.calcsize(fmt))
@@ -72,7 +73,7 @@ def collapsed(gltf, blob, prim):
         a, b, c = order[k:k + 3]
         size = area(pos[a], pos[b], pos[c])
         surface += size
-        if area(uv[a], uv[b], uv[c]) <= UV_ZERO:
+        if not area(uv[a], uv[b], uv[c]) > UV_ZERO:   # NaN is collapsed too
             count, lost = count + 1, lost + size
     return count, len(order) // 3, lost / surface if surface else None
 
@@ -129,7 +130,7 @@ def main(argv=None):
     for path in args.files:
         try:
             worst = max(worst, check(path, args.flat, args.images))
-        except (Unreadable, OSError, ValueError, LookupError, TypeError, struct.error) as e:
+        except (Unreadable, OSError, ValueError, LookupError, TypeError, AttributeError, struct.error) as e:
             print('REFUSED: %s: %s' % (path, e), file=sys.stderr)
             worst = 2
     return worst

@@ -21,6 +21,7 @@ POINT = (CORNERS, ((0.5, 0.5),) * 3)
 TINY = (CORNERS, ((0.5, 0.5), (0.5 + 5e-7, 0.5), (0.5, 0.5 + 5e-7)))     # UV area about 1e-13
 SLIVER = (((0, 0, 0), (1e-3, 0, 0), (0, 1e-3, 0)), POINT[1])             # 1e-6 of CORNERS' surface
 NO_SURFACE = (((0, 0, 0),) * 3, POINT[1])
+NAN = (CORNERS, ((float('nan'),) * 2,) * 3)
 
 
 class GlbCheck(unittest.TestCase):
@@ -29,7 +30,7 @@ class GlbCheck(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.path = os.path.join(tmp.name, 'model.glb')
 
-    def glb(self, *tris, indexed=True, image=b'', extensions=()):
+    def glb(self, *tris, indexed=True, image=b'', extensions=(), edit=None):
         """Write one mesh of material `paint`; each of `tris` is (3 positions, 3 UVs)."""
         n = 3 * len(tris)
         parts = [(b''.join(struct.pack('<3f', *p) for t in tris for p in t[0]), 'VEC3', 5126),
@@ -49,6 +50,8 @@ class GlbCheck(unittest.TestCase):
             gltf['images'] = [{'name': 'skin', 'bufferView': len(views)}]
             views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(image)})
             blob += image
+        if edit:
+            gltf = edit(gltf) or gltf
         text = json.dumps(gltf).encode()
         text += b' ' * (-len(text) % 4)
         blob += b'\0' * (-len(blob) % 4)
@@ -67,6 +70,7 @@ class GlbCheck(unittest.TestCase):
         for name, tris, code, count in (('point', (GOOD, POINT), 1, '1 of 2'),
                                         ('tiny island', (TINY,), 1, '1 of 1'),
                                         ('sliver', (GOOD, SLIVER), 0, '1 of 2'),
+                                        ('nan', (NAN,), 1, '1 of 1'),
                                         ('good', (GOOD,), 0, None), ('no surface', (NO_SURFACE,), 0, None)):
             with self.subTest(name):
                 self.glb(*tris)
@@ -85,11 +89,21 @@ class GlbCheck(unittest.TestCase):
             self.assertEqual(got, code, text)
             self.assertIn('embedded image skin, 40 bytes', text)
 
-    def test_a_compressed_file_is_refused(self):
-        self.glb(GOOD, extensions=['KHR_draco_mesh_compression'])
-        got, text = self.run_check()
-        self.assertEqual(got, 2)
-        self.assertIn('REFUSED:', text)
+    def test_a_file_it_cannot_read_is_refused(self):
+        def other_buffer(gltf):
+            gltf['buffers'].append({})
+            gltf['bufferViews'][0]['buffer'] = 1
+
+        for name, kwargs in (('draco', {'extensions': ['KHR_draco_mesh_compression']}),
+                             ('meshopt', {'extensions': ['KHR_meshopt_compression']}),
+                             ('second buffer', {'edit': other_buffer}),
+                             ('a list at the top', {'edit': lambda gltf: [gltf]}),
+                             ('an image that is a string', {'edit': lambda gltf: dict(gltf, images=['skin'])})):
+            with self.subTest(name):
+                self.glb(GOOD, **kwargs)
+                got, text = self.run_check()
+                self.assertEqual(got, 2, text)
+                self.assertIn('REFUSED:', text)
 
 
 if __name__ == '__main__':
