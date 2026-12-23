@@ -31,6 +31,26 @@ Scope overlaps the work of pack/krea2-mtp when filed:
   optional/comfy/comfy_api.py vs optional/comfy/comfy_api.py (scope of CREATIVE-COMFY-KREA2-MTP, pulled by pack/krea2-mtp)
   tests/optional/comfy/test_comfy_api.py vs tests/optional/comfy/test_comfy_api.py (scope of CREATIVE-COMFY-KREA2-MTP, pulled by pack/krea2-mtp)
 
-## Why this is here
+## Design
 
-Recorded by `backlog.py add`. Unprioritised on purpose: prioritising it is a separate act by somebody not mid-discovery.
+Findings, from the saved object_info, the 652 installed templates and ComfyUI's execution.py; not run against a server.
+
+- `COLORS` is saved as one widgets_values entry holding the whole list. Only BuildJsonPromptIdeogram `color_palette` (required) uses it: 3 paid templates and 1 local one, image_ming_image_01_design_image_edit. Nothing follows it in that node, so nothing shifts.
+- Adding `COLORS` alone does not make that template runnable. Its CreateBoundingBoxes node also drops `editor_state` (required, `BOUNDING_BOXES`), and the server reads a bare list as a link ("bad_linked_input"), so a list value must be sent as `{"__value__": [...]}`.
+- Other saved values dropped the same way: `CURVE` (curve, basic_image_color_adjustment), `BOUNDING_BOX` (crop_region, 3d_pixal3d_multi_views), and `FLOAT,INT` (LTXVEmptyLatentAudio frame_rate). The last is the worst: 17 local LTX templates send the saved frame rate as `batch_size` (25 instead of 1), silently.
+
+Change, in comfy_api.py only:
+
+1. `_widgets` also treats `COLORS`, `CURVE`, `BOUNDING_BOX`, `BOUNDING_BOXES` as widgets, and any input whose options name a `widgetType`.
+2. `_widget_values` wraps a list value as `{"__value__": value}`.
+
+In memory over all templates this changes only: color_palette, editor_state, last_incoming, curve, crop_region and frame_rate (newly sent) and LTXVEmptyLatentAudio batch_size (25 to the saved 1); 26 local templates; the same 2 conversion errors. No list value is sent today, so the wrap changes nothing existing. This is wider than "no other change" in Done when, which should read "no change outside these inputs".
+
+Left out: `COMPOSITOR` (1 paid template), `AUDIO_RECORD` (a microphone recording), `IMAGECOMPARE`. By reading only, ImageCompare's required `compare_view` is also unsent (27 local templates), and the templates save an empty list or nothing for it, so there is no value to map; unverified against a server.
+
+Test: one case in test_comfy_api.py, a node with a `FLOAT,INT` widget, a `COLORS` list and a later value: the list arrives wrapped and nothing shifts.
+
+## Files
+
+`optional/comfy/comfy_api.py`
+`tests/optional/comfy/test_comfy_api.py`
