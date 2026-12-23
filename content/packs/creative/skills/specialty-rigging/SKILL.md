@@ -24,6 +24,9 @@ Advice: Metarig script API may fail in installed Blender: try early, fall back t
 
 Optional, for a generated character (caps: `<kit>/knowledge/asset-generation/BEST_PRACTICES.md`): picked A-pose sheet, TRELLIS.2 mesh, cleanup script (joint loops, texture and normal bake, LODs), Rigify metarig renamed to the bone map, automatic weights. Locomotion: mocap (CMU BVH first, Mixamo only owner-downloaded), retargeted and baked, or keyed with Bezier easing, overlap, damped springs for tails and cloth. Clips: `creative.md` "Visual loop".
 
+- Option, stylised motion "on 2s": a Stepped modifier (step 2 at 24 fps) on the clip's curves holds each pose for two frames and leaves the keys alone. For Blender renders only: a glb export glides between the held poses. Run `motion_check.py` before adding it: a stepped clip's spike count says nothing.
+- Option, motion cut to music: a timeline marker on each beat, with contacts and pose changes keyed on those frames.
+
 ## Never
 
 - Hand-edit exported rig/mesh; change the shared skeleton or bone map for one skin, unless the owner approved a per-skin proportion lever.
