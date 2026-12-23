@@ -21,7 +21,6 @@ import uuid
 
 HOST = os.environ.get("COMFY_URL", "http://127.0.0.1:8188")
 FRONTEND_ONLY = {"Note", "MarkdownNote", "PrimitiveNode", "Reroute"}
-CONNECTION_TYPES_ARE_UPPER = True  # widget types: INT FLOAT STRING BOOLEAN COMBO / list
 
 _object_info = None
 
