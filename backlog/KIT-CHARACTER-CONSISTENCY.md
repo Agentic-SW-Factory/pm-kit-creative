@@ -288,6 +288,70 @@ Outline overlap with the frame (1 is the same outline), from `rembg` cut-outs. I
 
 21 edits (3 sheets, 18 arm images), 35.9 s each on average over the 18, about 13 minutes of session time after start-up. The cut-outs took one more minute.
 
+## Result, round 2
+
+2026-12-23, seed 21, the diver's six edits, one blind art critic. The round failed on both parts of decision rule 1 and stopped there: 4 images not KEPT (3 is the limit) and a row that is not a yes. By rule 4 the work on the method ends. No seed 22, no third round.
+
+"Done when" 1 is unmet: no repeatable way to keep one character across stills and shots was found. The record closes on this written result, by the coordinator's decision under "Closing".
+
+The stevedore was not run: no sheet, frame or still of it was made, so the method was tried on one character only. (Its repeat would have had no planted controls.)
+
+| Shot | (a) same character | (b) pose and camera | (c) light and place | KEPT | What missed |
+|---|---|---|---|---|---|
+| 1 | no | yes | yes | no | suit a saturated forest green, not olive; all else held |
+| 2 | no | yes | yes | no | suit a saturated leaf or forest green; all else held; the critic's closest call |
+| 3 | yes | yes | yes | yes | |
+| 4 | yes | yes | yes | yes | |
+| 5 | yes | no | yes | no | camera near level, horizon at mid-height; a high camera was asked for |
+| 6 | yes | no | yes | no | full body; waist up was asked for (the strip of tank could not be told in the dark) |
+
+- Row (d): no. One character, but not one finish: the suit's cloth is fine felt in shots 1, 3 and 4, fine ribs in shot 2 and a coarse open grid in shots 5 and 6.
+- No listed part was reported missing or misplaced in the six.
+- Both controls were caught by their planted miss (the second knife; the brass tanks and brown belt), so the answers count.
+
+### Misses by kind, both rounds
+
+Images out of six; one image can miss in more than one way. Arm C had other inputs in round 2 (sheet, four frames, one sentence).
+
+| Kind | A, round 1 | B, round 1 | C, round 1 | C, round 2 |
+|---|---|---|---|---|
+| Part extra, missing or redesigned | 3 (shots 1, 2, 5) | 4 (1, 2, 5, 6) | 1 (5, a stray fragment) | 0 |
+| Pose | 2 (3, 5) | 0 | 0 | 0 |
+| Camera or crop | 2 (5, 6) | 0 | 2 (5, 6) | 2 (5, 6) |
+| Colour, where nothing else missed | 1 (4) | 1 (3) | 4 (1 to 4) | 2 (1, 2) |
+| KEPT | 0 | 1 | 0 | 2 |
+| Row one character in one finish | yes, second | no | yes, first | no |
+
+Shots 5 and 6 missed on camera or crop in both rounds of C, though in round 2 both approved frames showed the camera and crop asked for and the prompt said to keep them.
+
+### Median colours, shots 1 and 2 (plain light)
+
+On the pixels where the plain render shows each material. The difference is CIEDE2000.
+
+| Shot | Material | Model RGB | Still RGB | Difference | Lightness | Hue |
+|---|---|---|---|---|---|---|
+| 1 | suit | 94, 111, 68 | 33, 66, 10 | 17.0 | -20.0 | 123 to 129 |
+| 1 | brass | 187, 147, 71 | 191, 144, 59 | 2.2 | -0.5 | 82 to 80 |
+| 1 | near-black | 52, 55, 59 | 15, 20, 26 | 11.1 | -16.8 | too grey to count |
+| 2 | suit | 97, 114, 70 | 51, 77, 33 | 13.8 | -15.9 | 123 to 130 |
+| 2 | brass | 188, 147, 71 | 189, 144, 63 | 1.4 | -0.7 | 81 to 80 |
+| 2 | near-black | 51, 54, 58 | 23, 26, 30 | 8.9 | -13.4 | too grey to count |
+| 2 | tanks | 97, 100, 106 | 72, 69, 68 | 11.6 | -12.8 | too grey to count |
+
+The sheet had the model's colours this time. The brass kept them; the suit did not, and came out darker and greener. So the sheet's colours alone do not explain the green suit.
+
+### What is written because of it
+
+No lesson. The fail bullet is contradicted twice, by the rule fixed before the run: the critic named a colour miss on the suit in shots 1 and 2, and the suit's hue there (129, 130) is nearer to round 1's sheet (132) than to the new one (123). `concept-images.md` and `INDEX.md` do not change. The two rigging lines do not depend on the round and are added.
+
+### Cost and stopped runs
+
+Six edits, 41 to 53 s each, 44 s on average (round 1: 36 s); the session held the card for 265 s after start-up. No edit errored; no seed or input changed.
+
+- First try: the host stopped the batch for low memory just after ComfyUI came up. No image was saved; the session was closed.
+- Second try: its nine minutes in the machine lock's queue ran out while it waited for memory. Nothing ran.
+- Third try: all six edits in one session.
+
 ## Result, stepped timing
 
 2026-12-23, scratch check for the first rigging line, in Blender 5.2.2: one 24-frame library clip at 24 fps, from `rigging/sword-anims-20261121.glb`.
