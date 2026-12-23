@@ -1,0 +1,74 @@
+{
+  "youtube": {
+    "check": {"video_codec": "h264", "audio_rate": 48000, "audio_channels": 2, "max_seconds": 43200,
+              "max_bytes": 256000000000},
+    "note": "video_codec, audio_rate and audio_channels are the pack's targets. Over 15 min needs a verified account (max_seconds is the verified limit). No width or height: 4K, 1440p and vertical pass. Byte limit read as decimal.",
+    "aspect": "16:9 standard for long form; other ratios accepted. A Short is vertical, up to 3 min, at most 1080p.",
+    "caption": "Title 100 characters, description 5000, tags 500 in total. Captions: SRT (.srt) among others.",
+    "ai_label": "Disclose AI-generated or altered content that seems realistic (Studio setting \"AI use\"). Viewer wording: not on the pages read.",
+    "cover": "Thumbnail 3840x2160 (2160x3840 for Shorts), at least 640 px on the long form's width, JPG or PNG, up to 50 MB; 2 MiB in the Movies category.",
+    "safe_zone": "Not on the pages read.",
+    "source_urls": [
+      "https://support.google.com/youtube/answer/1722171",
+      "https://support.google.com/youtube/answer/71673",
+      "https://support.google.com/youtube/answer/6375112",
+      "https://support.google.com/youtube/answer/57407",
+      "https://support.google.com/youtube/answer/2734698",
+      "https://support.google.com/youtube/answer/14328491",
+      "https://support.google.com/youtube/answer/72431",
+      "https://support.google.com/youtube/answer/10059070",
+      "https://developers.google.com/youtube/v3/docs/videos",
+      "https://developers.google.com/youtube/v3/docs/thumbnails/set"
+    ],
+    "checked": "2026-12-23"
+  },
+  "tiktok": {
+    "check": {"width": 1080, "height": 1920, "video_codec": "h264", "max_seconds": 600,
+              "max_bytes": 4000000000},
+    "note": "width and height are the pack's choice (published range 360 to 4096 px), and so is h264 (H.265, VP8 and VP9 are also taken). Publishing-API ranges: 23 to 60 fps, 360 to 4096 px. max_seconds and max_bytes are publishing-API values; every account gets 3 min, only some 5 or 10. Byte limit read as decimal.",
+    "aspect": "9:16 is the pack's choice.",
+    "caption": "2200 UTF-16 units. Subtitle file: not on the pages read.",
+    "ai_label": "Creators must label AI-generated or significantly edited content that shows realistic-looking scenes or people. Label: \"Creator labeled as AI-generated\" (API field is_aigc).",
+    "cover": "No cover file: a frame time in the video (API field video_cover_timestamp_ms).",
+    "safe_zone": "Numbers not on the pages read.",
+    "source_urls": [
+      "https://developers.tiktok.com/doc/content-posting-api-media-requirements",
+      "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post",
+      "https://www.tiktok.com/community-guidelines/en/integrity-authenticity"
+    ],
+    "checked": "2026-12-23"
+  },
+  "reels": {
+    "check": {"width": 1080, "height": 1920, "video_codec": "h264", "min_seconds": 3,
+              "max_seconds": 900, "max_bytes": 300000000},
+    "note": "width and height are the pack's choice (9:16 recommended, width up to 1920), and so is h264 (HEVC is also taken). Publishing-API limits: 23 to 60 fps, video 25 Mbps at most, audio 128 kbps, 48 kHz at most, 1 or 2 channels. min_seconds, max_seconds and max_bytes are publishing-API values; the ads guide says 4 GB and up to 15 min. Byte limit read as decimal.",
+    "aspect": "9:16 recommended.",
+    "caption": "2200 characters, 30 hashtags, 20 @ tags. No edit lists, moov atom at the front. Subtitle file: not on the pages read.",
+    "ai_label": "Label \"AI Info\" (API field is_ai_generated). When a creator must disclose: not on the pages read.",
+    "cover": "JPEG, up to 8 MB, sRGB, 9:16 recommended.",
+    "safe_zone": "From the ads guide: keep the top 14%, bottom 35% and 6% on each side free of text and logos.",
+    "source_urls": [
+      "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+      "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+      "https://transparency.meta.com/governance/tracking-impact/labeling-ai-content/"
+    ],
+    "checked": "2026-12-23"
+  },
+  "x": {
+    "check": {"width": 720, "height": 1280, "video_codec": "h264", "min_seconds": 0.5,
+              "max_seconds": 1200, "max_bytes": 512000000},
+    "note": "width and height are the pack's target, the vertical cut scaled. The best-practices page recommends 720x1280 but also states dimensions between 32x32 and 1280x1024 (Premium may upload 1080p). Published: mono or stereo. min_seconds (0.5) and 60 fps at most are X's API values. max_seconds and max_bytes are X's API values for a non-Premium account (Premium: 6 h, 16 GB); the limit for posting by hand was not read (help.x.com refuses fetches). Byte limit read as decimal.",
+    "aspect": "Recommended 16:9 or 1:1; 1280x720, 720x1280 or 720x720.",
+    "caption": "280 weighted characters (more with Premium): emoji and CJK count 2, a URL 23. Subtitles: SRT up to 1 MB.",
+    "ai_label": "API field made_with_ai. Rule and viewer wording: not on the pages read.",
+    "cover": "Not on the pages read.",
+    "safe_zone": "Not on the pages read.",
+    "source_urls": [
+      "https://docs.x.com/x-api/media/quickstart/best-practices",
+      "https://docs.x.com/x-api/media/quickstart/media-upload-chunked",
+      "https://docs.x.com/x-api/posts/create-post",
+      "https://docs.x.com/fundamentals/counting-characters"
+    ],
+    "checked": "2026-12-23"
+  }
+}
