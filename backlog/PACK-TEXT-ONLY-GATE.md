@@ -8,7 +8,9 @@ pulled_at: 2026-12-23
 pulled_by: pack/gate-tidy
 design: a6fd1eb758570ac57a9a74ce7c9e51b4a6e41804
 blocked_on: -
+scope: .gitignore
 scope: .kit.json
+scope: tests/repo/test_run_tests.py
 scope: tools/run_tests.py
 summary: Pack gate: a branch changing only skill or instruction text runs the light text checks, not the full pack suite
 
