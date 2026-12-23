@@ -85,6 +85,16 @@ def load_template(name):
     return get_json(f"/templates/{name}.json")
 
 
+def _widget(spec):
+    """(type, options) of an input spec drawn as a widget, which has a saved value; else None."""
+    typ = spec[0] if isinstance(spec, (list, tuple)) and spec else spec
+    opts = spec[1] if isinstance(spec, (list, tuple)) and len(spec) > 1 and isinstance(spec[1], dict) else {}
+    is_widget = isinstance(typ, list) or typ in (
+        "INT", "FLOAT", "STRING", "BOOLEAN", "COMBO", "COLOR", "LOAD_3D", "COMFY_DYNAMICCOMBO_V3") or (
+        "default" in opts and not str(typ).isupper())
+    return (typ, opts) if is_widget and not opts.get("forceInput") else None
+
+
 def _widget_inputs(class_type):
     """Ordered (name, spec, has_control) for every widget input of a node class."""
     info = object_info().get(class_type)
@@ -93,14 +103,9 @@ def _widget_inputs(class_type):
     out = []
     for section in ("required", "optional"):
         for name, spec in (info.get("input", {}).get(section) or {}).items():
-            typ = spec[0] if isinstance(spec, (list, tuple)) and spec else spec
-            opts = spec[1] if isinstance(spec, (list, tuple)) and len(spec) > 1 and isinstance(spec[1], dict) else {}
-            is_widget = isinstance(typ, list) or typ in (
-                "INT", "FLOAT", "STRING", "BOOLEAN", "COMBO", "COLOR", "LOAD_3D", "COMFY_DYNAMICCOMBO_V3") or (
-                "default" in opts and not str(typ).isupper())
-            if opts.get("forceInput"):
-                is_widget = False
-            if is_widget:
+            widget = _widget(spec)
+            if widget:
+                typ, opts = widget
                 control = bool(opts.get("control_after_generate")) or (
                     typ == "INT" and name in ("seed", "noise_seed"))
                 out.append((name, typ, control, opts))
@@ -126,7 +131,9 @@ def _widget_values(node):
         if typ == "COMFY_DYNAMICCOMBO_V3":
             # the chosen option's own widgets follow it, keyed "<combo>.<input>"
             chosen = next((o for o in opts.get("options", []) if o.get("key") == values[name]), None)
-            for sub in ((chosen or {}).get("inputs", {}).get("required") or {}):
+            subs = (chosen or {}).get("inputs", {})
+            optional = [k for k, spec in (subs.get("optional") or {}).items() if _widget(spec)]
+            for sub in list(subs.get("required") or {}) + optional:
                 if i < len(wv):
                     values[f"{name}.{sub}"] = wv[i]
                     i += 1
