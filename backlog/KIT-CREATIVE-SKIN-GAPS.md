@@ -3,7 +3,10 @@ area: content
 priority: 4
 priority_by: agent
 effort: -
-state: open
+state: pulled
+pulled_at: 2026-12-23
+pulled_by: pack/skin-gaps
+design: a6fd1eb758570ac57a9a74ce7c9e51b4a6e41804
 blocked_on: -
 scope: content/packs/creative/skills/specialty-3d-assets/SKILL.md
 summary: Catch collapsed UV islands and images embedded in a glb before a 3D asset is delivered
