@@ -38,6 +38,10 @@ PAID_ON = {"required": {"images": widget("COMFY_AUTOGROW_V3"), "seed": widget("I
            "optional": {"negative_prompt": widget("STRING")}}
 GENERATE = {"Generate": {"input": {"required": {
     "model": ["COMFY_DYNAMICCOMBO_V3", {"options": [{"key": "m", "inputs": PAID_ON}]}]}}}}
+# a combo inside an option, with its own option's widget, and one more widget after it
+FORMAT = ["COMFY_DYNAMICCOMBO_V3", {"options": [{"key": "glb", "inputs": {"required": {"fps": widget("INT")}}}]}]
+EXPORT = {"Export": {"input": {"required": {"model": ["COMFY_DYNAMICCOMBO_V3", {"options": [
+    {"key": "m", "inputs": {"required": {"format": FORMAT}}}]}], "after": widget("STRING")}}}}
 
 
 class DynamicComboOptionalWidgets(unittest.TestCase):
@@ -62,6 +66,10 @@ class DynamicComboOptionalWidgets(unittest.TestCase):
     def test_an_options_sockets_and_control_values_are_read_as_a_nodes_own(self):
         self.assertEqual(self.convert(["m", 42, "randomize", "blurry"], GENERATE),
                          {"model": "m", "model.seed": 42, "model.negative_prompt": "blurry"})
+
+    def test_a_combo_inside_an_option_is_opened_too(self):
+        self.assertEqual(self.convert(["m", "glb", 24, "x"], EXPORT),
+                         {"model": "m", "model.format": "glb", "model.format.fps": 24, "after": "x"})
 
 
 if __name__ == "__main__":

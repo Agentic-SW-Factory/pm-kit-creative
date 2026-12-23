@@ -128,10 +128,10 @@ def _widget_values(node):
             i += 1
             if control and i < len(wv) and wv[i] in ("fixed", "increment", "decrement", "randomize"):
                 i += 1
-            if typ == "COMFY_DYNAMICCOMBO_V3" and not prefix:  # one nested in an option is not opened
-                # the chosen option's own widgets follow it, keyed "<combo>.<input>"
+            if typ == "COMFY_DYNAMICCOMBO_V3":
+                # the chosen option's own widgets follow it, keyed "<combo>.<input>", at any depth
                 chosen = next((o for o in opts.get("options", []) if o.get("key") == value), None)
-                take(_widgets((chosen or {}).get("inputs", {})), f"{name}.")
+                take(_widgets((chosen or {}).get("inputs", {})), f"{prefix}{name}.")
 
     take(_widget_inputs(node["type"]))
     return values
