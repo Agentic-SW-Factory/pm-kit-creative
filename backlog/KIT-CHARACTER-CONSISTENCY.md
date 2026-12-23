@@ -232,6 +232,18 @@ None new. `tests/knowledge/test_knowledge.py` already checks the index rows and 
 - `knowledge/asset-generation/lessons/INDEX.md`
 - `content/packs/creative/skills/specialty-rigging/SKILL.md`
 
+## Rules fixed before seed 21 (from the design review)
+
+Written 2026-12-23, before any edit of round 2. The approved `## Design` stays as it is; where these differ from it, these win.
+
+1. The first pass bullet also says that the sheet has lost no part: "One character with a 3D model (faces untried): make each still, light and place included, in one edit of its own render; image 2 is a finished sheet (a plain front-and-back render, edited, no part lost)."
+2. The fail bullet is also contradicted by a colour miss that the critic names on any of the stevedore's five materials in shot 1 or 2. When a critic's answers do not count (a missed control), only the hue test applies.
+3. The stevedore's part list is final before seed 1 of its finish sheet. Its sheet, its frames and the lists of the parts each frame shows are final before the first of its six stills. A frame refused before then may be rendered again.
+4. The fail bullet goes after the "Edit from the last good image" bullet, as the pass bullets do.
+5. A yes to (a) that names a missing, wrong or extra part is a no.
+
+`## Result, round 2` says that the stevedore's repeat had no planted controls.
+
 ## Result, round 1
 
 2026-12-23, seed 11, 18 edits, one blind art critic. By the round 1 design (backlog commit 25a496ba9a) an arm stopped at 3 images not KEPT, so no arm passed, no method is written, and seed 12 and the stevedore were not run.
