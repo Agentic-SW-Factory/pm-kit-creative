@@ -3,8 +3,8 @@ area: content
 priority: 4
 priority_by: agent
 effort: -
-state: open
-blocked_on: -
+state: blocked
+blocked_on: item:KIT-CREATIVE-CRITIQUE-FORMS
 scope: content/packs/creative/skills/specialty-art-critique/SKILL.md
 summary: Creative library umbrella: inventory, shared library and lessons log per category, iterate each to owner-satisfied
 
@@ -52,3 +52,5 @@ Moved from the kit store (kit KIT-CREATIVE-LIBRARY retired 2026-12-22): its libr
 ## Why this is here
 
 Recorded by `backlog.py add`. Unprioritised on purpose: prioritising it is a separate act by somebody not mid-discovery.
+
+Blocked on item:KIT-CREATIVE-CRITIQUE-FORMS (2026-12-23): umbrella: the concept category is closed (Q-2696); its next slice, the critique of other art forms, is KIT-CREATIVE-CRITIQUE-FORMS
