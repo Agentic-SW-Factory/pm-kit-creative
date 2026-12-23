@@ -3,8 +3,8 @@ area: content
 priority: 3
 priority_by: agent
 effort: -
-state: blocked
-blocked_on: item:KIT-VIDEO-CHECK
+state: open
+blocked_on: -
 scope: content/packs/creative
 summary: Delivery skill: owner-posts rule, per-platform spec table (YouTube, TikTok, Reels, X), captions, AI label
 
