@@ -63,16 +63,16 @@ A. `description`, replaced:
 description: Use when your brief says to load it - judging one round of art or sound by eye, from images only, against the STYLE GOAL and the references; lists what looks wrong, worst first, and gives a PASS or ITERATE verdict. Read-only.
 ```
 
-B. The paragraph after `Dispatch:`, replaced (angles, crops and frames move to the table):
+B. The paragraph after `Dispatch:`, replaced:
 
 ```
-Judge quality and distinct features by eye, not values. You get the brief's STYLE GOAL and images only: those your "Forms" row names, the reference, the keep list and the quality reference; no builder report, no numbers. A missing input is named, never a reason to stop.
+Judge quality and distinct features by eye, not values. You get the brief's STYLE GOAL and KEEP list, and images only: those your "Forms" row names, close crops where the subject's lessons say faults hide, the reference and the quality reference; no builder report, no numbers. A missing input is named, never a reason to stop.
 ```
 
 C. New step 1; the old steps become 2-6:
 
 ```
-1. Judge against the STYLE GOAL only, by eye, with no scores. Never rank rounds that differ in style, not in quality: say so, name no single best, and say how each fits the STYLE GOAL. No STYLE GOAL: rank no styles, say so, and list only faults that hold in any style.
+1. By eye, with no scores. Judge style against the STYLE GOAL only, never your own taste; likeness, shape and finish stay judged against the reference, keep list, quality reference and lessons. Never rank rounds or variants that differ in style, not in quality: say so, name no single best, and say how each fits the STYLE GOAL. No STYLE GOAL: say so, rank no styles, and list the misses against the reference and the faults that hold in any style.
 ```
 
 D. Old step 1, last sentence, replaced:
@@ -84,7 +84,7 @@ Given variants of a part that differ in quality, name the best one and why.
 E. Old step 5, replaced:
 
 ```
-6. End with these lines, in order: `Owner picks:` naming both rounds, when two differ in style; `Owner listens:` and the question, for sound; `Lessons:` (one plain line for the subject kind, or none); then exactly `Verdict: PASS` or `Verdict: ITERATE`, the last line.
+6. End with these lines, in order: `Owner picks:` naming both rounds or variants, when they differ in style; `Owner listens:` and the question, for sound or a clip with a soundtrack; `Lessons:` (one plain line for the subject kind, or none); then exactly `Verdict: PASS` or `Verdict: ITERATE`, the last line.
 ```
 
 F. New section between the steps and `## Never`:
@@ -92,18 +92,18 @@ F. New section between the steps and `## Never`:
 ```
 ## Forms
 
-| Form | What you judge from | Verdict |
-|---|---|---|
-| 3D | Renders from several angles (a prop or character: a turntable sheet), close crops where the subject's lessons say faults hide, the reference at its camera | PASS/ITERATE |
-| Image / UI | The image at full size and its crops, beside the reference; a style sheet only aids | PASS/ITERATE |
-| Techart | Renders at the reference's camera, framed and lit like it, beside it | PASS/ITERATE |
-| Video | `video_check.py`'s strip and its first, middle and last frames at full size | PASS/ITERATE |
-| Sound | Spectrograms of the clip beside the one it replaces and its set, read as `../specialty-sound/measuring.md` "Measuring" says | PASS (the picture only)/ITERATE |
+| Form | What you judge from |
+|---|---|
+| 3D | Renders from several angles, one at the reference's camera beside it, one in the most-seen view |
+| Image / UI | The image at full size, beside the reference; a style sheet only aids |
+| Techart | Renders at the reference's camera, framed and lit like it, beside it |
+| Video | `video_check.py`'s sample tiles in order, and its first, middle and last frames at full size: look, framing and finish only |
+| Sound | Spectrograms of the clip beside the one it replaces and its set: clicks, cut tails, structureless hiss (`../specialty-sound/measuring.md`, "Measuring"); never loudness, brightness or how it sounds |
 
-Motion in any form (pops, clipping, pose) is judged from every frame in order, on labelled sheets (`creative.md` "Visual loop"), never from sampled frames; without them, name it unjudged.
+Motion in any form (pops, clipping, pose) is judged from every frame in order, on labelled sheets (`../specialty-tech-art/creative.md` "Visual loop"), never from sampled frames; without them, name it unjudged. A PASS covers only what the images show, never unjudged motion or any sound.
 ```
 
-### specialty-tech-art/creative.md (+3 net)
+### specialty-tech-art/creative.md (about +4 net)
 
 G. "The brief block", the quoted block, replaced (STYLE GOAL added after FEEL; the rest re-wrapped, same words):
 
@@ -119,18 +119,25 @@ H. The paragraph under it, replaced:
 
 ```
 A missing FEEL does not stop the work: propose one, mark it a default, say so in your report. A
-missing STYLE GOAL is asked for in your report, never proposed or defaulted; concepts go ahead
-without one, since the owner's pick sets it.
+missing STYLE GOAL does not stop work that has a reference or is at the concepts step: ask for it in
+your report, never propose or default one (the owner's pick of a concept sets it).
 ```
 
-I. "Visual loop" step 3: "gets only the images, with close crops" becomes "gets only the images and the STYLE GOAL, with close crops" (else it contradicts B).
+I. "Visual loop" step 3: "gets only the images, with close crops" becomes "gets only the images, the STYLE GOAL and the KEEP list, with close crops".
+
+J. "Visual loop" step 4: "the critic picks." becomes:
+
+```
+the critic picks on quality; variants that differ in style go to the owner by its "Owner picks:" line.
+```
 
 ### Where today's text changed the draft
 
-- Video: a sampled strip cannot show pops or clipping, and today's rule is every frame for motion.
-- Sound: no waveforms (nothing in the pack makes or reads one). "PASS on look, owner listens" would break the exact last line, so it is an `Owner listens:` line before `Lessons:`.
+- No Verdict column: it repeated one value, and "PASS on look, owner listens" would break the exact last line. Limits are in the rows and the closing paragraph; sound gets an `Owner listens:` line.
+- Video: sampled tiles cannot show motion, and today's rule is every frame.
+- Sound: no waveforms (nothing in the pack makes or reads one).
 - Techart: the lit/unlit pair and palette sheet are dropped (no skill or lesson asks for them; grey renders are already old step 4).
-- 3D, Image / UI: the turntable sheet is for one asset (a scene has angles); a style sheet is an aid, the reference stays the picked concept or the owner's image.
+- 3D: no turntable named (creative.md "Optional aids": never required). Image / UI: a style sheet only aids; the reference stays the picked concept or the owner's image.
 - Lesson files are pointed at, none copied.
 
 ### Tests
