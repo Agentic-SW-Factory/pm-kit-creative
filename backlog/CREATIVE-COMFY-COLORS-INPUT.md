@@ -1,7 +1,7 @@
 id: CREATIVE-COMFY-COLORS-INPUT
 area: optional
-priority: -
-priority_by: -
+priority: 4
+priority_by: agent
 effort: -
 state: open
 blocked_on: -
