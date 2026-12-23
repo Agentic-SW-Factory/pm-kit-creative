@@ -30,6 +30,7 @@ python <kit>/optional/comfy/render_glb.py [--grid COLS | --turnaround | --filmst
                                           [--view front|3/4|side] [--keep-tiles] OUT.png MODEL.glb ...
 python <kit>/optional/comfy/compare_sheet.py OUT.html [LABEL=]IMAGE ... [--cols N]
 python <kit>/optional/comfy/video_check.py CLIP.mp4 SPEC.json OUTDIR    (needs ffmpeg; spec keys in its header)
+python <kit>/optional/comfy/glb_check.py [--flat MATERIAL]... [--images] MODEL.glb ...
 python <kit>/optional/comfy/blender_run.py SCRIPT.py --out DIR [--blender PATH] [-- SCRIPT ARGS]
 python <kit>/optional/comfy/art_score.py CONCEPT.png RENDER.png --palette STYLE.md|#hex,... --out DIR
                                          [--name STEM] [--threshold N] [--framing centred]
