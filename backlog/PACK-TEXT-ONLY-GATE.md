@@ -6,13 +6,15 @@ effort: -
 state: pulled
 pulled_at: 2026-12-23
 pulled_by: pack/gate-tidy
-design: a6fd1eb758570ac57a9a74ce7c9e51b4a6e41804
+design_base: a6fd1eb758570ac57a9a74ce7c9e51b4a6e41804
+design_by: af8668b52b993b71e
+design_sha: 7756824e20aa58b539406ff4f56e47a4169d3734d5b3699442d60516c2b6ced3
 blocked_on: -
 scope: .gitignore
 scope: .kit.json
+scope: docs/agent-profile.md
 scope: tests/repo/test_run_tests.py
 scope: tools/run_tests.py
-scope: docs/agent-profile.md
 summary: Pack gate: a branch changing only skill or instruction text runs the light text checks, not the full pack suite
 
 ## Owner direction (2026-12-18, typed to griffball-coordinator-a2, relayed to kit)
