@@ -21,7 +21,6 @@ import uuid
 
 HOST = os.environ.get("COMFY_URL", "http://127.0.0.1:8188")
 FRONTEND_ONLY = {"Note", "MarkdownNote", "PrimitiveNode", "Reroute"}
-CONNECTION_TYPES_ARE_UPPER = True  # widget types: INT FLOAT STRING BOOLEAN COMBO / list
 
 _object_info = None
 
@@ -85,26 +84,28 @@ def load_template(name):
     return get_json(f"/templates/{name}.json")
 
 
-def _widget_inputs(class_type):
-    """Ordered (name, spec, has_control) for every widget input of a node class."""
-    info = object_info().get(class_type)
-    if info is None:
-        raise RuntimeError(f"node type '{class_type}' is not installed in ComfyUI")
-    out = []
+def _widgets(inputs):
+    """Ordered (name, type, has_control, options) for every input of a required/optional pair that
+    is drawn as a widget, which has a saved value: a node's own, or a chosen option's."""
     for section in ("required", "optional"):
-        for name, spec in (info.get("input", {}).get(section) or {}).items():
+        for name, spec in (inputs.get(section) or {}).items():
             typ = spec[0] if isinstance(spec, (list, tuple)) and spec else spec
             opts = spec[1] if isinstance(spec, (list, tuple)) and len(spec) > 1 and isinstance(spec[1], dict) else {}
             is_widget = isinstance(typ, list) or typ in (
                 "INT", "FLOAT", "STRING", "BOOLEAN", "COMBO", "COLOR", "LOAD_3D", "COMFY_DYNAMICCOMBO_V3") or (
-                "default" in opts and not str(typ).isupper())
-            if opts.get("forceInput"):
-                is_widget = False
-            if is_widget:
+                "default" in opts or "widgetType" in opts)
+            if is_widget and not opts.get("forceInput"):
                 control = bool(opts.get("control_after_generate")) or (
                     typ == "INT" and name in ("seed", "noise_seed"))
-                out.append((name, typ, control, opts))
-    return out
+                yield name, typ, control, opts
+
+
+def _widget_inputs(class_type):
+    """_widgets of a node class."""
+    info = object_info().get(class_type)
+    if info is None:
+        raise RuntimeError(f"node type '{class_type}' is not installed in ComfyUI")
+    return _widgets(info.get("input", {}))
 
 
 def _widget_values(node):
@@ -116,20 +117,24 @@ def _widget_values(node):
     if not isinstance(wv, list):
         return values
     i = 0
-    for name, typ, control, opts in _widget_inputs(node["type"]):
-        if i >= len(wv):
-            break
-        values[name] = wv[i]
-        i += 1
-        if control and i < len(wv) and wv[i] in ("fixed", "increment", "decrement", "randomize"):
+
+    def take(widgets, prefix=""):
+        nonlocal i
+        for name, typ, control, opts in widgets:
+            if i >= len(wv):
+                return
+            value = wv[i]
+            # a bare list would be read as a link; ComfyUI unwraps this
+            values[prefix + name] = {"__value__": value} if isinstance(value, list) else value
             i += 1
-        if typ == "COMFY_DYNAMICCOMBO_V3":
-            # the chosen option's own widgets follow it, keyed "<combo>.<input>"
-            chosen = next((o for o in opts.get("options", []) if o.get("key") == values[name]), None)
-            for sub in ((chosen or {}).get("inputs", {}).get("required") or {}):
-                if i < len(wv):
-                    values[f"{name}.{sub}"] = wv[i]
-                    i += 1
+            if control and i < len(wv) and wv[i] in ("fixed", "increment", "decrement", "randomize"):
+                i += 1
+            if typ == "COMFY_DYNAMICCOMBO_V3":
+                # the chosen option's own widgets follow it, keyed "<combo>.<input>", at any depth
+                chosen = next((o for o in opts.get("options", []) if o.get("key") == value), None)
+                take(_widgets((chosen or {}).get("inputs", {})), f"{prefix}{name}.")
+
+    take(_widget_inputs(node["type"]))
     return values
 
 
