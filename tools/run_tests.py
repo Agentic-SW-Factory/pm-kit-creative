@@ -1,10 +1,11 @@
 """Run the pack's tests over the kit: a temp tree of the kit checkout's tracked files with this
 repository's pack files laid over on the kit's pack_paths, then the pack's test modules there.
 
-    python tools/run_tests.py [--kit <kit checkout>]
+    python tools/run_tests.py [--kit <kit checkout>] [--text]
 
 With no --kit the live export's pointer names the kit (docs/plugin-source.md "Packs from their own
-repository"). Exit: the tests' exit code; 2 when the kit, the tree or the test list cannot be had."""
+repository"). --text runs the text checks only: the knowledge tests and the kit's modules. Exit: the
+tests' exit code; 2 when the kit, the tree or the test list cannot be had."""
 import argparse
 import json
 import os
@@ -17,7 +18,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PACK_ROOT = os.path.dirname(HERE)
 PACK = 'creative'
 TARGETS = ('blendermcp', 'comfymcp', 'optional/comfy', 'knowledge')  # tests/<each>: the pack's test packages
-KIT_MODULES = ('tests.content.test_packs', 'tests.content.test_skill_commands', 'tests.skills.test_skills')
+TEXT_TARGETS = ('knowledge',)  # those of them that read only text
+KIT_MODULES = ('tests.content.test_packs', 'tests.content.test_skill_commands', 'tests.skills.test_skills',
+               'tests.templates.test_templates')
 
 
 class Refused(Exception):
@@ -73,6 +76,18 @@ def build_tree(kit, pack, dest, paths):
     _git(['init', '-q'], dest)
 
 
+def test_list(find, text=False):
+    """The test modules to run: what `find` (target: its modules) gives for each target, then the
+    kit's; Refused for a target with none."""
+    modules = []
+    for target in TEXT_TARGETS if text else TARGETS:
+        found = find(target)
+        if not found:  # a package passed bare loads only its __init__: zero tests, exit 0
+            raise Refused('no test modules under tests/%s' % target)
+        modules += found
+    return modules + list(KIT_MODULES)
+
+
 def run(dest, modules):
     """The tests in a child (dest's own kitlib, with the pack's, is the one tested): its exit code."""
     return subprocess.run([sys.executable, '-m', 'unittest'] + list(modules), cwd=dest).returncode
@@ -81,6 +96,7 @@ def run(dest, modules):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--kit', help='a kit checkout (default: the live export\'s)')
+    ap.add_argument('--text', action='store_true', help='the text checks only')
     args = ap.parse_args(argv)
     dest = None
     try:
@@ -108,13 +124,7 @@ def main(argv=None):
             raise Refused('the pack\'s paths: %s' % e)
         dest = tempfile.mkdtemp(prefix='pack-tests-')
         build_tree(kit, PACK_ROOT, dest, paths)
-        modules = []
-        for target in TARGETS:  # a package passed bare loads only its __init__: zero tests, exit 0
-            found = selftree.test_modules(dest, (target,))
-            if not found:
-                raise Refused('no test modules under tests/%s' % target)
-            modules += found
-        return run(dest, modules + list(KIT_MODULES))
+        return run(dest, test_list(lambda target: selftree.test_modules(dest, (target,)), args.text))
     except Refused as e:
         print('run_tests: %s' % e, file=sys.stderr)
         return 2

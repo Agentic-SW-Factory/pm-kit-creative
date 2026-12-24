@@ -6,7 +6,8 @@
     "steps": [
       {
         "name": "pack-tests",
-        "always": true,
+        "globs": ["*"],
+        "exclude": ["*.md"],
         "cmd": [
           "{python}",
           "tools/run_tests.py"
@@ -14,12 +15,23 @@
       },
       {
         "name": "repo-tests",
-        "always": true,
+        "globs": ["*"],
+        "exclude": ["*.md"],
         "cmd": [
           "{python}",
           "-m",
           "unittest",
           "tests.repo.test_run_tests"
+        ]
+      },
+      {
+        "name": "text-tests",
+        "always": true,
+        "skip_if_selected": ["pack-tests"],
+        "cmd": [
+          "{python}",
+          "tools/run_tests.py",
+          "--text"
         ]
       }
     ]
