@@ -3,7 +3,9 @@ area: .kit.json
 priority: 4
 priority_by: agent
 effort: -
-state: open
+state: pulled
+pulled_at: 2026-12-24
+pulled_by: pack/cache-build-output
 blocked_on: -
 scope: .kit.json
 summary: Landed pack worktrees are kept because Python caches are not named as build output
