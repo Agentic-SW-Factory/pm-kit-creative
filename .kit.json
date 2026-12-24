@@ -2,6 +2,7 @@
   "backlog": {
     "store": "ref"
   },
+  "worktree_remove": {"build_output": ["__pycache__"]},
   "gate": {
     "steps": [
       {
