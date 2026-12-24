@@ -16,3 +16,5 @@ Applies to: any art.
   reference beside each) and rerun it unchanged each round: add a view, never drop one.
 - A stand-in figure that shows scale in a render has shoulders and human proportions: a plain
   capsule gives a wrong sense of size.
+- An overlap cured by cutting a part back can leave ends that look unfinished: check them from the
+  most-seen view or the player's start, and cap or seat them.

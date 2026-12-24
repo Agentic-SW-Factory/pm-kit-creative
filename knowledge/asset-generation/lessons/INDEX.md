@@ -17,6 +17,7 @@ builder shows the critic in close crops.
 - `concept-images.md` | concept and mood images made with an image generator
 - `maps/layout.md` | game maps and arenas
 - `maps/signals.md` | goals, signs and markers in game maps and arenas
+- `maps/light.md` | game maps and arenas
 - `ui/layout.md` | UI and HUD
 - `3d/form.md` | any 3D asset
 - `3d/wear.md` | any textured 3D asset
@@ -29,6 +30,7 @@ builder shows the critic in close crops.
 - `3d/jointed/humanoid/hands.md` | humanoid hands, gloves and grips
 - `3d/jointed/humanoid/body.md` | humanoid bodies
 - `3d/jointed/humanoid/first-person.md` | humanoid arms and held items seen from a first-person camera
+- `vfx/particles.md` | particle effects
 
 Later folders (`3d/props/`, `2d/`) are made with their first lesson.
 
