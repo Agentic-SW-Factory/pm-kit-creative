@@ -3,11 +3,11 @@ area: content
 priority: 4
 priority_by: agent
 effort: -
-state: blocked
-blocked_on: owner
-until: owner question:Q-2829 answered
+state: open
+blocked_on: -
+review: owner-answer 2026-12-24
+answer: Q-2829 2026-12-24T07:07:41-05:00
 scope: content/packs/creative/skills/specialty-art-critique/SKILL.md
-owner_ask: Q-2829 on the Action Hub (asked by kit)
 summary: Creative library umbrella: inventory, shared library and lessons log per category, iterate each to owner-satisfied
 
 ## Owner request (2026-12-06, in the kit coordinator session)
@@ -58,3 +58,11 @@ Recorded by `backlog.py add`. Unprioritised on purpose: prioritising it is a sep
 Blocked on item:KIT-CREATIVE-CRITIQUE-FORMS (2026-12-23): umbrella: the concept category is closed (Q-2696); its next slice, the critique of other art forms, is KIT-CREATIVE-CRITIQUE-FORMS
 
 Blocked on owner (2026-12-23): asked as Q-2829 on the Action Hub by kit
+
+## Owner answer (Action Hub, 2026-12-24T07:07:41-05:00)
+
+Question: Q-2829, Creative library: which kind of art should improve next?
+Answer: Other
+Note: Creative library should be improved from actual work. For example, all of Griff balls work on 3d modeling, rigging ect. deepslates rendering and soon to be music. The kit doesnt need to handle the improvement itself I want to make sure we continue to pool together anything that we can reuse in future projects
+Via: tunnel
+Marked for review: a free-text answer, read by a coordinator before anyone pulls the record.
