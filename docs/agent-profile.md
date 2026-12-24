@@ -6,7 +6,7 @@ The creative pack's repository. Its paths are the kit's `content/packs/creative/
 Branch `pack/<slug>` in a worktree under `.claude/worktrees/<slug>`, made with the kit's `tools/new_worktree.py -C <main checkout>`. Commit with `<kit>/tools/commit.py`; remove only your own worktree. Sync: None.
 
 ## Build and test
-The gate is `python <kit>/tools/gate.py -C <worktree>`: `.kit.json`'s step runs `python tools/run_tests.py`, which builds a temp tree of the kit checkout's tracked files with this repo's pack files over the kit's, and runs the pack's tests there. Faster: `python tools/run_tests.py` itself, or `python -m unittest tests.repo.test_run_tests` for the runner. Red first with `<kit>/tools/redfirst.py`.
+The gate is `python <kit>/tools/gate.py -C <worktree>`: `.kit.json`'s steps pick by the diff. Any changed file that is not `.md` runs `python tools/run_tests.py`, which builds a temp tree of the kit checkout's tracked files with this repo's pack files over the kit's and runs the pack's tests there, and the runner's own tests. A change of `.md` files only runs `python tools/run_tests.py --text`: the same tree, the knowledge tests and the kit's content tests only. Faster: `python tools/run_tests.py` itself, or `python -m unittest tests.repo.test_run_tests` for the runner. Red first with `<kit>/tools/redfirst.py`.
 
 ### Known flakes
 None known.
