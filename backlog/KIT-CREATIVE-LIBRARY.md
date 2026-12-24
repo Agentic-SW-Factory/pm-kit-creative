@@ -3,7 +3,9 @@ area: content
 priority: 3
 priority_by: agent
 effort: -
-state: open
+state: pulled
+pulled_at: 2026-12-24
+pulled_by: pack/library-pooling
 blocked_on: -
 answer: Q-2829 2026-12-24T07:07:41-05:00
 scope: knowledge/asset-generation/LIBRARY.md
