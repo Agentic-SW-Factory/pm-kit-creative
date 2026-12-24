@@ -1,9 +1,10 @@
 # Creative library
 
 One folder for the whole machine, so overlapping projects reuse an asset or a lesson instead of
-generating it again. It grows from the projects' own work. `<library>` is the repo's `add-only`
-`guard.data_roots` entry in its `.kit.json`, or the folder the brief names. A repo can write it only
-with that entry, which is an owner change; reading needs nothing.
+generating it again. It grows from the projects' own work. `<library>` is the `add-only`
+`guard.data_roots` entry in the repo's `.kit.json` whose `why` names the creative library, or the
+folder the brief names. A repo can write it only with that entry, which is an owner change; reading
+needs nothing.
 
 ## Layout
 
@@ -69,5 +70,5 @@ One file per session record. Body: README rule 5's keyword line; promotion per R
 
 A repo with the data root uses the library, not `docs/ops/assets.md`. Only a repo without the root
 writes the same line there, and copies those lines across when it gets the root. Work in a folder
-that is not a kit repo ("Lights come on", "Project Fuse") keeps its output and a lesson file in that
-folder; the owner's seeding pass, run from a repo that has the root, catalogues both.
+that is not a kit repo ("Lights come on", the Project Fuse media folder) keeps its output and a lesson
+file in that folder; the owner's seeding pass, run from a repo that has the root, catalogues both.
