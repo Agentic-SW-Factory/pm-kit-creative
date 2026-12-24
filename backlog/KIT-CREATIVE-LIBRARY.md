@@ -5,7 +5,6 @@ priority_by: agent
 effort: -
 state: open
 blocked_on: -
-review: owner-answer 2026-12-24
 answer: Q-2829 2026-12-24T07:07:41-05:00
 scope: knowledge/asset-generation/LIBRARY.md
 scope: knowledge/asset-generation/README.md
