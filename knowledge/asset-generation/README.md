@@ -1,8 +1,9 @@
 # Asset generation: shared knowledge base
 
 Every agent on this machine reads this folder before making art. Nothing is written here
-directly: every file, `lessons/` included, changes only on a pack branch. Session records go to
-the creative library (LIBRARY.md), else the repository's `docs/ops/assets.md`.
+directly: every file, `lessons/` included, changes only on a pack branch. A repository with the
+library's data root puts session records and reusable work, code included, in the creative library
+(LIBRARY.md); only one without it uses its `docs/ops/assets.md`.
 
 It holds what we have learnt about making game assets with the owner's local
 models: what works, what does not, and how to do it well. Nothing here is specific to one
@@ -13,7 +14,7 @@ repository and win over this folder.
 |---|---|---|
 | `MODELS.md` | The approved models, licences, measured speed, strengths and weaknesses | A pack branch, when a model is added or a measurement changes. Agents report it |
 | `BEST_PRACTICES.md` | Generator and tool recipes: models, parameters, workflow settings | Owner only. Agents propose a recipe once it has held up at least twice in the library's session records or a repo's `docs/ops/assets.md` |
-| `LIBRARY.md` | The shared creative library: layout, entry keys, search, reuse, add, session records | A pack branch. Agents add assets and session records to the library itself |
+| `LIBRARY.md` | The shared creative library: layout, code, entry keys, search, reuse, add, session records | A pack branch. Agents add assets and session records to the library itself |
 | `lessons/` | Art lessons by subject kind, judged by eye (`lessons/INDEX.md`) | A pack branch, by the session that learned it |
 
 A generator or tool setting (which model, which parameters, which workflow settings) is a
@@ -124,8 +125,9 @@ python <kit>/optional/comfy/motion_check.py MODEL.glb|MODEL.blend --out DIR [--c
 4. **Generated output is a source, not a finished asset.** Say what clean-up it needs
    (cut-out, tiling, retopology, scale, pivot, materials) and do it, or hand it on.
 5. **Record it.** Nothing is written into this folder directly (owner's rule). Add one keyword
-   line per session, failures included, as a session record in the creative library (LIBRARY.md),
-   else to the repo's `docs/ops/assets.md`: `date | command | model | what for | result | lesson`.
+   line per session, failures included, as a session record in the creative library (LIBRARY.md);
+   only a repo without its data root writes it to `docs/ops/assets.md`:
+   `date | command | model | what for | result | lesson`.
    A generator or tool recipe that has held up twice is proposed to the owner for
    `BEST_PRACTICES.md`, citing those lines. An art lesson goes into `lessons/` on a pack branch
    (`lessons/INDEX.md`, "Adding a lesson").
