@@ -3,7 +3,9 @@ area: content
 priority: 3
 priority_by: agent
 effort: -
-state: open
+state: pulled
+pulled_at: 2026-12-25
+pulled_by: kit/sound-music-craft
 blocked_on: -
 scope: content/packs/creative/skills/specialty-sound
 summary: Update specialty-sound with the music and Suno craft learned from real work
