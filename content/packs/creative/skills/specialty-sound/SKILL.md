@@ -33,9 +33,9 @@ Hosted generator: profile **Audio** "Generated audio:" line (models, style/varie
 8. Owner shortlist (default three): distinct, checked, each with what varied, what check found.
 9. Owner's: no download before he has checked the clips. Practice: he hears them on the suno.com links, and only the pieces he names are downloaded.
 10. Background music, unless the profile's **Audio** section says otherwise (one owner's choice): plays quietly, every so often, not on a constant loop; menus may loop quietly. Playback level is set in the game: a loud take is no reason to reject. Observed once: a take "too emphatic for background music" was then liked as film music: keep such a take as a candidate for a big moment.
-11. Owner's: never denoise or cut up a clip unasked (every denoised or cut-and-faded footstep sounded worse to him than the original).
+11. Owner's: never denoise or cut up a clip unasked (every denoised or cut-and-faded footstep sounded worse to him than the original). Stems, beat changes, layers and mastering are for when the owner asks for more from a piece, on copies.
 
-Cutting, looping or lengthening music: `measuring.md` "Music".
+Cutting, looping, lengthening or finishing music: `measuring.md` "Music".
 
 ## Report
 

@@ -88,7 +88,8 @@ file by its marks and compare; never trim the file afterwards without moving the
 
 ### Long pieces
 
-Not finally judged by the owner.
+One owner, one song, after the finishing steps below: "version 2 sounds great, i think we should
+ship it".
 
 - Observed once: extending an extension does not get long. Suno ended the song at a little over
   3 minutes, so later links came back 26 to 46 s.
@@ -99,3 +100,28 @@ Not finally judged by the owner.
   so nothing has to jump back up.
 - Observed once: to replace an unwanted stretch, extend from the bar line where it begins, with the
   unwanted mood in the negative style. Check every take: one still had the mood.
+
+### Finishing a piece
+
+One song's evidence, not a rule. The owner asked for more: repeating sections, little beat variety.
+
+- **Stems:** split the source on Suno (costs credits; observed once: nothing against the download
+  limit for a downloaded song). Observed once: stems line up with the mix to the sample. Change a
+  part by subtracting its stem from the mix and adding the new one, never by summing stems: five
+  stems left a remainder.
+- **Beat variety:** move whole drum bars between sections at the level that was there, reorder the
+  eighths inside a bar, silence drums and bass for a beat before a climax. Measured: bars whose drum
+  level over 16ths correlates above .93 with one of the two before fell from 44% to 19% (with the
+  added drums below).
+- **Layers:** the song's own strings and brass doubled an octave down; added drums, no pattern two
+  bars running; hits at turning points. In climaxes the added parts sat 5 to 8 dB under the song.
+- **Master**, in this order (loud action piece, not background music; playback level is still set
+  in the game):
+  1. EQ: roll off below 30 Hz; +2 dB at 55 Hz, -2 at 300, +2 at 2.5 kHz, +3 at 9-16 kHz.
+  2. Punch in three bands (split 120 Hz and 2.5 kHz): boost attacks 0.45, 0.35, 0.3 dB per dB.
+     Low band mono, high band width 1.15.
+  3. Parallel saturation 20%, room reverb 0.05.
+  4. Expansion: 0.5 dB per dB from the median level, held to -3/+1.5 dB.
+  5. Gain and limiter at 192 kHz to -12.5 LUFS (ceiling -1.5 dB; measured true peak -1.4).
+- Compare versions at equal loudness. On the finished file, check clicks against the previous
+  version and measure the loop and ending joins again.
