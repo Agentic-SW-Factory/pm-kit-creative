@@ -3,7 +3,9 @@ area: content
 priority: 3
 priority_by: agent
 effort: -
-state: open
+state: pulled
+pulled_at: 2026-12-25
+pulled_by: kit/sound-mastering
 blocked_on: -
 scope: content/packs/creative/skills/specialty-sound/SKILL.md
 scope: content/packs/creative/skills/specialty-sound/measuring.md
