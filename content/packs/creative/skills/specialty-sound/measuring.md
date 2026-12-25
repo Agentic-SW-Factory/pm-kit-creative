@@ -1,4 +1,4 @@
-# Sound: sources, searching, preparing, measuring
+# Sound: sources, searching, preparing, measuring, music
 
 The specialty-sound skill's reference file.
 
@@ -52,3 +52,47 @@ last sample, trailing silence, largest jump between neighbouring samples.
   it.
 - **Look at the spectrogram:** a click is a vertical stripe; a truncated tail a hard edge; all
   hiss a wash with no structure.
+
+## Music: cutting, looping, lengthening
+
+Work on copies; the downloads stay untouched. Cut only what the owner asked for (`SKILL.md`
+"Generated audio").
+
+### Shortening
+
+- Owner's: keep a build-up AND its drop. A cut that removed the drop was rejected at once.
+
+### Bar grid and joins
+
+Measured; the owner accepted a game cut made this way (observed once).
+
+1. Grid: bar length from the tempo (`4*60/bpm` in 4/4); beat position from where loudness rises,
+   folded at the beat period.
+2. Choose bars by comparing them: level, low/mid/high band levels, strongest pitch classes.
+3. Join bar line to bar line: 20 ms equal-power blend ending about 12 ms before the beat. Nudge each
+   entry a few tens of ms until its drum onsets line up with those at the exit.
+4. Check every join:
+   - drum onsets against the grid;
+   - largest sample step at the join against that of the ordinary drum hits just before it;
+   - level of the 4 s before against the 4 s after.
+
+### Loop marks
+
+Observed once: one game file can carry marks instead of being cut into several: loop from and to,
+bar length, where the ending starts. The game jumps back from "from" to "to", and on leaving, goes
+to the ending at the next bar line, with the same blend. Rebuild the approved cut from the shipped
+file by its marks and compare; never trim the file afterwards without moving the marks.
+
+### Long pieces
+
+Not finally judged by the owner.
+
+- Observed once: extending an extension does not get long. Suno ended the song at a little over
+  3 minutes, so later links came back 26 to 46 s.
+- Observed once: what worked is several different continuations from the SAME point of the original
+  (`audio-extensions-create`, same `continue_at`, new section directions), joined locally at bar
+  lines without their endings, one ending kept.
+- Measured: check each part's key. One continuation slid down a semitone after 30 s; it went last,
+  so nothing has to jump back up.
+- Observed once: to replace an unwanted stretch, extend from the bar line where it begins, with the
+  unwanted mood in the negative style. Check every take: one still had the mood.

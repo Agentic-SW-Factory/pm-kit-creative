@@ -25,11 +25,17 @@ Dispatch: worker at least, senior-worker for design (a new sound or family with 
 Hosted generator: profile **Audio** "Generated audio:" line (models, style/variety controls, analysis/listen tools); unnamed: stop, say so. Local: `measuring.md` source 4.
 1. Take budget in clips (one submission may return several): brief or owner's paid approval; spent: stop, report.
 2. Takes differ on purpose (model, style prompt, variety/weirdness, negative style), one change each; never resubmit same settings.
-3. Suno prompts, the owner's method: the style field is short comma-separated tags of one to three words (genre, mood, instruments, production, tempo), never prose; the lyrics field steers even an instrumental (`*effect*` for a sound effect, `[section direction]`, `(performance note)`); never a duration target or cap: generate full length, cut after. Observed, not the owner's: a high Variety rewrites the tags into prose; Variety 0 keeps them.
-4. Check each take (analysis/listen tools) vs brief: complete, length as requested, judged after the cut; real ending or fade, no mid-phrase cut; no flat/repeated sections; seamless loop point if looping; after prepare, `measuring.md` numbers by name.
-5. Drop failures, near-duplicates by numbers, spectrogram, listening verdict; never by file name or prompt.
-6. Exact settings recorded per profile record rule: pick reproducible.
-7. Owner shortlist (default three): distinct, checked, each with what varied, what check found.
+3. Suno prompts, the owner's method: the style field is short comma-separated tags of one to three words (genre, mood, instruments, production, tempo), never prose; the lyrics field steers even an instrumental (`*effect*` for a sound inside a song or instrumental, never to make a standalone effect (step 4); `[section direction]`, `(performance note)`); never a duration target or cap: generate full length, cut after. Observed, not the owner's: a high Variety rewrites the tags into prose; Variety 0 keeps them. Observed: for an instrumental, put `vocals, choir, spoken word` in the negative style.
+4. Suno effects: the sounds tool (`sounds-create`), never the song tool (owner's: a narrator spoke the words). Observed once: one sound a call, worded `foley sound effect, one-shot: <sound>. No music`; plainer wording brought music, and the owner still rejected most.
+5. Check each take (analysis/listen tools) vs brief: complete, length as requested, judged after the cut; real ending or fade, no mid-phrase cut; no flat/repeated sections; seamless loop point if looping; after prepare, `measuring.md` numbers by name.
+6. Drop failures, near-duplicates by numbers, spectrogram, listening verdict; never by file name or prompt.
+7. Exact settings recorded per profile record rule: pick reproducible.
+8. Owner shortlist (default three): distinct, checked, each with what varied, what check found.
+9. Owner's: he listens on the suno.com links first; spend a download only on pieces he names.
+10. Owner's: background music for a game is calm, not loud, not emphatic; a movie-like take is a candidate for a big moment instead.
+11. Owner's: never denoise or cut up a clip unasked (every denoised or cut-and-faded footstep sounded worse to him than the original).
+
+Cutting, looping or lengthening music: `measuring.md` "Music".
 
 ## Report
 
