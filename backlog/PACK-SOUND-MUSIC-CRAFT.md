@@ -1,7 +1,7 @@
 id: PACK-SOUND-MUSIC-CRAFT
 area: content
-priority: -
-priority_by: -
+priority: 3
+priority_by: agent
 effort: -
 state: open
 blocked_on: -
