@@ -64,11 +64,14 @@ Work on copies; the downloads stay untouched. Cut only what the owner asked for 
 
 ### Bar grid and joins
 
-Measured; the owner accepted a game cut made this way (observed once).
+Measured. One game loop made with steps 1, 2 (first method), 3 and 4: the owner said "this sounds good"
+(observed once).
 
 1. Grid: bar length from the tempo (`4*60/bpm` in 4/4); beat position from where loudness rises,
    folded at the beat period.
-2. Choose bars by comparing them: level, low/mid/high band levels, strongest pitch classes.
+2. Loop point (which bar can jump back to which): spectrum features at the 16 steps of each bar,
+   mean removed, each bar normalised, cosine similarity between all bars. For choosing the parts of a long piece
+   instead: per-bar level, low/mid/high band levels, strongest pitch classes.
 3. Join bar line to bar line: 20 ms equal-power blend ending about 12 ms before the beat. Nudge each
    entry a few tens of ms until its drum onsets line up with those at the exit.
 4. Check every join:
